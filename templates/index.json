@@ -3432,7 +3432,8 @@
         "card_price": "",
         "benefits": "Drug-free\n30-Night guarantee\n3 Free sleep guides",
         "button_label": "Claim up to 65% off",
-        "show_proof": true
+        "show_proof": true,
+        "mobile_layout": "below"
       }
     }
   },
