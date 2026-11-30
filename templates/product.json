@@ -522,8 +522,8 @@
             "eyebrow": "Do the maths",
             "heading": "90 NIGHTS. <em>ONE BOX.</em>",
             "text": "Same strips and tape, fewer orders, less shipping.",
-            "sticker": "Save up to $31.73",
-            "note": "Subscribe & Save prices, before shipping. Strips + Tape bought separately: $14.95 each for the first box, then $22.95 each."
+            "sticker": "Save up to $49.65",
+            "note": "Subscribe & Save prices, including $4.95 shipping per delivery. Strips + Tape bought separately: $13.95 each for the first bag, then $23.95 each."
           }
         },
         "tab_color": {
@@ -777,15 +777,15 @@
           "type": "row",
           "settings": {
             "tab": "3",
-            "label": "Total for 90 nights",
+            "label": "Total for 90 nights, with shipping",
             "total": true,
             "column_1": true,
             "column_2": true,
             "column_3": true,
             "column_4": true,
-            "column_1_text": "$89.97",
-            "column_2_text": "$89.91",
-            "column_3_text": "$121.70",
+            "column_1_text": "$88.90",
+            "column_2_text": "$98.70",
+            "column_3_text": "$138.55",
             "column_4_text": ""
           }
         },
@@ -857,14 +857,14 @@
           "type": "row",
           "settings": {
             "tab": "4",
-            "label": "Price per night",
+            "label": "Price per night, Subscribe & Save",
             "total": false,
             "column_1": true,
             "column_2": true,
             "column_3": true,
             "column_4": true,
-            "column_1_text": "$0.50",
-            "column_2_text": "$0.50",
+            "column_1_text": "$0.47",
+            "column_2_text": "$0.80 from month 2",
             "column_3_text": "Varies",
             "column_4_text": ""
           }
@@ -927,9 +927,9 @@
             "column_2": true,
             "column_3": true,
             "column_4": true,
-            "column_1_text": "$29.97",
-            "column_2_text": "$45.90",
-            "column_3_text": "$22.95 (nose only)",
+            "column_1_text": "$27.95",
+            "column_2_text": "$47.90",
+            "column_3_text": "$23.95 (nose only)",
             "column_4_text": ""
           }
         },
@@ -943,9 +943,9 @@
             "column_2": true,
             "column_3": true,
             "column_4": true,
-            "column_1_text": "$1.00 for both",
-            "column_2_text": "$1.53 for both",
-            "column_3_text": "$0.77 (nose only)",
+            "column_1_text": "$0.93 for both",
+            "column_2_text": "$1.60 for both",
+            "column_3_text": "$0.80 (nose only)",
             "column_4_text": ""
           }
         }

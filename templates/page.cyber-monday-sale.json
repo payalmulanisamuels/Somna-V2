@@ -206,7 +206,7 @@
         "o1": {
           "type": "offer",
           "settings": {
-            "offer": "70% off",
+            "offer": "65% off",
             "title": "Subscribe & Save",
             "text": "Still on. Every product. Skip, pause or cancel anytime."
           }
@@ -931,8 +931,8 @@
       "settings": {
         "background_color": "#f4fef3",
         "eyebrow": "Stock up",
-        "heading": "<p>More nights, same 70%</p>",
-        "col_sub": "Subscribe & Save (70% off)",
+        "heading": "<p>More nights, same 65%</p>",
+        "col_sub": "Subscribe & Save (65% off)",
         "padding_top": 40,
         "padding_bottom": 72,
         "first_box_products": [
@@ -941,7 +941,8 @@
         ],
         "first_box_off": "1 Bag = 10\n2 Bags = 20\nStrips + Mouth Tape = 0",
         "then_label": "then [price]",
-        "footnote": "Delivered in 7–9 business days · 30-Night Money-Back Guarantee"
+        "footnote": "Delivered in 7–9 business days · 30-Night Money-Back Guarantee",
+        "col_once": "One-time (60% off)"
       }
     },
     "wave_table_faq": {
@@ -1451,7 +1452,25 @@
           "season-bundle"
         ],
         "bg_desktop": "shopify://shop_images/image_32.png",
-        "bg_mobile": "shopify://shop_images/image_33.png"
+        "bg_mobile": "shopify://shop_images/image_33.png",
+        "badge": "Cyber Monday sale",
+        "badge_dot": true,
+        "title_top": "Up to",
+        "title_number": "65%",
+        "title_suffix": "Off",
+        "subheading": "Every nasal strip, mouth tape and bundle.",
+        "subheading_2": "",
+        "small_line": "",
+        "card_price": "",
+        "offer_1_label": "One-time",
+        "offer_1_title": "60% off",
+        "offer_1_line": "from <strong>$15.95</strong> a bag",
+        "offer_2_tag": "Best price",
+        "offer_2_label": "Subscribe & Save",
+        "offer_2_title": "65% off",
+        "offer_2_line": "from <strong>$13.95</strong> a bag",
+        "benefits": "Drug-free\n30-Night guarantee\n3 Free sleep guides",
+        "show_proof": true
       }
     }
   },
