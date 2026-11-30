@@ -7,9 +7,6 @@
  * made to this file may be overwritten.
  * ------------------------------------------------------------
  */
-/*
- * Black Friday / Cyber Week sale conditions page. Assign it to a page with the "sale-conditions" template.
- */
 {
   "sections": {
     "policy_top": {
@@ -70,6 +67,9 @@
         "size": "title",
         "eyebrow": "Somna policies",
         "heading": "Cyber Monday Sale: Terms & Conditions",
+        "text": "",
+        "button_label": "",
+        "button_link": "",
         "pills_label": "Policies",
         "background": "#0b0f1d",
         "text_color": "#f3feee",
@@ -82,11 +82,16 @@
         "top_color": "#0b0f1d",
         "bottom_color": "#afbdf8",
         "shape": "drip-1",
+        "overlap": false,
         "flip": false,
+        "mobile_full": false,
         "drops": true,
         "animate": true,
+        "roll": 8,
         "height": 140,
-        "height_mobile": 48
+        "height_mobile": 48,
+        "alt_products": [],
+        "alt_bottom_color": ""
       }
     },
     "policy": {
@@ -96,42 +101,66 @@
           "type": "item",
           "settings": {
             "heading": "60% off one-time. 65% off Subscribe & Save.",
-            "text": "<ul><li><strong>When:</strong> Mon 30 Nov 2026, 12:00 AM ET to Wed 2 Dec 2026, 11:59 PM PT.</li><li><strong>What:</strong> 60% off one-time purchases and 65% off your first Subscribe &amp; Save order on Nasal Strips, Mouth Tape and all bundles. Discounts are off the regular price of $40 per bag. Sale prices are shown on the product page; no code needed.</li></ul>"
+            "text": "<ul><li><strong>When:</strong> Mon 30 Nov 2026, 12:00 AM ET to Wed 2 Dec 2026, 11:59 PM PT.</li><li><strong>What:</strong> 60% off one-time purchases and 65% off your first Subscribe &amp; Save order on Nasal Strips, Mouth Tape and all bundles. Discounts are off the regular price of $40 per bag. Sale prices are shown on the product page; no code needed.</li></ul>",
+            "sub_heading": "",
+            "sub_text": "",
+            "table": "",
+            "table_note": ""
           }
         },
         "item_2": {
           "type": "item",
           "settings": {
             "heading": "Nasal Strips and Mouth Tape",
-            "table": "Pack | Regular | One-time (60% off) | Subscribe & Save first order (65% off) | Then every delivery\n1 Bag (30 nights) | $40 | $15.95 | $13.95 | $23.95\n2 Bags (60 nights) | $80 | $31.95 | $27.95 | $47.95\nStrips + Mouth Tape (30 nights each) | $80 | $31.95 | $27.95 | $27.95 (same)"
+            "text": "",
+            "sub_heading": "",
+            "sub_text": "",
+            "table": "Pack | Regular | One-time (60% off) | Subscribe & Save first order (65% off) | Then every delivery\n1 Bag (30 nights) | $40 | $15.95 | $13.95 | $23.95\n2 Bags (60 nights) | $80 | $31.95 | $27.95 | $47.95\nStrips + Mouth Tape (30 nights each) | $80 | $31.95 | $27.95 | $27.95 (same)",
+            "table_note": ""
           }
         },
         "item_3": {
           "type": "item",
           "settings": {
             "heading": "Bundles",
-            "table": "Bundle | Regular | One-time (60% off) | Subscribe & Save (65% off) | Then every delivery\nSleep Bundle · 1 Set | $80 | $31.95 | $27.95 | $27.95 (same)\nSleep Bundle · 2 Sets | $160 | $63.95 | $55.95 | $55.95 (same)\nSleep Bundle · 4 Sets | $320 | $127.95 | $111.95 | $111.95 (same)\nThe Color Set | $120 | $47.95 | $41.95 | $41.95 (same)\nSeason Bundle | $240 | $95.95 | $83.95 | $83.95 (same)"
+            "text": "",
+            "sub_heading": "",
+            "sub_text": "",
+            "table": "Bundle | Regular | One-time (60% off) | Subscribe & Save (65% off) | Then every delivery\nSleep Bundle · 1 Set | $80 | $31.95 | $27.95 | $27.95 (same)\nSleep Bundle · 2 Sets | $160 | $63.95 | $55.95 | $55.95 (same)\nSleep Bundle · 4 Sets | $320 | $127.95 | $111.95 | $111.95 (same)\nThe Color Set | $120 | $47.95 | $41.95 | $41.95 (same)\nSeason Bundle | $240 | $95.95 | $83.95 | $83.95 (same)",
+            "table_note": ""
           }
         },
         "item_4": {
           "type": "item",
           "settings": {
             "heading": "Subscribe & Save",
-            "text": "<ul><li>The 65% sale price applies to your first Subscribe &amp; Save order. Nasal Strips and Mouth Tape then renew at $23.95 per bag ($47.95 for 2 bags), 40% off the regular price. Strips + Mouth Tape and all bundles stay at the sale price on every delivery.</li><li>Subscriptions renew automatically on the schedule you choose. Skip, pause or cancel anytime from your account.</li></ul>"
+            "text": "<ul><li>The 65% sale price applies to your first Subscribe &amp; Save order. Nasal Strips and Mouth Tape then renew at $23.95 per bag ($47.95 for 2 bags), 40% off the regular price. Strips + Mouth Tape and all bundles stay at the sale price on every delivery.</li><li>Subscriptions renew automatically on the schedule you choose. Skip, pause or cancel anytime from your account.</li></ul>",
+            "sub_heading": "",
+            "sub_text": "",
+            "table": "",
+            "table_note": ""
           }
         },
         "item_5": {
           "type": "item",
           "settings": {
             "heading": "Shipping",
-            "text": "<ul><li>$4.95 standard shipping on every order, including each Subscribe &amp; Save delivery. US only.</li></ul>"
+            "text": "<ul><li>$4.95 standard shipping on every order, including each Subscribe &amp; Save delivery. US only.</li></ul>",
+            "sub_heading": "",
+            "sub_text": "",
+            "table": "",
+            "table_note": ""
           }
         },
         "item_6": {
           "type": "item",
           "settings": {
             "heading": "Also good to know",
-            "text": "<ul><li>3 free digital sleep guides with orders of 2 or more bags.</li><li>30-night money-back guarantee, counted from delivery.</li><li>Sale prices end Wed 2 Dec 2026, 11:59 PM PT. Orders placed after that are charged at regular prices.</li></ul>"
+            "text": "<ul><li>3 free digital sleep guides with orders of 2 or more bags.</li><li>30-night money-back guarantee, counted from delivery.</li><li>Sale prices end Wed 2 Dec 2026, 11:59 PM PT. Orders placed after that are charged at regular prices.</li></ul>",
+            "sub_heading": "",
+            "sub_text": "",
+            "table": "",
+            "table_note": ""
           }
         }
       },
@@ -142,6 +171,9 @@
         "item_4",
         "item_5",
         "item_6"
+      ],
+      "custom_css": [
+        "@media screen and (max-width: 749px) {.somna-policy__table-wrap {overflow-x: auto; }}"
       ],
       "settings": {
         "show_toc": true,
@@ -157,11 +189,16 @@
         "top_color": "#afbdf8",
         "bottom_color": "#000000",
         "shape": "drip-10",
+        "overlap": false,
         "flip": false,
+        "mobile_full": false,
         "drops": true,
         "animate": true,
+        "roll": 8,
         "height": 140,
-        "height_mobile": 48
+        "height_mobile": 48,
+        "alt_products": [],
+        "alt_bottom_color": ""
       }
     },
     "policy_contact": {
@@ -185,11 +222,16 @@
         "top_color": "#000000",
         "bottom_color": "#f3feee",
         "shape": "drip-11",
+        "overlap": false,
         "flip": false,
+        "mobile_full": false,
         "drops": true,
         "animate": true,
+        "roll": 8,
         "height": 140,
-        "height_mobile": 48
+        "height_mobile": 48,
+        "alt_products": [],
+        "alt_bottom_color": ""
       }
     }
   },
