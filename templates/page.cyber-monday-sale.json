@@ -1470,7 +1470,8 @@
         "offer_2_title": "65% off",
         "offer_2_line": "from <strong>$13.95</strong> a bag",
         "benefits": "Drug-free\n30-Night guarantee\n3 Free sleep guides",
-        "show_proof": true
+        "show_proof": true,
+        "mobile_layout": "below"
       }
     }
   },
