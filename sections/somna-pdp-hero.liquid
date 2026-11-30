@@ -241,7 +241,7 @@
             <blockquote>“{{ q4_meta.quote.value }}”</blockquote>
           </figure>
         {%- endif -%}
-        <script type="application/json" data-jm-debug>{{ jm4.reviews | slice: 0, 3 | json }}</script>
+        {%- assign jm4_ver = jm4.reviews | where: "verified_buyer", true -%}<script type="application/json" data-jm-debug>{"total": {{ jm4.reviews.size | json }}, "count": {{ jm4.number_of_reviews | json }}, "verified": {{ jm4_ver.size | json }}, "keys": {{ jm4 | json | slice: 0, 1 | json }}}</script>
         <style>
           .sv4-quote { margin: 14px 0 0; padding: 12px 14px; border-radius: 12px; background: #f3feee; color: #0b0f1d; }
           .sv4-quote__top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0 0 4px; font-size: 0.875rem; line-height: 1.3; }
