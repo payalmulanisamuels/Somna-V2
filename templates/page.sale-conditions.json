@@ -95,37 +95,36 @@
         "item_1": {
           "type": "item",
           "settings": {
-            "heading": "Up to 65% off",
-            "text": "<ul><li><strong>When:</strong> Mon 30 Nov 2026, 12:00 AM ET to Wed 2 Dec 2026, 11:59 PM PT.</li><li><strong>What:</strong> up to 50% off one-time purchases and up to 65% off your first Subscribe &amp; Save order on Nasal Strips, Mouth Tape and all bundles. Discounts are off the regular price of $40 per bag. Sale prices are shown on the product page; no code needed.</li></ul>"
+            "heading": "60% off one-time. 65% off Subscribe & Save.",
+            "text": "<ul><li><strong>When:</strong> Mon 30 Nov 2026, 12:00 AM ET to Wed 2 Dec 2026, 11:59 PM PT.</li><li><strong>What:</strong> 60% off one-time purchases and 65% off your first Subscribe &amp; Save order on Nasal Strips, Mouth Tape and all bundles. Discounts are off the regular price of $40 per bag. Sale prices are shown on the product page; no code needed.</li></ul>"
           }
         },
         "item_2": {
           "type": "item",
           "settings": {
             "heading": "Nasal Strips and Mouth Tape",
-            "table": "Pack | Regular | One-time | Subscribe & Save (first order) | Then every delivery\n1 Bag (30 nights) | $40 | $23.95 (40% off) | $17.95 (55% off) | $24.95\n2 Bags (60 nights) | $80 | $43.95 (45% off) | $31.95 (60% off) | $49.95\nStrips + Mouth Tape (30 nights each) | $80 | $39.95 (50% off) | $27.95 (65% off) | $49.95"
+            "table": "Pack | Regular | One-time (60% off) | Subscribe & Save first order (65% off) | Then every delivery\n1 Bag (30 nights) | $40 | $15.95 | $13.95 | $23.95\n2 Bags (60 nights) | $80 | $31.95 | $27.95 | $47.95\nStrips + Mouth Tape (30 nights each) | $80 | $31.95 | $27.95 | $27.95 (same)"
           }
         },
         "item_3": {
           "type": "item",
           "settings": {
             "heading": "Bundles",
-            "table": "Bundle | Regular | One-time (50% off) | Subscribe & Save (65% off) | Then every delivery\nSleep Bundle · 2 Sets | $160 | $79.95 | $55.95 | $55.95 (same)\nSleep Bundle · 4 Sets | $320 | $159.95 | $111.95 | $111.95 (same)\nThe Color Set | $120 | $59.95 | $41.95 | $41.95 (same)\nSeason Bundle | $240 | $119.95 | $83.95 | $83.95 (same)",
-            "table_note": "<p>Sleep Bundle 1 Set is the same as Strips + Mouth Tape above.</p>"
+            "table": "Bundle | Regular | One-time (60% off) | Subscribe & Save (65% off) | Then every delivery\nSleep Bundle · 1 Set | $80 | $31.95 | $27.95 | $27.95 (same)\nSleep Bundle · 2 Sets | $160 | $63.95 | $55.95 | $55.95 (same)\nSleep Bundle · 4 Sets | $320 | $127.95 | $111.95 | $111.95 (same)\nThe Color Set | $120 | $47.95 | $41.95 | $41.95 (same)\nSeason Bundle | $240 | $95.95 | $83.95 | $83.95 (same)"
           }
         },
         "item_4": {
           "type": "item",
           "settings": {
             "heading": "Subscribe & Save",
-            "text": "<ul><li>The sale price applies to your first Subscribe &amp; Save order. Nasal Strips, Mouth Tape and Strips + Mouth Tape then renew at $24.95 per bag or $49.95 per 2-bag delivery. Other bundles stay at the sale price on every delivery.</li><li>Subscriptions renew automatically on the schedule you choose (every 30, 60 or 90 nights for Strips and Tape). Skip, pause or cancel anytime from your account.</li></ul>"
+            "text": "<ul><li>The 65% sale price applies to your first Subscribe &amp; Save order. Nasal Strips and Mouth Tape then renew at $23.95 per bag ($47.95 for 2 bags), 40% off the regular price. Strips + Mouth Tape and all bundles stay at the sale price on every delivery.</li><li>Subscriptions renew automatically on the schedule you choose. Skip, pause or cancel anytime from your account.</li></ul>"
           }
         },
         "item_5": {
           "type": "item",
           "settings": {
             "heading": "Shipping",
-            "text": "<ul><li>Free standard shipping on orders of $30 or more. Orders under $30: $4.95 standard shipping. US only.</li></ul>"
+            "text": "<ul><li>$4.95 standard shipping on every order, including each Subscribe &amp; Save delivery. US only.</li></ul>"
           }
         },
         "item_6": {
