@@ -236,7 +236,7 @@
         "v4_eta_max": 9,
         "v4_facts": "",
         "v4_sub_line_step": "<strong>Subscribe & save [pct]%</strong> · [first], then [price] · cancel anytime",
-        "v4_once_off": "1 Bag = 23.99\n2 Bags = 47.99\nStrips + Mouth Tape = 47.99\nsleep-bundle:1 Bag = 47.99\nsleep-bundle:2 Bags = 95.99\nsleep-bundle:4 Bags = 191.99\nthe-colour-set = 71.99\nseason-bundle = 143.99",
+        "v4_once_off": "",
         "v4_cb_title": "Subscribe & save an extra [pct]%",
         "v4_cb_line": "[prices] every [freq]. Cancel online anytime.",
         "v4_tag_1": "Best for beginners"
