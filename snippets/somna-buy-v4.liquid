@@ -158,7 +158,7 @@
           endcase
         endif
       -%}
-      {"tag": {{ p_tag | json }}, "name": {{ p_name | json }}, "sub": {{ p_sub | json }}, "v": {
+      {"tag": {{ p_tag | json }}, "name": {{ p_name | json }}, "sub": {{ p_sub | json }}, "bags": {{ bags }}, "v": {
       {%- if is_bundle -%}
         "": {% render 'somna-buy-v4-variant', v: bv, p: bp, s: s, once_factor: once_factor, fb_rules: fb_rules %}
       {%- elsif single -%}
@@ -394,7 +394,7 @@
         });
         this.addEventListener('change', (e) => {
           const t = e.target;
-          if (t.name && t.name.startsWith('sv4-pack-')) { this.pack = Number(t.value); this.justAdded = false; this.syncPlans(); }
+          if (t.name && t.name.startsWith('sv4-pack-')) { this.pack = Number(t.value); this.justAdded = false; this.syncPlans(true); }
           else if (t.matches('[data-mode]')) { this.mode = t.value; this.justAdded = false; }
           else if (t === this.planSel) { this.mode = 'sub'; const r = this.querySelector('[data-mode][value="sub"]'); if (r) r.checked = true; }
           this.paint();
@@ -444,12 +444,18 @@
         return s.replace(m[0], months <= 1 ? 'every month' : `every ${months} months`);
       }
       every(l) { const m = this.niceLabel(l).toLowerCase().match(/every (\d+) months/); return m ? ` every ${m[1]} months` : '/month'; }
-      syncPlans() {
+      months(l) { const m = this.niceLabel(l).toLowerCase().match(/every (\d+) months/); return m ? Number(m[1]) : (/every month/i.test(this.niceLabel(l)) ? 1 : 0); }
+      syncPlans(byPack = false) {
         const v = this.variant();
         const sel = this.planSel;
         if (!sel) return;
-        const keepIdx = Math.max(0, sel.selectedIndex);
+        let keepIdx = Math.max(0, sel.selectedIndex);
         sel.innerHTML = v.plans.map((p) => `<option value="${p.id}">${this.niceLabel(p.label)}</option>`).join('');
+        // a new pack starts on the delivery that matches its size (2 bags or sets: every 2 months), when there is one
+        const bags = this.data.packs[this.pack - 1].bags || 1;
+        const match = v.plans.findIndex((p) => this.months(p.label) === bags);
+        if ((byPack || !this.planSynced) && match >= 0) keepIdx = match;
+        this.planSynced = true;
         if (v.plans.length) sel.selectedIndex = Math.min(keepIdx, v.plans.length - 1);
         const subCard = this.querySelector('[data-mode-card="sub"]');
         if (subCard) subCard.hidden = !v.plans.length;
