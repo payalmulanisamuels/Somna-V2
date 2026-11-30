@@ -111,6 +111,8 @@
   data-done="{{ s.v4_ship_done | escape }}"
   data-sub-line="{{ s.v4_sub_line | escape }}"
   data-sub-step="{{ s.v4_sub_line_step | escape }}"
+  data-cb-title="{{ s.v4_cb_title | default: 'Subscribe & save [amount]' | escape }}"
+  data-cb-line="{{ s.v4_cb_line | default: 'Delivered every [freq]. Cancel online anytime.' | escape }}"
   data-save="{{ s.v4_save_label | escape }}"
   data-you="{{ s.v4_you_save | escape }}"
   data-added="{{ s.added_label | escape }}"
@@ -212,23 +214,18 @@
     </div>
   {%- endif -%}
 
-  <p class="sv4__h">{{ s.v4_buy_heading }}</p>
-  <div class="sv4__modes" role="radiogroup" aria-label="{{ s.mode_label | escape }}">
-    <label class="sv4__card sv4__mode{% if mode != 'sub' %} is-on{% endif %}" data-mode-card="once">
-      <input class="sv4__radio" type="radio" name="sv4-mode-{{ section_id }}" value="once"{% if mode != 'sub' %} checked{% endif %} data-mode>
-      <span class="sv4__dot" aria-hidden="true"></span>
-      <span class="sv4__mode-body"><span class="sv4__mode-text">{{ s.v4_once_label }} · <span data-once-price></span></span></span>
-    </label>
-    <label class="sv4__card sv4__mode{% if mode == 'sub' %} is-on{% endif %}" data-mode-card="sub">
-      <input class="sv4__radio" type="radio" name="sv4-mode-{{ section_id }}" value="sub"{% if mode == 'sub' %} checked{% endif %} data-mode>
-      <span class="sv4__dot" aria-hidden="true"></span>
-      <span class="sv4__mode-body">
-        <span class="sv4__mode-text" data-sub-text></span>
-        <span class="sv4__select-wrap">
-          <select class="sv4__select" aria-label="{{ s.plan_label | escape }}" data-plan></select>
-        </span>
+  <div class="sv4__subbox{% if mode == 'sub' %} is-on{% endif %}" data-mode-card="sub">
+    <label class="sv4__check">
+      <input class="sv4__cb" type="checkbox" data-sub-cb{% if mode == 'sub' %} checked{% endif %}>
+      <span class="sv4__cbox" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg></span>
+      <span class="sv4__check-body">
+        <span class="sv4__check-title" data-sub-title></span>
+        <span class="sv4__check-line" data-sub-line2></span>
       </span>
     </label>
+    <span class="sv4__select-wrap" data-select-wrap>
+      <select class="sv4__select" aria-label="{{ s.plan_label | escape }}" data-plan></select>
+    </span>
   </div>
 
   {%- if threshold > 0 -%}
@@ -419,6 +416,23 @@
   .sv4 .sv4__assure { gap: 4px; }
   .sv4 .sv4__assure p { margin: 0; font-size: 0.8125rem; }
   .sv4 .sv4__facts { margin-top: 2px; padding-top: 10px; }
+  /* subscribe checkbox (replaces the one-time / subscribe radios) */
+  .sv4 .sv4__subbox { display: grid; gap: 8px; padding: 12px 14px; border: 1.5px solid rgb(175 189 248 / 0.28); border-radius: 12px; transition: border-color 0.2s, background-color 0.2s; }
+  .sv4 .sv4__subbox.is-on { border-color: #afbdf8; background: #1b2350; }
+  .sv4 .sv4__subbox[hidden] { display: none; }
+  .sv4 .sv4__check { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; }
+  .sv4 .sv4__cb { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .sv4 .sv4__cbox { display: grid; flex: none; place-items: center; width: 24px; height: 24px; margin-top: 1px; border: 2px solid rgb(232 236 253 / 0.7); border-radius: 6px; color: #0b0f1d; }
+  .sv4 .sv4__cbox svg { width: 14px; height: 14px; opacity: 0; }
+  .sv4 .sv4__cb:checked + .sv4__cbox { border-color: #afbdf8; background: #afbdf8; }
+  .sv4 .sv4__cb:checked + .sv4__cbox svg { opacity: 1; }
+  .sv4 .sv4__cb:focus-visible + .sv4__cbox { outline: 2px solid #e1f36b; outline-offset: 2px; }
+  .sv4 .sv4__check-body { display: grid; gap: 2px; }
+  .sv4 .sv4__check-title { color: #f3feee; font-size: 1.0625rem; line-height: 1.3; }
+  .sv4 .sv4__check-title strong { font-weight: 800; }
+  .sv4 .sv4__check-line { color: rgb(232 236 253 / 0.7); font-size: 0.875rem; line-height: 1.35; }
+  .sv4:not(.is-sub) [data-select-wrap] { display: none; }
+  .sv4 .sv4__subbox .sv4__select-wrap { padding-left: 36px; }
 </style>
 
 <script type="module">
@@ -444,8 +458,8 @@
         this.addEventListener('change', (e) => {
           const t = e.target;
           if (t.name && t.name.startsWith('sv4-pack-')) { this.pack = Number(t.value); this.justAdded = false; this.syncPlans(true); }
-          else if (t.matches('[data-mode]')) { this.mode = t.value; this.justAdded = false; }
-          else if (t === this.planSel) { this.mode = 'sub'; const r = this.querySelector('[data-mode][value="sub"]'); if (r) r.checked = true; }
+          else if (t.matches('[data-sub-cb]')) { this.mode = t.checked ? 'sub' : 'once'; this.justAdded = false; }
+          else if (t === this.planSel) { this.mode = 'sub'; const cb = this.querySelector('[data-sub-cb]'); if (cb) cb.checked = true; }
           this.paint();
         });
         this.addEventListener('click', (e) => {
@@ -508,7 +522,7 @@
         if (v.plans.length) sel.selectedIndex = Math.min(keepIdx, v.plans.length - 1);
         const subCard = this.querySelector('[data-mode-card="sub"]');
         if (subCard) subCard.hidden = !v.plans.length;
-        if (!v.plans.length) { this.mode = 'once'; const r = this.querySelector('[data-mode][value="once"]'); if (r) r.checked = true; }
+        if (!v.plans.length) { this.mode = 'once'; const cb = this.querySelector('[data-sub-cb]'); if (cb) cb.checked = false; }
       }
       planOf(v) {
         if (!v.plans.length) return null;
@@ -553,6 +567,17 @@
           } else {
             subText.innerHTML = (this.dataset.subLine || '').replace('[pct]', pct).replace('[price]', `${this.money(plan.renew)}${every}`);
           }
+        }
+        const cbTitle = this.querySelector('[data-sub-title]');
+        const cbLine = this.querySelector('[data-sub-line2]');
+        if (cbTitle && plan) {
+          cbTitle.innerHTML = (this.dataset.cbTitle || 'Subscribe & save [amount]').replace('[amount]', `<strong>${this.money(Math.max(0, v.once - plan.first))}</strong>`);
+          const dm = String(plan.label).match(/(\d+)\s*day/i);
+          const mo = this.months(plan.label);
+          const freq = dm ? `${dm[1]} days` : (mo > 1 ? `${mo} months` : 'month');
+          let line = (this.dataset.cbLine || 'Delivered every [freq]. Cancel online anytime.').replace('[freq]', freq);
+          if (plan.first !== plan.renew) line += ` ${this.money(plan.first)} first order, then ${this.money(plan.renew)} per delivery.`;
+          cbLine.textContent = line;
         }
         const op = this.querySelector('[data-once-price]');
         if (op) op.textContent = this.money(v.once);
