@@ -571,13 +571,14 @@
         const cbTitle = this.querySelector('[data-sub-title]');
         const cbLine = this.querySelector('[data-sub-line2]');
         if (cbTitle && plan) {
-          cbTitle.innerHTML = (this.dataset.cbTitle || 'Subscribe & save [amount]').replace('[amount]', `<strong>${this.money(Math.max(0, v.once - plan.first))}</strong>`);
+          const base = v.was || v.once;
+          const extraPct = base > 0 ? Math.round(((v.once - plan.first) / base) * 100) : 0;
+          cbTitle.innerHTML = (this.dataset.cbTitle || 'Subscribe & save an extra [pct]%').replace('[pct]%', `<strong>${Math.max(0, extraPct)}%</strong>`).replace('[pct]', `<strong>${Math.max(0, extraPct)}</strong>`).replace('[amount]', `<strong>${this.money(Math.max(0, v.once - plan.first))}</strong>`);
           const dm = String(plan.label).match(/(\d+)\s*day/i);
           const mo = this.months(plan.label);
           const freq = dm ? `${dm[1]} days` : (mo > 1 ? `${mo} months` : 'month');
-          let line = (this.dataset.cbLine || 'Delivered every [freq]. Cancel online anytime.').replace('[freq]', freq);
-          if (plan.first !== plan.renew) line += ` ${this.money(plan.first)} first order, then ${this.money(plan.renew)} per delivery.`;
-          cbLine.textContent = line;
+          const prices = plan.first !== plan.renew ? `${this.money(plan.first)} first order, then ${this.money(plan.renew)}` : this.money(plan.renew);
+          cbLine.textContent = (this.dataset.cbLine || '[prices] every [freq]. Cancel online anytime.').replace('[prices]', prices).replace('[freq]', freq);
         }
         const op = this.querySelector('[data-once-price]');
         if (op) op.textContent = this.money(v.once);

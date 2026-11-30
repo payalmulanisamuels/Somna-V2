@@ -452,6 +452,14 @@
       {%- if mf.pdp_tagline != blank -%}<p class="somna-pdp-hero__tagline">{{ mf.pdp_tagline.value | newline_to_br }}</p>{%- endif -%}
 
       {%- if v4_on -%}
+        {%- assign v4_features = mf.pdp_hero_features.value -%}
+        {%- if v4_features != blank -%}
+          <ul class="somna-pdp-hero__features" role="list">
+            {%- for f in v4_features -%}
+              <li><span class="somna-pdp-hero__feature-icon">{% render 'somna-pdp-icon', name: f.icon.value, variant: 'figma' %}</span>{{ f.title.value }}</li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
         {%- render 'somna-buy-v4', product: product, s: s, once_factor: once_factor, fb_rules: fb_rules, mode: mode, section_id: section.id -%}
       {%- else -%}
       {%- assign features = mf.pdp_hero_features.value -%}
@@ -4030,8 +4038,8 @@
     { "type": "text", "id": "v4_buy_heading", "label": "Purchase heading", "default": "How to buy" },
     { "type": "text", "id": "v4_once_label", "label": "One-time option", "default": "One-time purchase" },
     { "type": "textarea", "id": "v4_once_off", "label": "One-time discount ($) per pack", "info": "Products in First-box discount on only. Variant title = dollars off the price, one per line (e.g. 1 Bag = 15.99). Must match the store's one-time automatic discounts." },
-    { "type": "text", "id": "v4_cb_title", "label": "Subscribe checkbox: title", "default": "Subscribe & save [amount]", "info": "[amount] = saving vs the one-time price." },
-    { "type": "text", "id": "v4_cb_line", "label": "Subscribe checkbox: small line", "default": "Delivered every [freq]. Cancel online anytime.", "info": "[freq] = the chosen delivery frequency. The first-order and renewal prices are added when they differ." },
+    { "type": "text", "id": "v4_cb_title", "label": "Subscribe checkbox: title", "default": "Subscribe & save an extra [pct]%", "info": "[pct] = extra % off the regular price vs one-time; [amount] = saving in $." },
+    { "type": "text", "id": "v4_cb_line", "label": "Subscribe checkbox: small line", "default": "[prices] every [freq]. Cancel online anytime.", "info": "[prices] = first-order and renewal price (or one price when they match); [freq] = delivery frequency." },
     { "type": "text", "id": "v4_you_save", "label": "Saving next to the price", "info": "[amount] = regular price minus this price", "default": "You save [amount]" },
     { "type": "text", "id": "v4_bundle_name", "label": "Pack 3: name", "default": "Strips + Mouth Tape" },
     { "type": "text", "id": "v4_bundle_sub", "label": "Pack 3: line under the name", "default": "30 nights of each · breathe through your nose" },
