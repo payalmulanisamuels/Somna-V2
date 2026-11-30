@@ -345,7 +345,7 @@
             "policies": {
               "type": "text",
               "settings": {
-                "text": "<p><a href=\"/pages/terms-of-service\" title=\"Terms of Service\">Terms of Service</a> · <a href=\"/pages/shipping-policy\" title=\"Shipping Policy\">Shipping Policy</a> · <a href=\"/pages/privacy-policy\" title=\"Privacy Policy\">Privacy Policy</a> · <a href=\"/pages/order-cancellation-policy\" title=\"Order Cancellation Policy\">Order Cancellation Policy</a> · <a href=\"/pages/return-refund-policy\" title=\"Returns &amp; Refund Policy\">Returns &amp; Refund Policy</a> · <a href=\"/pages/subscription-policy\" title=\"Subscription Policy\">Subscription Policy</a></p>",
+                "text": "<p><a href=\"/pages/terms-of-service\" title=\"Terms of Service\">Terms of Service</a> · <a href=\"/pages/shipping-policy\" title=\"Shipping Policy\">Shipping Policy</a> · <a href=\"/pages/privacy-policy\" title=\"Privacy Policy\">Privacy Policy</a> · <a href=\"/pages/order-cancellation-policy\" title=\"Order Cancellation Policy\">Order Cancellation Policy</a> · <a href=\"/pages/return-refund-policy\" title=\"Returns & Refund Policy\">Returns & Refund Policy</a> · <a href=\"/pages/subscription-policy\" title=\"Subscription Policy\">Subscription Policy </a>· <a href=\"/pages/cyber-monday-sale\" title=\"Cyber Monday Sale\">Cyber Week Terms</a></p>",
                 "width": "100%",
                 "max_width": "none",
                 "alignment": "center",
