@@ -154,7 +154,7 @@
           "nasal-strips",
           "mouth-tape"
         ],
-        "first_box_off": "1 Bag = 16\n2 Bags = 36\nStrips + Mouth Tape = 40",
+        "first_box_off": "1 Bag = 7\n2 Bags = 18\nStrips + Mouth Tape = 22",
         "moon_text": "[nights] nights left · ends [date]",
         "trust_1": "30 night money back guarantee",
         "trust_2": "Try SOMNA with confidence.",
@@ -189,7 +189,7 @@
         "nights_per_bag": 30,
         "night_label": "/night",
         "mode_label": "Purchase option",
-        "default_mode": "sub",
+        "default_mode": "once",
         "sub_label": "Subscribe & Save",
         "sub_points": "[price] [interval]\n3 free gifts on 2+ packs\nSkip, pause or cancel anytime",
         "plan_label": "Delivery frequency",
@@ -236,7 +236,7 @@
         "v4_eta_max": 9,
         "v4_facts": "nasal-strips = Drug-free | Gentle on skin | Sits outside the nose\nmouth-tape = Drug-free | Gentle on skin | 30 per bag\nsleep-bundle = Drug-free | Gentle on skin | Nose + mouth in one\nthe-colour-set = Drug-free | Gentle on skin | Sits outside the nose\nseason-bundle = Drug-free | Gentle on skin | Nose + mouth in one",
         "v4_sub_line_step": "<strong>Subscribe & save [pct]%</strong> · [first], then [price] · cancel anytime",
-        "v4_once_off": "1 Bag = 15.99\n2 Bags = 35.99\nStrips + Mouth Tape = 39.99"
+        "v4_once_off": "1 Bag = 16.05\n2 Bags = 36.05\nStrips + Mouth Tape = 40.05"
       }
     },
     "recently_viewed": {
@@ -250,7 +250,7 @@
         "heading": "Still thinking about it?",
         "price_prefix": "From",
         "first_box_handles": "nasal-strips, mouth-tape",
-        "first_box_off": "1 Bag = 16\n2 Bags = 36\nStrips + Mouth Tape = 40",
+        "first_box_off": "1 Bag = 7\n2 Bags = 18\nStrips + Mouth Tape = 22",
         "subscribe_label": "Subscribe & Save",
         "button_label": "Shop now",
         "prev_label": "Previous products",
@@ -2229,7 +2229,7 @@
         "heading": "Still thinking about it?",
         "price_prefix": "From",
         "first_box_handles": "nasal-strips, mouth-tape",
-        "first_box_off": "1 Bag = 16\n2 Bags = 36\nStrips + Mouth Tape = 40",
+        "first_box_off": "1 Bag = 7\n2 Bags = 18\nStrips + Mouth Tape = 22",
         "subscribe_label": "Subscribe & Save",
         "button_label": "Shop now",
         "prev_label": "Previous products",

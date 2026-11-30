@@ -159,7 +159,7 @@
           endcase
         endif
       -%}
-      {"tag": {{ p_tag | json }}, "name": {{ p_name | json }}, "sub": {{ p_sub | json }}, "bags": {{ bags }}, "v": {
+      {"tag": {{ p_tag | json }}, "name": {{ p_name | json }}, "sub": {{ p_sub | json }}, "bags": {{ bags }}, "nights": {% if single %}0{% else %}{{ nights }}{% endif %}, "both": {% if p_name contains "+" %}true{% else %}false{% endif %}, "v": {
       {%- if is_bundle -%}
         "": {% render 'somna-buy-v4-variant', v: bv, p: bp, s: s, once_factor: once_factor, fb_rules: fb_rules %}
       {%- elsif single -%}
@@ -192,9 +192,11 @@
           <span class="sv4__desc" data-sub></span>
         </span>
         <span class="sv4__price">
+          <span class="sv4__off" data-off></span>
           <strong data-p></strong>
           <s data-w></s>
           <span class="sv4__save" data-s></span>
+          <span class="sv4__night" data-n></span>
         </span>
       </label>
     {%- endfor -%}
@@ -212,6 +214,11 @@
 
   <p class="sv4__h">{{ s.v4_buy_heading }}</p>
   <div class="sv4__modes" role="radiogroup" aria-label="{{ s.mode_label | escape }}">
+    <label class="sv4__card sv4__mode{% if mode != 'sub' %} is-on{% endif %}" data-mode-card="once">
+      <input class="sv4__radio" type="radio" name="sv4-mode-{{ section_id }}" value="once"{% if mode != 'sub' %} checked{% endif %} data-mode>
+      <span class="sv4__dot" aria-hidden="true"></span>
+      <span class="sv4__mode-body"><span class="sv4__mode-text">{{ s.v4_once_label }} · <span data-once-price></span></span></span>
+    </label>
     <label class="sv4__card sv4__mode{% if mode == 'sub' %} is-on{% endif %}" data-mode-card="sub">
       <input class="sv4__radio" type="radio" name="sv4-mode-{{ section_id }}" value="sub"{% if mode == 'sub' %} checked{% endif %} data-mode>
       <span class="sv4__dot" aria-hidden="true"></span>
@@ -221,11 +228,6 @@
           <select class="sv4__select" aria-label="{{ s.plan_label | escape }}" data-plan></select>
         </span>
       </span>
-    </label>
-    <label class="sv4__card sv4__mode{% if mode != 'sub' %} is-on{% endif %}" data-mode-card="once">
-      <input class="sv4__radio" type="radio" name="sv4-mode-{{ section_id }}" value="once"{% if mode != 'sub' %} checked{% endif %} data-mode>
-      <span class="sv4__dot" aria-hidden="true"></span>
-      <span class="sv4__mode-body"><span class="sv4__mode-text">{{ s.v4_once_label }} · <span data-once-price></span></span></span>
     </label>
   </div>
 
@@ -371,6 +373,35 @@
     .sv4__add { font-size: 1rem; }
     .sv4__facts li { font-size: 0.75rem; }
   }
+  /* slim pack cards (Reuben's mockup): tag pill on the border, no radio dot, price row on the right */
+  .sv4 .sv4__packs { gap: 16px; margin-top: 8px; }
+  .sv4 .sv4__pack { gap: 10px; padding: 14px 14px 10px; border-radius: 10px; }
+  .sv4 .sv4__pack.is-on { padding: 13.5px 13.5px 9.5px; border-color: #9fe29a; background: #effbe9; color: #0b0f1d; }
+  .sv4 .sv4__pack .sv4__dot { display: none; }
+  .sv4 .sv4__pack .sv4__info { gap: 1px; }
+  .sv4 .sv4__pack .sv4__tag { position: absolute; top: -11px; left: 12px; padding: 3px 8px; border-radius: 5px; background: #5b6280; color: #fff; font-size: 0.6875rem; letter-spacing: 0.04em; line-height: 1.25; }
+  .sv4 .sv4__pack:nth-child(2) .sv4__tag { background: #3346d3; }
+  .sv4 .sv4__pack:nth-child(3) .sv4__tag { background: #1f8f3a; }
+  .sv4 .sv4__pack .sv4__name { font-size: 1rem; line-height: 1.25; }
+  .sv4 .sv4__pack .sv4__desc { font-size: 0.8125rem; line-height: 1.3; }
+  .sv4 .sv4__pack.is-on .sv4__desc { color: #3d4463; }
+  .sv4 .sv4__pack .sv4__price { grid-template-columns: auto auto; column-gap: 6px; row-gap: 0; align-items: baseline; }
+  .sv4 .sv4__pack .sv4__price strong { grid-column: 1; font-size: 1.25rem; }
+  .sv4 .sv4__pack .sv4__price s { grid-column: 2; font-size: 0.8125rem; }
+  .sv4 .sv4__pack .sv4__save { grid-column: 1 / -1; font-size: 0.75rem; }
+  .sv4 .sv4__pack.is-on .sv4__price s { color: #6b7280; }
+  .sv4 .sv4__pack.is-on .sv4__save { color: #1f8f3a; }
+  /* pack card price block (mockup): -% pill, price, crossed-out regular price, then price per night */
+  .sv4 .sv4__pack .sv4__price { grid-template-columns: auto auto auto; column-gap: 6px; row-gap: 2px; align-items: center; justify-items: end; }
+  .sv4 .sv4__pack .sv4__off { grid-column: 1; padding: 2px 6px; border-radius: 5px; background: #e0245e; color: #fff; font-size: 0.75rem; font-weight: 800; line-height: 1.3; }
+  .sv4 .sv4__pack .sv4__off:empty { display: none; }
+  .sv4 .sv4__pack .sv4__price strong { grid-column: 2; }
+  .sv4 .sv4__pack .sv4__price s { grid-column: 3; }
+  .sv4 .sv4__pack .sv4__save { display: none; }
+  .sv4 .sv4__pack .sv4__night { grid-column: 1 / -1; color: rgb(232 236 253 / 0.7); font-size: 0.75rem; }
+  .sv4 .sv4__pack .sv4__night:empty { display: none; }
+  .sv4 .sv4__pack.is-on .sv4__night { color: #3d4463; }
+  @media screen and (max-width: 360px) { .sv4 .sv4__pack .sv4__price { grid-template-columns: auto auto; } .sv4 .sv4__pack .sv4__off { grid-column: 1 / -1; justify-self: end; } .sv4 .sv4__pack .sv4__price strong { grid-column: 1; } .sv4 .sv4__pack .sv4__price s { grid-column: 2; } }
 </style>
 
 <script type="module">
@@ -486,6 +517,12 @@
           card.querySelector('[data-p]').textContent = this.money(price);
           card.querySelector('[data-w]').textContent = v.was > price ? short(v.was) : '';
           card.querySelector('[data-s]').textContent = v.was > price ? saveTpl.replace('[amount]', this.money(v.was - price)) : '';
+          const offPct = v.was > price ? Math.round((1 - price / v.was) * 100) : 0;
+          const offEl = card.querySelector('[data-off]');
+          if (offEl) offEl.textContent = offPct > 0 ? `-${offPct}%` : '';
+          const pk = this.data.packs[i - 1] || {};
+          const nEl = card.querySelector('[data-n]');
+          if (nEl) nEl.textContent = pk.nights ? `${this.money(Math.round(price / pk.nights))}/night${pk.both ? ' for both' : ''}` : '';
         });
         const v = this.variant();
         const plan = this.planOf(v);
