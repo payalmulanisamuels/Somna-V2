@@ -100,7 +100,7 @@
           "type": "item",
           "settings": {
             "heading": "2. Shipping Rates and Estimates",
-            "text": "<p>We currently ship within the United States only.</p><p>Standard shipping is a flat $4.95 on every delivery, with no minimum purchase required.</p><p>This applies to one-time orders and to every Subscribe &amp; Save delivery, including renewals.</p><p>The shipping cost is shown on the product page, in your cart and at checkout before you pay.</p><p>Delivery typically takes 7–9 business days from the date your order ships.</p>"
+            "text": "<p>We currently ship within the United States only.</p><p>Standard shipping is free on orders of $30 or more. Orders under $30 have a $4.95 shipping charge.</p><p>This applies to one-time orders and to every Subscribe &amp; Save delivery, including renewals.</p><p>The shipping cost is shown on the product page, in your cart and at checkout before you pay.</p><p>Delivery typically takes 7–9 business days from the date your order ships.</p>"
           }
         },
         "item_3": {

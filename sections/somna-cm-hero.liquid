@@ -117,6 +117,32 @@
     .cmh--bgm .cmh__mob::before { content: ""; position: absolute; inset: 0 0 auto; height: 32%; background: linear-gradient(var(--cmh-bg), transparent); z-index: 1; }
     .cmh--bgm .cmh__copy { z-index: 2; }
   }
+  /* big "Up to / 65% / OFF" headline, badge dot, second subheading (homepage design 30 Nov) */
+  .cmh__badge--dot { display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px; border-radius: 8px; box-shadow: 4px 6px 0 #f3feee; font-size: clamp(0.875rem, 3.6vw, 1rem); }
+  .cmh__badge--dot::before { content: ""; flex: none; width: 11px; height: 11px; border-radius: 50%; background: #e5484d; box-shadow: 0 0 0 4px rgb(229 72 77 / 0.25); }
+  .cmh__big { margin: 16px 0 0; text-transform: uppercase; }
+  .cmh__big-top { display: block; margin-bottom: 4px; color: #f3feee; font: 800 clamp(1.25rem, 6vw, 1.75rem)/1 var(--font-body--family, sans-serif); letter-spacing: 0.28em; }
+  .cmh__big-row { display: flex; align-items: flex-end; justify-content: center; gap: 0.1em; white-space: nowrap; }
+  .cmh__big-num { color: var(--cmh-accent); font: 700 clamp(6rem, 33vw, 9.5rem)/0.84 var(--cmh-cond); letter-spacing: -0.02em; text-shadow: 0 0.05em 0 #5562d6, 0 0 44px rgb(175 189 248 / 0.35); }
+  .cmh__big-off { margin-bottom: 0.1em; color: #f3feee; font: 700 clamp(3rem, 15vw, 4.5rem)/0.84 var(--cmh-cond); }
+  .cmh__big + .cmh__sub { margin-top: 22px; }
+  .cmh__sub2 { max-width: 24em; margin: 4px 0 0; color: var(--cmh-accent); font-size: clamp(1.125rem, 4.6vw, 1.5rem); font-weight: 800; line-height: 1.2; }
+  .cmh__trust { font-size: 0.9375rem; color: rgb(255 255 255 / 0.85); }
+  @media screen and (min-width: 990px) {
+    .cmh__big-top { font-size: clamp(1.75rem, 2.4vw, 2.5rem); }
+    .cmh__big-row { justify-content: flex-start; }
+    .cmh__big-num { font-size: clamp(8rem, 13vw, 14rem); }
+    .cmh__big-off { font-size: clamp(4rem, 6.2vw, 7rem); }
+    .cmh__sub2 { font-size: clamp(1.375rem, 1.8vw, 1.75rem); }
+    .cmh__btn { min-width: clamp(360px, 30vw, 480px); height: clamp(56px, 4.4vw, 68px); font-size: clamp(1.375rem, 1.9vw, 1.875rem); border-radius: 16px; }
+  }
+  @media screen and (max-width: 989px) {
+    .cmh--bgm .cmh__inner { padding-top: var(--header-group-height, 0px); }
+    .cmh--bgm .cmh__mob { order: -1; margin: 0 -20px -30px; }
+    .cmh--bgm .cmh__mob img { aspect-ratio: 1170 / 760; object-fit: cover; object-position: 50% 52%; }
+    .cmh--bgm .cmh__mob::before { display: none; }
+    .cmh--bgm .cmh__mob::after { content: ""; position: absolute; inset: auto 0 0; height: 38%; background: linear-gradient(transparent, var(--cmh-bg)); }
+  }
   @media screen and (max-width: 360px) { .cmh__unit { min-width: 54px; } .cmh__card { gap: 10px; padding: 10px 12px; } .cmh__btn { min-width: 0; width: 100%; } }
 </style>
 
@@ -126,9 +152,12 @@
   {%- endif -%}
   <div class="cmh__inner">
     <div class="cmh__copy">
-      {%- if s.badge != blank -%}<p class="cmh__badge">{{ s.badge }}</p>{%- endif -%}
-      {%- if s.heading != blank -%}<{{ heading_tag }} class="cmh__title">{{ s.heading }}</{{ heading_tag }}>{%- endif -%}
+      {%- if s.badge != blank -%}<p class="cmh__badge{% if s.badge_dot %} cmh__badge--dot{% endif %}">{{ s.badge }}</p>{%- endif -%}
+      {%- if s.title_number != blank -%}
+        <{{ heading_tag }} class="cmh__big">{%- if s.title_top != blank -%}<span class="cmh__big-top">{{ s.title_top }}</span>{%- endif -%}<span class="cmh__big-row"><span class="cmh__big-num">{{ s.title_number }}</span>{%- if s.title_suffix != blank -%}<span class="cmh__big-off">{{ s.title_suffix }}</span>{%- endif -%}</span></{{ heading_tag }}>
+      {%- elsif s.heading != blank -%}<{{ heading_tag }} class="cmh__title">{{ s.heading }}</{{ heading_tag }}>{%- endif -%}
       {%- if s.subheading != blank -%}<p class="cmh__sub">{{ s.subheading }}</p>{%- endif -%}
+      {%- if s.subheading_2 != blank -%}<p class="cmh__sub2">{{ s.subheading_2 }}</p>{%- endif -%}
       {%- if s.small_line != blank -%}<p class="cmh__small">{{ s.small_line }}</p>{%- endif -%}
       {%- if s.card_price != blank -%}
         <div class="cmh__card">
@@ -235,6 +264,11 @@
     { "type": "text", "id": "badge", "label": "Badge", "default": "Cyber Monday sale" },
     { "type": "text", "id": "heading", "label": "Headline", "default": "Up to 50% off" },
     { "type": "checkbox", "id": "is_h1", "label": "Use as the page's main heading (H1)", "default": true },
+    { "type": "text", "id": "title_top", "label": "Big headline: small line above", "info": "e.g. Up to" },
+    { "type": "text", "id": "title_number", "label": "Big headline: number", "info": "e.g. 65%. When set, replaces the Headline above." },
+    { "type": "text", "id": "title_suffix", "label": "Big headline: word after the number", "info": "e.g. Off" },
+    { "type": "text", "id": "subheading_2", "label": "Second subheading (accent colour)" },
+    { "type": "checkbox", "id": "badge_dot", "label": "Badge: red live dot", "default": false },
     { "type": "text", "id": "subheading", "label": "Subheading", "default": "Nasal strips and mouth tape for nose-breathing sleep." },
     { "type": "text", "id": "small_line", "label": "Small line", "default": "1 bag 40% off · 2 bags 45% off · Strips + Mouth Tape and bundles up to 50% off." },
     { "type": "header", "content": "Price card" },
@@ -249,7 +283,7 @@
     { "type": "header", "content": "Button" },
     { "type": "text", "id": "button_label", "label": "Button label", "default": "Claim up to 50% off" },
     { "type": "url", "id": "button_link", "label": "Button link" },
-    { "type": "text", "id": "trust_line", "label": "Line under the button", "default": "30-night guarantee · Free shipping over $35 · Cancel anytime" },
+    { "type": "text", "id": "trust_line", "label": "Line under the button", "default": "30-night guarantee · Free shipping over $30 · Cancel anytime" },
     { "type": "header", "content": "Review row" },
     { "type": "checkbox", "id": "show_proof", "label": "Show review row", "default": true },
     { "type": "product_list", "id": "review_products", "label": "Products for the rating and customer photos", "limit": 5 },
