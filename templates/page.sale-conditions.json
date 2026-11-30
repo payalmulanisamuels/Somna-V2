@@ -69,7 +69,7 @@
       "settings": {
         "size": "title",
         "eyebrow": "Somna policies",
-        "heading": "",
+        "heading": "Cyber Monday Sale: Terms & Conditions",
         "pills_label": "Policies",
         "background": "#0b0f1d",
         "text_color": "#f3feee",
@@ -95,21 +95,54 @@
         "item_1": {
           "type": "item",
           "settings": {
-            "heading": "1. 70% off Subscribe & Save",
-            "text": "<ul><li><strong>When:</strong> Fri 27 Nov 2026, 12:00 AM ET to Wed 2 Dec 2026, 11:59 PM PT.</li><li><strong>What:</strong> 70% off Subscribe &amp; Save orders, site wide.</li><li><strong>Pack options:</strong> 1 Bag and 4 Bags (3+1) on Nasal Strips, Mouth Tape and the Sleep Bundle. The 2 Bags option has been removed from every product.</li><li><strong>Nasal Strips and Mouth Tape:</strong> the 70% discount applies to your first delivery. Later deliveries renew at the regular Subscribe &amp; Save price of $22.95 per bag.</li><li><strong>Sleep Bundle, The Color Set and Season Bundle:</strong> your sale price stays the same on every delivery.</li><li><strong>Not included:</strong> one-time purchases, which are 60% off during the sale.</li><li>Subscriptions renew automatically at the delivery interval you choose. Skip, pause or cancel anytime.</li></ul>"
+            "heading": "Up to 65% off",
+            "text": "<ul><li><strong>When:</strong> Mon 30 Nov 2026, 12:00 AM ET to Wed 2 Dec 2026, 11:59 PM PT.</li><li><strong>What:</strong> up to 50% off one-time purchases and up to 65% off your first Subscribe &amp; Save order on Nasal Strips, Mouth Tape and all bundles. Discounts are off the regular price of $40 per bag. Sale prices are shown on the product page; no code needed.</li></ul>"
           }
         },
         "item_2": {
           "type": "item",
           "settings": {
-            "heading": "2. Buy 3, Get 1 FREE",
-            "text": "<ul><li><strong>When:</strong> Mon 30 Nov 2026, 12:00 AM ET to Wed 2 Dec 2026, 11:59 PM PT.</li><li><strong>What:</strong> one-time purchases of Nasal Strips and Mouth Tape. Mix and match: any combination of Strips and Tape counts.</li><li><strong>How it applies:</strong> choose the 1 Bag option and add 4 bags to your cart (for example 2 Strips + 2 Tape, or 3 Strips + 1 Tape). The 4th bag is free. The discount applies automatically at checkout, with no code needed.</li><li><strong>4 Bags option:</strong> the 4 Bags option is already 3 bags + 1 free (Buy 3, Get 1 Free built in). The free bag is not added again on top.</li><li><strong>Not included:</strong> subscriptions and bundles (Sleep Bundle, The Color Set, Season Bundle).</li></ul>"
+            "heading": "Nasal Strips and Mouth Tape",
+            "table": "Pack | Regular | One-time | Subscribe & Save (first order) | Then every delivery\n1 Bag (30 nights) | $40 | $23.95 (40% off) | $17.95 (55% off) | $24.95\n2 Bags (60 nights) | $80 | $43.95 (45% off) | $31.95 (60% off) | $49.95\nStrips + Mouth Tape (30 nights each) | $80 | $39.95 (50% off) | $27.95 (65% off) | $49.95"
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "heading": "Bundles",
+            "table": "Bundle | Regular | One-time (50% off) | Subscribe & Save (65% off) | Then every delivery\nSleep Bundle · 2 Sets | $160 | $79.95 | $55.95 | $55.95 (same)\nSleep Bundle · 4 Sets | $320 | $159.95 | $111.95 | $111.95 (same)\nThe Color Set | $120 | $59.95 | $41.95 | $41.95 (same)\nSeason Bundle | $240 | $119.95 | $83.95 | $83.95 (same)",
+            "table_note": "<p>Sleep Bundle 1 Set is the same as Strips + Mouth Tape above.</p>"
+          }
+        },
+        "item_4": {
+          "type": "item",
+          "settings": {
+            "heading": "Subscribe & Save",
+            "text": "<ul><li>The sale price applies to your first Subscribe &amp; Save order. Nasal Strips, Mouth Tape and Strips + Mouth Tape then renew at $24.95 per bag or $49.95 per 2-bag delivery. Other bundles stay at the sale price on every delivery.</li><li>Subscriptions renew automatically on the schedule you choose (every 30, 60 or 90 nights for Strips and Tape). Skip, pause or cancel anytime from your account.</li></ul>"
+          }
+        },
+        "item_5": {
+          "type": "item",
+          "settings": {
+            "heading": "Shipping",
+            "text": "<ul><li>Free standard shipping on orders of $30 or more. Orders under $30: $4.95 standard shipping. US only.</li></ul>"
+          }
+        },
+        "item_6": {
+          "type": "item",
+          "settings": {
+            "heading": "Also good to know",
+            "text": "<ul><li>3 free digital sleep guides with orders of 2 or more bags.</li><li>30-night money-back guarantee, counted from delivery.</li><li>Sale prices end Wed 2 Dec 2026, 11:59 PM PT. Orders placed after that are charged at regular prices.</li></ul>"
           }
         }
       },
       "block_order": [
         "item_1",
-        "item_2"
+        "item_2",
+        "item_3",
+        "item_4",
+        "item_5",
+        "item_6"
       ],
       "settings": {
         "show_toc": true,

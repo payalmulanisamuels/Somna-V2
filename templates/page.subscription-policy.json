@@ -93,18 +93,18 @@
           "type": "item",
           "settings": {
             "heading": "1. How Subscribe & Save Works",
-            "text": "<p>When you choose Subscribe & Save at checkout, your order is placed automatically on a recurring schedule at a discount off the one-time price. Strips and Tape: your first order is $14.95, then each pack renews at $22.95. Bundles stay the same price every delivery. Your delivery frequency is set by the size you choose:</p><ul><li>1 Bag / 1 Set: every month.</li><li>4 Bags / 4 Sets (3 + 1 free, 4-month supply): every 4 months.</li><li>The Color Set and Season Bundle: every 3 months.</li></ul>",
-            "sub_heading": "What you pay after your first order",
-            "sub_text": "<p>Sale prices apply to your first Subscribe & Save order. For Nasal Strips and Mouth Tape, later deliveries are charged at our regular Subscribe & Save price. For bundles, the sale price stays the same on every delivery.</p>",
-            "table": "Product | Pack | Price after your first order | Delivered every\nNasal Strips | 1 Bag | $22.95 | 30 days\nNasal Strips | 2 Bags | $44.95 | 60 days\nNasal Strips | 4 Bags | $66.95 | 120 days\nMouth Tape | 1 Bag | $22.95 | 30 days\nMouth Tape | 2 Bags | $44.95 | 60 days\nMouth Tape | 4 Bags | $66.95 | 120 days\nSleep Bundle | 1 Bag | $29.97 | 1 month\nSleep Bundle | 2 Bags | $59.94 | 2 months\nSleep Bundle | 4 Bags | $119.88 | 4 months\nThe Color Set | 3 Packs | $44.97 | 3 months\nSeason Bundle | 90 nights | $89.97 | 3 months",
-            "table_note": "<p>You can skip, pause or cancel anytime from your account before your next delivery is processed. $4.95 standard shipping applies to every delivery.</p>"
+            "text": "<p>When you choose Subscribe & Save, your order is placed automatically on the schedule you choose, at a discount off the regular price. It delivers automatically on your chosen schedule. Strips and Tape: your first bag is $17.95, then each bag renews at $24.95, $15.05 less than the regular $40 price. 2 bags and Strips + Mouth Tape: $31.95 and $27.95 for your first order, then $49.95 per delivery. Other bundles stay the same price on every delivery. Free shipping on orders of $30 or more. Skip, pause or cancel anytime.</p><p><strong>Delivery schedule</strong></p><ul><li>1 Bag: every 30, 60 or 90 nights (you choose).</li><li>2 Bags: every 60 or 90 nights (you choose).</li><li>Sleep Bundle: 1 Set (same as Strips + Mouth Tape) every 30, 60 or 90 nights; 2 Sets every 2 months; 4 Sets every 4 months.</li><li>The Color Set and Season Bundle: every 3 months.</li></ul>",
+            "sub_heading": "What you pay",
+            "sub_text": "<p>Your first Subscribe & Save order is charged at the sale price. For Nasal Strips, Mouth Tape and Strips + Mouth Tape, later deliveries are charged at the renewal price below. For the Sleep Bundle (2 and 4 Sets), The Color Set and Season Bundle, the price stays the same on every delivery.</p>",
+            "table": "Product | Pack | First order | Every delivery after | Delivered every\nNasal Strips | 1 Bag | $17.95 | $24.95 | 30, 60 or 90 nights\nNasal Strips | 2 Bags | $31.95 | $49.95 | 60 or 90 nights\nMouth Tape | 1 Bag | $17.95 | $24.95 | 30, 60 or 90 nights\nMouth Tape | 2 Bags | $31.95 | $49.95 | 60 or 90 nights\nStrips + Mouth Tape / Sleep Bundle | 1 Set | $27.95 | $49.95 | 30, 60 or 90 nights\nSleep Bundle | 2 Sets | $55.95 | $55.95 | 2 months\nSleep Bundle | 4 Sets | $111.95 | $111.95 | 4 months\nThe Color Set | 3 Bags | $41.95 | $41.95 | 3 months\nSeason Bundle | 90 nights | $83.95 | $83.95 | 3 months",
+            "table_note": "<p>Shipping: free standard shipping on orders of $30 or more; $4.95 on orders under $30. You can skip, pause or cancel anytime from your account before your next delivery is processed.</p>"
           }
         },
         "item_2": {
           "type": "item",
           "settings": {
             "heading": "2. Managing Your Subscription",
-            "text": "<p>You can skip an upcoming order, change your product or color, change your delivery frequency, update your quantity or tier, or update your payment and shipping details at any time from your account, with no need to contact support. Visit <a href=\"/account\">Manage my subscription →</a>.</p>"
+            "text": "<p>You can skip an upcoming order, change your product or color, change your delivery frequency, update your quantity or pack, or update your payment and shipping details at any time from your account, with no need to contact support. Visit <a href=\"/account\">Manage my subscription →</a>.</p>"
           }
         },
         "item_3": {
