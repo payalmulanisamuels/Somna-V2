@@ -1,0 +1,32 @@
+{%- comment -%}
+  JSON for one variant in the stacked buy box (somna-buy-v4): one-time price, regular "was" price and its
+  Subscribe & Save plans (first-order price and renewal price). Accepts: v, p (its product), s, once_factor, fb_rules
+{%- endcomment -%}
+{%- liquid
+  assign once = v.price | times: once_factor | divided_by: 100
+  assign was = v.price
+  if v.compare_at_price > was
+    assign was = v.compare_at_price
+  endif
+  assign p_fb = false
+  for fp in s.first_box_products
+    if fp.id == p.id
+      assign p_fb = true
+    endif
+  endfor
+  assign fb = 0
+  if p_fb
+    for r in fb_rules
+      assign r_parts = r | split: '='
+      assign r_title = r_parts.first | strip
+      if r_parts.size > 1 and r_title == v.title
+        assign fb = r_parts.last | strip | times: 100 | round
+      endif
+    endfor
+  endif
+-%}
+{"id":{{ v.id }},"available":{{ v.available | json }},"once":{{ once }},"was":{{ was }},"plans":[
+{%- for a in v.selling_plan_allocations -%}
+{%- assign lbl = a.selling_plan.name | split: ',' | first | strip -%}
+{"id":{{ a.selling_plan.id }},"label":{{ lbl | json }},"first":{{ a.price | minus: fb }},"renew":{{ a.price }}}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}]}

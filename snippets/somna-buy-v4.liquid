@@ -1,25 +1,46 @@
 {%- comment -%}
-  Somna buy box v4 (Reuben's stacked mockup). Rendered by somna-pdp-hero when "Stacked buy box" is on and the
-  product is in its list. Mobile first: packs are stacked, one price, one Add to cart.
-  Packs: 1 = the product's 1st size, 2 = its 2nd size, 3 = the bundle product (Strips + Mouth Tape: its first variant).
-  Prices come from the live variant prices:
-    one-time       = price less the store's one-time sale % (theme setting, applied at checkout by the "Sale" discount)
-    subscription   = selling plan price less the first-box amount (section "First-box discount" setting)
-    was            = the real regular price (compare-at price when higher), saving shown in dollars
+  Somna stacked buy box (Reuben's mockups, all product pages). Rendered by somna-pdp-hero when "Stacked buy box"
+  is on and the product is in its list.
+  Choose your pack (or What you get for one-pack products) · How to buy (Subscribe & save with delivery frequency,
+  or One-time) · free-shipping bar · one price · Add to cart · guarantee + delivery date · 3 facts.
+  Packs = the product's sizes (first colour; colour chips when it has colours), plus the bundle product as the last
+  pack for the products in "Bundle pack on". Names, lines and tags come from the section's "Pack copy" setting.
+  Prices are read from Shopify (variant price, compare-at, selling plans), so the box always matches checkout:
+    one-time = price less the store's one-time sale % (theme setting), was = compare-at price when higher,
+    subscription = selling plan price (first order less the section's first-box amount, if any).
   Accepts: product, s (section settings), once_factor, fb_rules, mode, section_id
 {%- endcomment -%}
 {%- liquid
-  assign sel = s.v4_default | default: 3
-  assign threshold = s.v4_free_ship | times: 100
-  assign threshold_money = threshold | money_without_trailing_zeros
-  assign ship_done = s.v4_ship_done | replace: '[threshold]', threshold_money
+  assign handle_key = product.handle
+
+  assign copy_line = ''
+  assign copy_rows = s.v4_copy | newline_to_br | split: '<br />'
+  for row in copy_rows
+    assign row_parts = row | split: '='
+    assign row_key = row_parts.first | strip
+    if row_parts.size > 1 and row_key == handle_key
+      assign copy_line = row | remove_first: row_parts.first | remove_first: '=' | strip
+    endif
+  endfor
+  assign copy_entries = copy_line | split: '|'
+
+  assign def_pack = s.v4_default
+  assign def_rows = s.v4_defaults | newline_to_br | split: '<br />'
+  for row in def_rows
+    assign row_parts = row | split: '='
+    assign row_key = row_parts.first | strip
+    if row_parts.size > 1 and row_key == handle_key
+      assign def_pack = row_parts.last | strip | plus: 0
+    endif
+  endfor
+
   assign facts = ''
   assign fact_rows = s.v4_facts | newline_to_br | split: '<br />'
   for row in fact_rows
     assign row_parts = row | split: '='
     assign row_key = row_parts.first | strip
     if row_parts.size > 1
-      if row_key == product.handle
+      if row_key == handle_key
         assign facts = row | remove_first: row_parts.first | remove_first: '=' | strip
         break
       elsif row_key == '*' and facts == ''
@@ -27,161 +48,207 @@
       endif
     endif
   endfor
+
+  assign c_idx = -1
+  for o in product.options_with_values
+    assign o_name = o.name | downcase | strip
+    if o_name == 'color' or o_name == 'colour'
+      assign c_idx = forloop.index0
+    endif
+  endfor
+  assign s_idx = 0
+  if c_idx == 0
+    assign s_idx = 1
+  endif
+  assign colors = ''
+  if c_idx >= 0
+    assign colors = product.options_with_values[c_idx].values
+  endif
+
+  assign single = product.has_only_default_variant
+  if single
+    assign sizes = 'one' | split: ','
+  else
+    assign sizes = product.options_with_values[s_idx].values
+  endif
+
+  assign has_bundle = false
+  if s.v4_bundle_product != blank and s.v4_bundle_product.id != product.id
+    for bp in s.v4_bundle_for
+      if bp.id == product.id
+        assign has_bundle = true
+      endif
+    endfor
+  endif
+
+  assign n_sizes = sizes.size
+  if copy_line != '' and single == false
+    assign n_sizes = copy_entries.size
+    if has_bundle
+      assign n_sizes = n_sizes | minus: 1
+    endif
+    if n_sizes > sizes.size
+      assign n_sizes = sizes.size
+    endif
+  endif
+  assign n_packs = n_sizes
+  if has_bundle
+    assign n_packs = n_packs | plus: 1
+  endif
+  if def_pack > n_packs or def_pack < 1
+    assign def_pack = n_packs
+  endif
+  assign threshold = s.v4_free_ship | times: 100
 -%}
 <somna-buy-v4
   class="sv4{% if mode == 'sub' %} is-sub{% endif %}"
-  data-sel="{{ sel }}"
   data-threshold="{{ threshold }}"
   data-currency="{{ cart.currency.iso_code }}"
   data-locale="{{ request.locale.iso_code }}"
   data-eta-min="{{ s.v4_eta_min }}"
   data-eta-max="{{ s.v4_eta_max }}"
   data-todo="{{ s.v4_ship_todo | escape }}"
-  data-done="{{ ship_done | escape }}"
+  data-done="{{ s.v4_ship_done | escape }}"
+  data-sub-line="{{ s.v4_sub_line | escape }}"
+  data-save="{{ s.v4_save_label | escape }}"
+  data-you="{{ s.v4_you_save | escape }}"
   data-added="{{ s.added_label | escape }}"
   data-error="{{ s.error_label | escape }}"
+  data-sold-out="{{ s.sold_out_label | escape }}"
 >
-  {%- capture sublines -%}{%- endcapture -%}
-  {%- capture addprices -%}{%- endcapture -%}
-  <div class="sv4__packs" role="radiogroup" aria-label="{{ s.packs_label | escape }}">
-    {%- for i in (1..3) -%}
+  <script type="application/json" data-sv4>
+    {"default": {{ def_pack }}, "mode": {{ mode | json }}, "colors": {% if colors != '' %}{{ colors | json }}{% else %}[]{% endif %}, "packs": [
+    {%- for i in (1..n_packs) -%}
       {%- liquid
-        if i < 3
-          assign p = product
-          assign vi = i | minus: 1
-          assign v = product.variants[vi]
+        assign ci = i | minus: 1
+        assign entry = copy_entries[ci] | default: ''
+        assign entry_parts = entry | split: '~'
+        assign is_bundle = false
+        if has_bundle and i == n_packs
+          assign is_bundle = true
+        endif
+        if is_bundle
+          assign bp = s.v4_bundle_product
+          assign bv = bp.variants | first
+          assign size_name = bv.option2 | default: bv.title
+        elsif single
+          assign size_name = product.title
         else
-          assign p = s.v4_bundle_product
-          assign v = p.variants | first
-        endif
-        if p == blank or v == blank
-          continue
-        endif
-        assign once = v.price | times: once_factor | divided_by: 100
-        assign was = v.price
-        if v.compare_at_price > was
-          assign was = v.compare_at_price
-        endif
-        assign alloc = v.selling_plan_allocations | first
-        assign p_fb = false
-        for fp in s.first_box_products
-          if fp.id == p.id
-            assign p_fb = true
-          endif
-        endfor
-        assign fb = 0
-        if p_fb
-          for r in fb_rules
-            assign r_parts = r | split: '='
-            assign r_title = r_parts.first | strip
-            if r_parts.size > 1 and r_title == v.title
-              assign fb = r_parts.last | strip | times: 100 | round
-            endif
-          endfor
-        endif
-        assign has_sub = false
-        assign first = once
-        assign renew = 0
-        if alloc
-          assign has_sub = true
-          assign renew = alloc.price
-          assign first = alloc.price | minus: fb
-        endif
-        assign size_name = v.title
-        if p.options_with_values.size == 2
-          assign size_name = v.option2
+          assign size_name = sizes[ci]
         endif
         assign bags = size_name | split: ' ' | first | plus: 0
         if bags < 1
           assign bags = 1
         endif
         assign nights = bags | times: s.nights_per_bag
-        if i < 3
-          assign name = size_name | downcase
-          assign desc = s.v4_nights_label | replace: '[nights]', nights
-          assign night_label = s.v4_night_label
-        else
-          assign name = s.v4_bundle_name | default: p.title
-          assign desc = s.v4_bundle_sub
-          assign night_label = s.v4_night_both
+        assign p_name = entry_parts[0] | strip | default: size_name
+        assign p_sub = entry_parts[1] | strip
+        if p_sub == blank and single == false
+          assign p_sub = s.v4_nights_label | replace: '[nights]', nights
         endif
-        assign n_once = once | times: 1.0 | divided_by: nights | round
-        assign n_first = first | times: 1.0 | divided_by: nights | round
-        assign save_once = was | minus: once
-        assign save_first = was | minus: first
-        assign pct_first = save_first | times: 100 | divided_by: was
-        assign save_once_m = save_once | money
-        assign save_first_m = save_first | money
-        assign renew_m = renew | money
-        case i
-          when 1
-            assign tag = s.v4_tag_1
-          when 2
-            assign tag = s.v4_tag_2
-          else
-            assign tag = s.v4_tag_3
-        endcase
+        assign p_tag = entry_parts[2] | strip
+        if p_tag == blank and single == false
+          case i
+            when 1
+              assign p_tag = s.v4_tag_1
+            when 2
+              assign p_tag = s.v4_tag_2
+            else
+              assign p_tag = s.v4_tag_3
+          endcase
+        endif
       -%}
-      <label class="sv4__pack{% unless has_sub %} sv4__pack--nosub{% endunless %}{% if i == sel %} is-on{% endif %}" data-pack="{{ i }}" data-id="{{ v.id }}" data-plan="{% if alloc %}{{ alloc.selling_plan.id }}{% endif %}" data-once="{{ once }}" data-first="{{ first }}"{% unless v.available %} data-soldout{% endunless %}>
-        <input class="sv4__radio" type="radio" name="sv4-{{ section_id }}" value="{{ i }}"{% if i == sel %} checked{% endif %}{% unless v.available %} disabled{% endunless %}>
-        {%- if tag != blank -%}<span class="sv4__tag">{{ tag }}</span>{%- endif -%}
+      {"tag": {{ p_tag | json }}, "name": {{ p_name | json }}, "sub": {{ p_sub | json }}, "v": {
+      {%- if is_bundle -%}
+        "": {% render 'somna-buy-v4-variant', v: bv, p: bp, s: s, once_factor: once_factor, fb_rules: fb_rules %}
+      {%- elsif single -%}
+        "": {% render 'somna-buy-v4-variant', v: product.variants.first, p: product, s: s, once_factor: once_factor, fb_rules: fb_rules %}
+      {%- else -%}
+        {%- assign first_v = true -%}
+        {%- for v in product.variants -%}
+          {%- assign v_size = v.options[s_idx] -%}
+          {%- if v_size == size_name -%}
+            {%- assign v_color = '' -%}{%- if c_idx >= 0 -%}{%- assign v_color = v.options[c_idx] -%}{%- endif -%}
+            {%- unless first_v -%},{%- endunless -%}{{ v_color | json }}: {% render 'somna-buy-v4-variant', v: v, p: product, s: s, once_factor: once_factor, fb_rules: fb_rules %}
+            {%- assign first_v = false -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+      }}{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+    ]}
+  </script>
+
+  <p class="sv4__h">{% if single %}{{ s.v4_single_heading }}{% else %}{{ s.v4_packs_heading }}{% endif %}</p>
+  <div class="sv4__packs" role="radiogroup" aria-label="{{ s.packs_label | escape }}">
+    {%- for i in (1..n_packs) -%}
+      <label class="sv4__card sv4__pack{% if i == def_pack %} is-on{% endif %}" data-pack="{{ i }}">
+        <input class="sv4__radio" type="radio" name="sv4-pack-{{ section_id }}" value="{{ i }}"{% if i == def_pack %} checked{% endif %}>
+        <span class="sv4__dot" aria-hidden="true"></span>
         <span class="sv4__info">
-          <span class="sv4__name">{{ name }}</span>
-          {%- if desc != blank -%}<span class="sv4__desc">{{ desc }}</span>{%- endif -%}
+          <span class="sv4__tag" data-tag></span>
+          <span class="sv4__name" data-name></span>
+          <span class="sv4__desc" data-sub></span>
         </span>
-        <span class="sv4__price sv4__price--once">
-          <span class="sv4__line">
-            <strong>{{ once | money }}</strong>
-            {%- if was > once -%}<s>{{ was | money }}</s>{%- endif -%}
-          </span>
-          <span class="sv4__meta">
-            {%- if save_once > 0 -%}<span class="sv4__save">{{ s.v4_save_label | replace: '[amount]', save_once_m }}</span>{%- endif -%}
-            <span class="sv4__night">{{ n_once | money }}{{ night_label }}</span>
-          </span>
+        <span class="sv4__price">
+          <strong data-p></strong>
+          <s data-w></s>
+          <span class="sv4__save" data-s></span>
         </span>
-        {%- if has_sub -%}
-          <span class="sv4__price sv4__price--sub">
-            <span class="sv4__line">
-              <strong>{{ first | money }}</strong>
-              {%- if was > first -%}<s>{{ was | money }}</s>{%- endif -%}
-            </span>
-            <span class="sv4__meta">
-              {%- if save_first > 0 -%}<span class="sv4__save">{{ s.v4_save_label | replace: '[amount]', save_first_m }}</span>{%- endif -%}
-              <span class="sv4__night">{{ n_first | money }}{{ night_label }}</span>
-            </span>
-          </span>
-        {%- endif -%}
       </label>
-      {%- capture line -%}{%- if has_sub -%}{{ s.v4_sub_line | replace: '[pct]', pct_first | replace: '[price]', renew_m }}{%- else -%}{{ s.v4_sub_none }}{%- endif -%}{%- endcapture -%}
-      {%- capture sublines -%}{{ sublines }}<span class="sv4__subline" data-subline="{{ i }}">{{ line }}</span>{%- endcapture -%}
-      {%- capture addprices -%}{{ addprices }}<span class="sv4__ap" data-ap="{{ i }}-once">{{ once | money }}</span><span class="sv4__ap" data-ap="{{ i }}-sub">{% if has_sub %}{{ first | money }}{% else %}{{ once | money }}{% endif %}</span>{%- endcapture -%}
     {%- endfor -%}
   </div>
 
-  <label class="sv4__subbox">
-    <input type="checkbox" data-sub{% if mode == 'sub' %} checked{% endif %}>
-    <span class="sv4__check" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></span>
-    <span class="sv4__sublines">{{ sublines }}</span>
-  </label>
+  {%- if colors.size > 1 -%}
+    <div class="sv4__colors" role="group" aria-label="{{ product.options_with_values[c_idx].name | escape }}">
+      <span class="sv4__colors-label">{{ product.options_with_values[c_idx].name }}: <strong data-color-name>{{ colors.first }}</strong></span>
+      {%- for c in colors -%}
+        {%- capture sw -%}{% render 'somna-swatch-color', name: c %}{%- endcapture -%}
+        <button type="button" class="sv4__swatch{% if forloop.first %} is-on{% endif %}" data-color="{{ c | escape }}" style="--sv4-dot: {{ sw | strip | default: '#afbdf8' }};" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"><span class="visually-hidden">{{ c }}</span></button>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+
+  <p class="sv4__h">{{ s.v4_buy_heading }}</p>
+  <div class="sv4__modes" role="radiogroup" aria-label="{{ s.mode_label | escape }}">
+    <label class="sv4__card sv4__mode{% if mode == 'sub' %} is-on{% endif %}" data-mode-card="sub">
+      <input class="sv4__radio" type="radio" name="sv4-mode-{{ section_id }}" value="sub"{% if mode == 'sub' %} checked{% endif %} data-mode>
+      <span class="sv4__dot" aria-hidden="true"></span>
+      <span class="sv4__mode-body">
+        <span class="sv4__mode-text" data-sub-text></span>
+        <span class="sv4__select-wrap">
+          <select class="sv4__select" aria-label="{{ s.plan_label | escape }}" data-plan></select>
+        </span>
+      </span>
+    </label>
+    <label class="sv4__card sv4__mode{% if mode != 'sub' %} is-on{% endif %}" data-mode-card="once">
+      <input class="sv4__radio" type="radio" name="sv4-mode-{{ section_id }}" value="once"{% if mode != 'sub' %} checked{% endif %} data-mode>
+      <span class="sv4__dot" aria-hidden="true"></span>
+      <span class="sv4__mode-body"><span class="sv4__mode-text">{{ s.v4_once_label }} · <span data-once-price></span></span></span>
+    </label>
+  </div>
 
   {%- if threshold > 0 -%}
     <div class="sv4__ship" data-ship>
-      <p data-ship-text>{{ s.v4_ship_todo | replace: '[amount]', threshold_money }}</p>
+      <p data-ship-text></p>
       <span class="sv4__track" aria-hidden="true"><span data-ship-bar></span></span>
     </div>
   {%- endif -%}
 
+  <p class="sv4__total"><strong data-total></strong><s data-total-was></s><span class="sv4__you" data-you></span></p>
+
   <button type="button" class="sv4__add" data-add>
-    <span>{{ s.add_label }}</span><span class="sv4__dot" aria-hidden="true"> · </span>{{ addprices }}
+    <span data-add-label>{{ s.add_label }}</span>
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5"/></svg>
   </button>
   <p class="sv4__status" role="status" data-status></p>
 
   <div class="sv4__assure">
     {%- if s.v4_guarantee != blank -%}
-      <p><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M10 2l6 2.5v4.8c0 4-2.6 7.1-6 8.7-3.4-1.6-6-4.7-6-8.7V4.5z"/><path d="M7 10l2 2 4-4.5" stroke-linecap="round"/></svg><span>{{ s.v4_guarantee }}</span></p>
+      <p><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M10 2l6 2.5v4.8c0 4-2.6 7.1-6 8.7-3.4-1.6-6-4.7-6-8.7V4.5z"/><path d="M7 10l2 2 4-4.5" stroke-linecap="round"/></svg><span>{{ s.v4_guarantee }}</span></p>
     {%- endif -%}
     {%- if s.v4_eta_label != blank -%}
-      <p><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2.5 5.5h9.5v8h-9.5zM12 8h3.2l2.3 2.6v2.9H12"/><circle cx="6" cy="14.5" r="1.6"/><circle cx="14.5" cy="14.5" r="1.6"/></svg><span>{{ s.v4_eta_label | replace: '[dates]', '<span data-eta></span>' }}</span></p>
+      <p><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 6.5L10 3l7 3.5v7L10 17l-7-3.5z"/><path d="M3 6.5L10 10l7-3.5M10 10v7"/></svg><span>{{ s.v4_eta_label | replace: '[dates]', '<strong data-eta></strong>' }}</span></p>
     {%- endif -%}
   </div>
 
@@ -190,89 +257,118 @@
       {%- assign fact_list = facts | split: '|' -%}
       {%- for f in fact_list -%}
         {%- assign ft = f | strip -%}
-        {%- if ft != blank -%}<li><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg>{{ ft }}</li>{%- endif -%}
+        {%- assign fl = ft | downcase -%}
+        {%- if ft != blank -%}
+          <li>
+            {%- if fl contains 'drug' -%}
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14z"/><path d="M5 19l7-7"/></svg>
+            {%- elsif fl contains 'gentle' or fl contains 'skin' -%}
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14.5A8 8 0 0 1 9.5 5a8 8 0 1 0 9.5 9.5z"/></svg>
+            {%- elsif fl contains 'bag' or fl contains 'pack' -%}
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="6" width="14" height="14" rx="2.5"/><path d="M8 6V4.5h8V6"/></svg>
+            {%- elsif fl contains 'nose' or fl contains 'mouth' -%}
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v9"/><path d="M12 13c-1.5 3-4.5 3.5-6 2.5M12 13c1.5 3 4.5 3.5 6 2.5"/><path d="M9 9.5C7 9.5 5 8.5 4 7M15 9.5c2 0 4-1 5-2.5"/></svg>
+            {%- else -%}
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            {%- endif -%}
+            <span>{{ ft }}</span>
+          </li>
+        {%- endif -%}
       {%- endfor -%}
     </ul>
   {%- endif -%}
 </somna-buy-v4>
-<style>
-  .sv4__info { flex: 1 1 auto; }
-  .sv4__meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px 6px; }
-  .sv4__price { flex: 0 1 auto; gap: 4px; max-width: 62%; }
-  .sv4 .sv4__facts { flex-wrap: nowrap; gap: 8px; }
-  .sv4 .sv4__facts li { white-space: nowrap; }
-  @media screen and (max-width: 420px) { .sv4 .sv4__facts { gap: 6px; font-size: 0.75rem; } }
-  @media screen and (max-width: 374px) { .sv4 .sv4__facts { flex-wrap: wrap; justify-content: flex-start; } }
-</style>
 
 <style>
-  .sv4 { display: grid; gap: 14px; margin-top: 18px; color: #f3feee; }
-  .sv4__packs { display: grid; gap: 16px; margin: 0; padding: 8px 0 0; border: 0; }
-  .sv4__pack { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 68px; padding: 18px 14px 12px; border: 1.5px solid rgb(243 254 238 / 0.24); border-radius: 12px; cursor: pointer; transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s; }
-  .sv4__pack:hover { border-color: rgb(243 254 238 / 0.55); }
-  .sv4__pack.is-on { border-color: #e1f36b; background: #f3feee; color: #0b0f1d; box-shadow: 0 0 0 1.5px #e1f36b; }
-  .sv4__pack[data-soldout] { opacity: 0.45; cursor: not-allowed; }
+  .sv4 { display: grid; gap: 14px; margin-top: 24px; color: #f3feee; }
+  .sv4__h { margin: 10px 0 -2px; color: #e8ecfd; font-size: 0.9375rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+  .sv4__packs, .sv4__modes { display: grid; gap: 12px; }
+  .sv4__card { position: relative; display: flex; align-items: center; gap: 14px; padding: 16px 18px; border: 1.5px solid rgb(175 189 248 / 0.28); border-radius: 14px; cursor: pointer; transition: border-color 0.2s, background-color 0.2s; }
+  .sv4__card:hover { border-color: rgb(175 189 248 / 0.6); }
+  .sv4__card.is-on { border: 2px solid #afbdf8; background: #1b2350; padding: 15.5px 17.5px; }
+  .sv4__card.is-soldout { opacity: 0.5; cursor: not-allowed; }
+  .sv4__card[hidden] { display: none; }
   .sv4__radio { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
-  .sv4__pack:has(.sv4__radio:focus-visible) { outline: 2px solid #afbdf8; outline-offset: 3px; }
-  .sv4__tag { position: absolute; top: 0; left: 12px; transform: translateY(-55%); padding: 3px 8px; border-radius: 5px; background: #4b5170; color: #f3feee; font-size: 0.6875rem; font-weight: 800; line-height: 1.25; letter-spacing: 0.06em; text-transform: uppercase; }
-  .sv4__pack[data-pack="2"] .sv4__tag { background: #afbdf8; color: #0b0f1d; }
-  .sv4__pack[data-pack="3"] .sv4__tag { background: #e1f36b; color: #0b0f1d; }
-  .sv4__info { display: grid; gap: 3px; min-width: 0; }
-  .sv4__name { font-size: 1.0625rem; font-weight: 800; line-height: 1.2; }
-  .sv4__desc { font-size: 0.8125rem; line-height: 1.3; opacity: 0.78; }
-  .sv4__price { display: grid; flex: none; justify-items: end; gap: 3px; text-align: right; }
-  .sv4__line { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; }
-  .sv4__line strong { font-size: 1.3125rem; font-weight: 800; line-height: 1; }
-  .sv4__line s { font-size: 0.8125rem; opacity: 0.6; }
-  .sv4__save { padding: 3px 6px; border-radius: 5px; background: #e1f36b; color: #0b0f1d; font-size: 0.6875rem; font-weight: 800; line-height: 1.2; white-space: nowrap; }
-  .sv4__pack.is-on .sv4__save { background: #0b0f1d; color: #e1f36b; }
-  .sv4__night { font-size: 0.75rem; line-height: 1.2; opacity: 0.78; }
-  .sv4.is-sub .sv4__price--once, .sv4:not(.is-sub) .sv4__price--sub { display: none; }
-  .sv4.is-sub .sv4__pack--nosub .sv4__price--once { display: grid; }
-  .sv4__subbox { position: relative; display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 10px; background: rgb(243 254 238 / 0.08); font-size: 0.9375rem; line-height: 1.35; cursor: pointer; }
-  .sv4__subbox input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-  .sv4__check { display: grid; flex: none; place-items: center; width: 22px; height: 22px; border: 2px solid #afbdf8; border-radius: 5px; color: #0b0f1d; }
-  .sv4__check svg { opacity: 0; }
-  .sv4__subbox input:checked + .sv4__check { border-color: #e1f36b; background: #e1f36b; }
-  .sv4__subbox input:checked + .sv4__check svg { opacity: 1; }
-  .sv4__subbox input:focus-visible + .sv4__check { outline: 2px solid #afbdf8; outline-offset: 2px; }
-  .sv4__subline, .sv4__ap { display: none; }
-  .sv4__subline strong { font-weight: 800; }
-  {%- for i in (1..3) %}
-  .sv4[data-sel="{{ i }}"] [data-subline="{{ i }}"] { display: inline; }
-  .sv4:not(.is-sub)[data-sel="{{ i }}"] [data-ap="{{ i }}-once"], .sv4.is-sub[data-sel="{{ i }}"] [data-ap="{{ i }}-sub"] { display: inline; }
-  {%- endfor %}
-  .sv4__ship p { margin: 0 0 7px; font-size: 0.875rem; line-height: 1.35; }
+  .sv4__card:has(.sv4__radio:focus-visible) { outline: 2px solid #e1f36b; outline-offset: 3px; }
+  .sv4__dot { position: relative; flex: none; width: 24px; height: 24px; border: 2px solid rgb(232 236 253 / 0.7); border-radius: 50%; }
+  .sv4__card.is-on .sv4__dot { border-color: #afbdf8; background: #afbdf8; }
+  .sv4__card.is-on .sv4__dot::after { content: ''; position: absolute; inset: 5px; border-radius: 50%; background: #1b2350; }
+  .sv4__info { display: grid; flex: 1 1 auto; gap: 2px; min-width: 0; }
+  .sv4__tag { color: #afbdf8; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+  .sv4__tag:empty { display: none; }
+  .sv4__name { font-size: 1.25rem; font-weight: 800; line-height: 1.2; }
+  .sv4__desc { color: rgb(232 236 253 / 0.72); font-size: 0.9375rem; line-height: 1.35; }
+  .sv4__desc:empty { display: none; }
+  .sv4__price { display: grid; flex: none; justify-items: end; gap: 1px; text-align: right; }
+  .sv4__price strong { font-size: 1.5rem; font-weight: 800; line-height: 1.15; }
+  .sv4__price s { color: rgb(232 236 253 / 0.55); font-size: 0.9375rem; }
+  .sv4__price s:empty, .sv4__save:empty { display: none; }
+  .sv4__save { color: #afbdf8; font-size: 0.875rem; font-weight: 800; }
+  .sv4__colors { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .sv4__colors-label { margin-right: 4px; color: rgb(232 236 253 / 0.8); font-size: 0.9375rem; }
+  .sv4__swatch { width: 30px; height: 30px; padding: 0; border: 2px solid transparent; border-radius: 50%; background: var(--sv4-dot); box-shadow: inset 0 0 0 2px #0b0f1d; cursor: pointer; }
+  .sv4__swatch.is-on { border-color: #afbdf8; }
+  .sv4__mode { align-items: flex-start; }
+  .sv4__mode .sv4__dot { margin-top: 1px; }
+  .sv4__mode-body { display: grid; flex: 1; gap: 10px; min-width: 0; }
+  .sv4__mode-text { font-size: 1.125rem; line-height: 1.4; }
+  .sv4__mode-text strong { font-weight: 800; }
+  .sv4__select-wrap { display: block; }
+  .sv4__mode:not(.is-on) .sv4__select-wrap { display: none; }
+  .sv4__select { width: 100%; min-height: 46px; padding: 0 40px 0 16px; border: 1.5px solid rgb(175 189 248 / 0.35); border-radius: 10px; background: #141a3d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23f3feee' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 16px center / 12px 8px no-repeat; color: #f3feee; font: inherit; font-size: 1rem; appearance: none; cursor: pointer; }
+  .sv4__ship { margin-top: 6px; }
+  .sv4__ship p { margin: 0 0 8px; font-size: 1rem; line-height: 1.35; }
   .sv4__ship strong { font-weight: 800; }
-  .sv4__track { display: block; height: 6px; overflow: hidden; border-radius: 999px; background: rgb(243 254 238 / 0.16); }
-  .sv4__track span { display: block; width: 0; height: 100%; border-radius: inherit; background: #afbdf8; transition: width 0.35s ease; }
-  .sv4__ship.is-done .sv4__track span { background: #e1f36b; }
-  .sv4__add { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; padding: 0 16px; border: 0; border-radius: 12px; background: #afbdf8; color: #0b0f1d; font-size: 1.0625rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer; transition: background-color 0.2s; }
-  .sv4__add:hover { background: #c6cffb; }
-  .sv4__add[disabled] { opacity: 0.6; cursor: wait; }
-  .sv4__dot { white-space: pre; }
-  .sv4__status { margin: -6px 0 0; font-size: 0.8125rem; }
+  .sv4__track { display: block; height: 7px; overflow: hidden; border-radius: 999px; background: rgb(175 189 248 / 0.18); }
+  .sv4__track span { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #7f8ef0, #afbdf8); transition: width 0.35s ease; }
+  .sv4__total { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 8px 0 2px; }
+  .sv4__total strong { font-size: 2.75rem; font-weight: 800; line-height: 1; letter-spacing: -0.01em; }
+  .sv4__total s { color: rgb(232 236 253 / 0.5); font-size: 1.5rem; }
+  .sv4__total s:empty, .sv4__you:empty { display: none; }
+  .sv4__you { padding: 5px 12px; border-radius: 8px; background: #afbdf8; color: #0b0f1d; font-size: 1.0625rem; font-weight: 800; }
+  .sv4__add { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 62px; padding: 0 20px; border: 0; border-radius: 14px; background: #afbdf8; box-shadow: 4px 5px 0 #f3feee; color: #0b0f1d; font-size: 1.375rem; font-weight: 900; letter-spacing: 0.03em; text-transform: uppercase; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s, background-color 0.2s; }
+  .sv4__add:hover { background: #c3cdfb; }
+  .sv4__add:active { transform: translate(2px, 3px); box-shadow: 2px 2px 0 #f3feee; }
+  .sv4__add[disabled] { opacity: 0.6; cursor: not-allowed; }
+  .sv4__status { margin: -4px 0 0; font-size: 0.875rem; }
   .sv4__status:empty { display: none; }
-  .sv4__assure { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 0.8125rem; line-height: 1.35; }
-  .sv4__assure p { display: flex; align-items: flex-start; gap: 6px; margin: 0; opacity: 0.88; }
-  .sv4__assure svg { flex: none; margin-top: 1px; color: #afbdf8; }
-  .sv4__facts { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 10px; margin: 0; padding: 12px 0 0; border-top: 1px solid rgb(243 254 238 / 0.16); list-style: none; font-size: 0.8125rem; }
-  .sv4__facts li { display: flex; align-items: center; gap: 5px; }
-  .sv4__facts svg { color: #e1f36b; }
-  @media screen and (max-width: 420px) {
-    .sv4__name { font-size: 1rem; }
-    .sv4__line strong { font-size: 1.1875rem; }
-    .sv4__assure { grid-template-columns: 1fr; gap: 6px; }
+  .sv4__assure { display: grid; gap: 10px; margin-top: 4px; font-size: 1.0625rem; line-height: 1.4; }
+  .sv4__assure p { display: flex; align-items: flex-start; gap: 12px; margin: 0; }
+  .sv4__assure svg { flex: none; margin-top: 2px; color: #afbdf8; }
+  .sv4__assure strong { font-weight: 800; }
+  .sv4__facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 6px 0 0; padding: 20px 0 0; border-top: 1px solid rgb(175 189 248 / 0.2); list-style: none; text-align: center; }
+  .sv4__facts li { display: grid; justify-items: center; gap: 8px; font-size: 1rem; font-weight: 600; line-height: 1.25; }
+  .sv4__facts svg { color: #afbdf8; }
+  @media screen and (max-width: 749px) {
+    .sv4 { gap: 12px; margin-top: 18px; }
+    .sv4__card { gap: 12px; padding: 13px 14px; }
+    .sv4__card.is-on { padding: 12.5px 13.5px; }
+    .sv4__dot { width: 22px; height: 22px; }
+    .sv4__name { font-size: 1.0625rem; }
+    .sv4__desc { font-size: 0.8125rem; }
+    .sv4__tag { font-size: 0.6875rem; }
+    .sv4__price strong { font-size: 1.25rem; }
+    .sv4__price s { font-size: 0.8125rem; }
+    .sv4__save { font-size: 0.75rem; }
+    .sv4__mode-text { font-size: 0.9375rem; }
+    .sv4__select { min-height: 42px; font-size: 0.9375rem; }
+    .sv4__ship p { font-size: 0.875rem; }
+    .sv4__total strong { font-size: 2.125rem; }
+    .sv4__total s { font-size: 1.125rem; }
+    .sv4__you { font-size: 0.875rem; }
+    .sv4__add { min-height: 56px; font-size: 1.125rem; }
+    .sv4__assure { font-size: 0.875rem; }
+    .sv4__facts li { font-size: 0.8125rem; }
   }
   @media screen and (max-width: 374px) {
-    .sv4__pack { gap: 8px; padding: 17px 10px 10px; }
-    .sv4__line { gap: 4px; }
-    .sv4__line strong { font-size: 1.0625rem; }
-    .sv4__save { padding: 2px 4px; font-size: 0.5625rem; }
-    .sv4__desc, .sv4__night, .sv4__line s { font-size: 0.6875rem; }
-    .sv4__subbox { font-size: 0.8125rem; }
-    .sv4__add { font-size: 0.9375rem; }
-    .sv4__facts { justify-content: flex-start; font-size: 0.75rem; }
+    .sv4__card { gap: 10px; padding: 12px 10px; }
+    .sv4__card.is-on { padding: 11.5px 9.5px; }
+    .sv4__name { font-size: 0.9375rem; }
+    .sv4__price strong { font-size: 1.0625rem; }
+    .sv4__mode-text { font-size: 0.8125rem; }
+    .sv4__total strong { font-size: 1.75rem; }
+    .sv4__add { font-size: 1rem; }
+    .sv4__facts li { font-size: 0.75rem; }
   }
 </style>
 
@@ -281,39 +377,135 @@
   if (!customElements.get('somna-buy-v4')) {
     customElements.define('somna-buy-v4', class extends HTMLElement {
       connectedCallback() {
+        try { this.data = JSON.parse(this.querySelector('[data-sv4]').textContent); } catch (e) { return; }
         this.money = (c) => somnaMoney(c, this.dataset.currency, this.dataset.locale);
-        this.sub = this.querySelector('[data-sub]');
+        this.pack = this.data.default;
+        this.color = this.data.colors[0] || '';
+        this.mode = this.data.mode === 'sub' ? 'sub' : 'once';
+        this.planSel = this.querySelector('[data-plan]');
+        this.addText = this.querySelector('[data-add-label]').textContent;
         this.cartTotal = 0;
         this.justAdded = false;
-        this.addEventListener('change', (e) => {
-          if (e.target.matches('.sv4__radio')) { this.dataset.sel = e.target.value; this.justAdded = false; this.paint(); }
-          if (e.target === this.sub) { this.classList.toggle('is-sub', this.sub.checked); this.justAdded = false; this.paint(); }
+        this.querySelectorAll('.sv4__pack').forEach((card) => {
+          const p = this.data.packs[Number(card.dataset.pack) - 1];
+          card.querySelector('[data-tag]').textContent = p.tag || '';
+          card.querySelector('[data-name]').textContent = p.name || '';
+          card.querySelector('[data-sub]').textContent = p.sub || '';
         });
-        this.querySelector('[data-add]')?.addEventListener('click', () => this.add());
-        // links like "Choose 2+ packs" (#pack-2) pick that pack and scroll to it
+        this.addEventListener('change', (e) => {
+          const t = e.target;
+          if (t.name && t.name.startsWith('sv4-pack-')) { this.pack = Number(t.value); this.justAdded = false; this.syncPlans(); }
+          else if (t.matches('[data-mode]')) { this.mode = t.value; this.justAdded = false; }
+          else if (t === this.planSel) { this.mode = 'sub'; const r = this.querySelector('[data-mode][value="sub"]'); if (r) r.checked = true; }
+          this.paint();
+        });
+        this.addEventListener('click', (e) => {
+          const sw = e.target.closest('[data-color]');
+          if (sw) {
+            this.color = sw.dataset.color;
+            this.querySelectorAll('[data-color]').forEach((b) => { b.classList.toggle('is-on', b === sw); b.setAttribute('aria-pressed', String(b === sw)); });
+            const cn = this.querySelector('[data-color-name]');
+            if (cn) cn.textContent = this.color;
+            this.syncPlans();
+            this.paint();
+          }
+          if (e.target.closest('[data-add]')) this.add();
+        });
         this.onDocClick = (e) => {
           const a = e.target.closest('a[href*="#pack-"]');
           if (!a) return;
-          const n = a.getAttribute('href').split('#pack-')[1];
-          const r = this.querySelector(`.sv4__radio[value="${n}"]`);
-          if (!r || r.disabled) return;
+          const n = Number(a.getAttribute('href').split('#pack-')[1]);
+          const r = this.querySelector(`[name^="sv4-pack-"][value="${n}"]`);
+          if (!r) return;
           e.preventDefault();
           r.checked = true;
-          this.dataset.sel = n;
+          this.pack = n;
+          this.syncPlans();
           this.paint();
           this.scrollIntoView({ behavior: 'smooth', block: 'center' });
         };
         document.addEventListener('click', this.onDocClick);
+        this.syncPlans();
         this.eta();
         this.paint();
         this.loadCart();
       }
-      disconnectedCallback() { document.removeEventListener('click', this.onDocClick); }
-      pack() { return this.querySelector(`.sv4__pack[data-pack="${this.dataset.sel}"]`); }
-      price() {
-        const p = this.pack();
-        if (!p) return 0;
-        return this.sub?.checked && p.dataset.plan ? Number(p.dataset.first) : Number(p.dataset.once);
+      disconnectedCallback() { if (this.onDocClick) document.removeEventListener('click', this.onDocClick); }
+      variant(i = this.pack) {
+        const v = this.data.packs[i - 1].v;
+        return v[this.color] || v[''] || Object.values(v)[0];
+      }
+      niceLabel(l) {
+        const s = String(l);
+        const m = s.match(/every\s+(\d+)\s+(day|month)s?/i);
+        if (!m) return s;
+        const n = Number(m[1]);
+        const months = /month/i.test(m[2]) ? n : Math.round(n / 30);
+        return s.replace(m[0], months <= 1 ? 'every month' : `every ${months} months`);
+      }
+      every(l) { const m = this.niceLabel(l).toLowerCase().match(/every (\d+) months/); return m ? ` every ${m[1]} months` : '/month'; }
+      syncPlans() {
+        const v = this.variant();
+        const sel = this.planSel;
+        if (!sel) return;
+        const keepIdx = Math.max(0, sel.selectedIndex);
+        sel.innerHTML = v.plans.map((p) => `<option value="${p.id}">${this.niceLabel(p.label)}</option>`).join('');
+        if (v.plans.length) sel.selectedIndex = Math.min(keepIdx, v.plans.length - 1);
+        const subCard = this.querySelector('[data-mode-card="sub"]');
+        if (subCard) subCard.hidden = !v.plans.length;
+        if (!v.plans.length) { this.mode = 'once'; const r = this.querySelector('[data-mode][value="once"]'); if (r) r.checked = true; }
+      }
+      planOf(v) {
+        if (!v.plans.length) return null;
+        const id = Number(this.planSel && this.planSel.value);
+        return v.plans.find((p) => p.id === id) || v.plans[0];
+      }
+      priceOf(v, mode = this.mode) {
+        if (mode !== 'sub' || !v.plans.length) return v.once;
+        const idx = this.planSel ? Math.max(0, this.planSel.selectedIndex) : 0;
+        const p = v === this.variant() ? this.planOf(v) : (v.plans[idx] || v.plans[0]);
+        return p.first;
+      }
+      paint() {
+        this.classList.toggle('is-sub', this.mode === 'sub');
+        const saveTpl = this.dataset.save || 'Save [amount]';
+        const short = (c) => this.money(c).replace(/\.00$/, '');
+        this.querySelectorAll('.sv4__pack').forEach((card) => {
+          const i = Number(card.dataset.pack);
+          const v = this.variant(i);
+          const price = this.priceOf(v);
+          card.classList.toggle('is-on', i === this.pack);
+          card.classList.toggle('is-soldout', !v.available);
+          card.querySelector('[data-p]').textContent = this.money(price);
+          card.querySelector('[data-w]').textContent = v.was > price ? short(v.was) : '';
+          card.querySelector('[data-s]').textContent = v.was > price ? saveTpl.replace('[amount]', this.money(v.was - price)) : '';
+        });
+        const v = this.variant();
+        const plan = this.planOf(v);
+        const subText = this.querySelector('[data-sub-text]');
+        if (subText && plan) {
+          const pct = v.was > plan.first ? Math.round((1 - plan.first / v.was) * 100) : 0;
+          subText.innerHTML = (this.dataset.subLine || '').replace('[pct]', pct).replace('[price]', `${this.money(plan.renew)}${this.every(plan.label)}`);
+        }
+        const op = this.querySelector('[data-once-price]');
+        if (op) op.textContent = this.money(v.once);
+        this.querySelectorAll('[data-mode-card]').forEach((c) => c.classList.toggle('is-on', c.dataset.modeCard === this.mode));
+        const price = this.priceOf(v);
+        this.querySelector('[data-total]').textContent = this.money(price);
+        this.querySelector('[data-total-was]').textContent = v.was > price ? this.money(v.was) : '';
+        this.querySelector('[data-you]').textContent = v.was > price ? (this.dataset.you || 'You save [amount]').replace('[amount]', this.money(v.was - price)) : '';
+        const add = this.querySelector('[data-add]');
+        add.disabled = !v.available;
+        this.querySelector('[data-add-label]').textContent = v.available ? this.addText : this.dataset.soldOut;
+        const box = this.querySelector('[data-ship]');
+        const t = Number(this.dataset.threshold) || 0;
+        if (box && t) {
+          const total = this.cartTotal + (this.justAdded ? 0 : price);
+          const left = t - total;
+          box.classList.toggle('is-done', left <= 0);
+          box.querySelector('[data-ship-text]').innerHTML = left > 0 ? this.dataset.todo.replace('[amount]', `<strong>${this.money(left)}</strong>`) : this.dataset.done;
+          box.querySelector('[data-ship-bar]').style.width = `${Math.max(4, Math.min(100, (total / t) * 100))}%`;
+        }
       }
       async loadCart() {
         try {
@@ -322,38 +514,26 @@
         } catch (e) { this.cartTotal = 0; }
         this.paint();
       }
-      paint() {
-        this.querySelectorAll('.sv4__pack').forEach((l) => l.classList.toggle('is-on', l.dataset.pack === this.dataset.sel));
-        const box = this.querySelector('[data-ship]');
-        const t = Number(this.dataset.threshold) || 0;
-        if (!box || !t) return;
-        const total = this.cartTotal + (this.justAdded ? 0 : this.price());
-        const left = t - total;
-        box.classList.toggle('is-done', left <= 0);
-        box.querySelector('[data-ship-text]').innerHTML = left > 0 ? this.dataset.todo.replace('[amount]', `<strong>${this.money(left)}</strong>`) : this.dataset.done;
-        box.querySelector('[data-ship-bar]').style.width = `${Math.max(4, Math.min(100, (total / t) * 100))}%`;
-      }
       eta() {
         const el = this.querySelector('[data-eta]');
         if (!el) return;
         const add = (n) => { const d = new Date(); let k = 0; while (k < n) { d.setDate(d.getDate() + 1); const w = d.getDay(); if (w !== 0 && w !== 6) k += 1; } return d; };
-        const a = add(Number(this.dataset.etaMin) || 8);
-        const b = add(Number(this.dataset.etaMax) || 11);
-        const mon = (d) => d.toLocaleDateString('en-US', { month: 'short' });
-        el.textContent = mon(a) === mon(b) ? `${mon(a)} ${a.getDate()}–${b.getDate()}` : `${mon(a)} ${a.getDate()} – ${mon(b)} ${b.getDate()}`;
+        const f = (d) => d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }).replace(',', '');
+        el.textContent = `${f(add(Number(this.dataset.etaMin) || 7))} – ${f(add(Number(this.dataset.etaMax) || 9))}`;
       }
       async add() {
         if (this.busy) return;
-        const p = this.pack();
-        if (!p || p.hasAttribute('data-soldout')) return;
+        const v = this.variant();
+        if (!v || !v.available) return;
         const btn = this.querySelector('[data-add]');
         const st = this.querySelector('[data-status]');
+        const plan = this.mode === 'sub' ? this.planOf(v) : null;
         this.busy = true;
         btn.disabled = true;
         btn.setAttribute('aria-busy', 'true');
         st.textContent = '';
         try {
-          const cart = await somnaAddToCart(this, { id: p.dataset.id, quantity: 1, selling_plan: this.sub?.checked && p.dataset.plan ? p.dataset.plan : null });
+          const cart = await somnaAddToCart(this, { id: v.id, quantity: 1, selling_plan: plan ? plan.id : null });
           this.cartTotal = Number(cart.total_price) || this.cartTotal;
           this.justAdded = true;
           st.textContent = this.dataset.added;
