@@ -100,7 +100,7 @@
         "verified_label": "Verified Buyer",
         "main_shape": "square-fit",
         "main_drip": "none",
-        "below_media": "photos",
+        "below_media": "videos",
         "photos_heading": "",
         "photos_fill_from": [
           "nasal-strips",
