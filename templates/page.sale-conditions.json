@@ -173,7 +173,7 @@
         "item_6"
       ],
       "custom_css": [
-        "@media (max-width:749px){.somna-policy__table-wrap{overflow-x:auto}.somna-policy__table{min-width:560px;font-size:14px}.somna-policy__table th,.somna-policy__table td{word-break:normal;overflow-wrap:normal;padding:10px}}"
+        "@media (max-width:749px){.somna-policy__table-wrap{overflow-x:auto}.somna-policy__table{min-width:640px;table-layout:fixed;font-size:14px}.somna-policy__table th,.somna-policy__table td{width:20%;word-break:normal;overflow-wrap:normal;padding:10px}}"
       ],
       "settings": {
         "show_toc": true,
