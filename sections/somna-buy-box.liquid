@@ -179,6 +179,7 @@
     customElements.define('somna-buy-box', class extends HTMLElement {
       connectedCallback() {
         try { this.products = JSON.parse(this.querySelector('[data-products]').textContent); } catch (e) { this.products = []; }
+        this.qx = (s) => Array.prototype.find.call(this.querySelectorAll(s), (el) => !el.closest('.somna-buy__v4')) || null;
         if (!this.products.length) return;
         this.p = 0;
         this.mode = this.dataset.mode === 'once' ? 'once' : 'sub';
@@ -205,7 +206,7 @@
       render(first) {
         const p = this.products[this.p];
         const v = p.variants[this.v[this.p]];
-        const q = (s) => this.querySelector(s);
+        const q = (s) => this.qx(s);
         q('[data-tabs]').innerHTML = this.products.length < 2 ? '' : this.products.map((x, i) => `<button type="button" role="tab" class="somna-buy__tab" aria-selected="${i === this.p}" tabindex="${i === this.p ? 0 : -1}" data-tab="${i}">${this.esc(x.tab)}</button>`).join('');
         const media = p.media[this.m[this.p]] || p.media[0];
         const main = q('[data-main]');
@@ -257,9 +258,10 @@
         this.p = i;
         if (this.mode === 'sub' && this.products[i].variants[this.v[i]].plan == null) this.mode = 'once';
         this.render();
-        if (focus) this.querySelector(`[data-tab="${i}"]`)?.focus();
+        if (focus) this.qx(`[data-tab="${i}"]`)?.focus();
       }
       onClick = (e) => {
+        if (e.target.closest && e.target.closest('.somna-buy__v4')) return;
         const tab = e.target.closest('[data-tab]');
         if (tab) { this.select(Number(tab.dataset.tab)); return; }
         const thumb = e.target.closest('[data-media]');
@@ -267,11 +269,13 @@
         if (e.target.closest('[data-add]')) this.add();
       };
       onChange = (e) => {
-        if (e.target.matches('[data-pack]')) { this.v[this.p] = Number(e.target.value); if (this.mode === 'sub' && this.products[this.p].variants[this.v[this.p]].plan == null) this.mode = 'once'; this.render(); this.querySelector(`[data-pack][value="${e.target.value}"]`)?.focus(); }
-        if (e.target.matches('[data-plan]')) { this.fi = e.target.selectedIndex; this.render(); this.querySelector('[data-plan]')?.focus(); return; }
-        if (e.target.matches('[data-mode-input]')) { this.mode = e.target.value; this.render(); this.querySelector(`[data-mode-input][value="${this.mode}"]`)?.focus(); }
+        if (e.target.closest && e.target.closest('.somna-buy__v4')) return;
+        if (e.target.matches('[data-pack]')) { this.v[this.p] = Number(e.target.value); if (this.mode === 'sub' && this.products[this.p].variants[this.v[this.p]].plan == null) this.mode = 'once'; this.render(); this.qx(`[data-pack][value="${e.target.value}"]`)?.focus(); }
+        if (e.target.matches('[data-plan]')) { this.fi = e.target.selectedIndex; this.render(); this.qx('[data-plan]')?.focus(); return; }
+        if (e.target.matches('[data-mode-input]')) { this.mode = e.target.value; this.render(); this.qx(`[data-mode-input][value="${this.mode}"]`)?.focus(); }
       };
       onKey = (e) => {
+        if (e.target.closest && e.target.closest('.somna-buy__v4')) return;
         const tab = e.target.closest('[data-tab]');
         if (!tab) return;
         const n = this.products.length;
@@ -284,8 +288,8 @@
         const p = this.products[this.p];
         const v = p.variants[this.v[this.p]];
         if (!v.available) return;
-        const btn = this.querySelector('[data-add]');
-        const status = this.querySelector('[data-status]');
+        const btn = this.qx('[data-add]');
+        const status = this.qx('[data-status]');
         this.busy = true;
         btn.setAttribute('aria-busy', 'true');
         btn.disabled = true;
