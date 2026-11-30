@@ -305,7 +305,11 @@
         "v4_cb_line": "[prices] every [freq]. Cancel online anytime.",
         "v4_tag_1": "Best for beginners",
         "nights_per_bag": 30,
-        "use_v4": true
+        "use_v4": true,
+        "first_box_products": [
+          "nasal-strips",
+          "mouth-tape"
+        ]
       }
     }
   },
