@@ -1032,6 +1032,9 @@
         "t1",
         "t2"
       ],
+      "custom_css": [
+        ".somna-sale-table__table td.somna-sale-table__size {white-space: normal; min-width: 160px; line-height: 1.3; }"
+      ],
       "settings": {
         "background_color": "#f4fef3",
         "eyebrow": "Stock up",
