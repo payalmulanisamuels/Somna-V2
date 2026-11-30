@@ -1154,7 +1154,7 @@
                 "answer": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Strips and Tape: your first bag is $17.95, then each bag renews at $24.95, $15.05 less than the regular $40 price. 2 bags and Strips + Mouth Tape: $31.95 and $27.95 for your first order, then $49.95 per delivery. Other bundles stay the same price on every delivery. Free shipping on orders of $30 or more. Skip, pause or cancel anytime.</p>",
+                    "text": "<p>Strips and Tape: your first bag is $17.95, then each bag renews at $24.95, $15.05 less than the regular $40 price. 2 bags and Strips + Mouth Tape: $31.95 and $27.95 for your first order, then $49.95 per delivery. Other bundles stay the same price on every delivery. $4.95 shipping per delivery. Skip, pause or cancel anytime.</p>",
                     "width": "100%",
                     "max_width": "none",
                     "alignment": "left",
@@ -1274,7 +1274,7 @@
                 "answer": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Free US shipping on orders of $30 or more. Orders under $30 have a $4.95 shipping charge.</p>",
+                    "text": "<p>US shipping is $4.95 on every delivery.</p>",
                     "width": "100%",
                     "max_width": "none",
                     "alignment": "left",
