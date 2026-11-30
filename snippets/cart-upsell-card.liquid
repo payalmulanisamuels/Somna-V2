@@ -11,6 +11,8 @@
   @param {object} [cart_item] - A cart line: the card adds one more of that line (same variant and plan, e.g. "+1 bag").
   @param {string} [swap_key] - A cart line key: "Swap" removes that line, then adds this product.
   @param {boolean} [no_auto_badge] - Don't fill an empty badge with the saving percentage.
+  @param {string} [plan_mode] - "sub" or "once": add with that purchase type and show its price.
+  @param {boolean} [hide_compare] - Don't show the struck-through regular price.
 {%- enddoc -%}
 
 {%- liquid
@@ -81,6 +83,24 @@
       assign upsell_price = cart_item.final_price
       assign upsell_selling_plan = cart_item.selling_plan_allocation.selling_plan.id | default: ''
     endif
+    # plan_mode: force the purchase type ("sub" = first Subscribe & Save plan, "once" = one-time sale price)
+    if plan_mode == 'sub'
+      assign pm_alloc = upsell_variant.selling_plan_allocations.first
+      if pm_alloc
+        capture pm_fb
+          render 'somna-first-box-off', product: product, variant: upsell_variant
+        endcapture
+        assign upsell_price = pm_fb | strip | plus: 0 | times: -1 | plus: pm_alloc.price
+        assign upsell_selling_plan = pm_alloc.selling_plan.id
+      endif
+    elsif plan_mode == 'once'
+      assign upsell_selling_plan = ''
+      assign upsell_price = upsell_variant.price
+      if settings.somna_once_discount > 0 and product.selling_plan_groups.size > 0
+        assign pm_factor = 100 | minus: settings.somna_once_discount
+        assign upsell_price = upsell_variant.price | times: pm_factor | divided_by: 100
+      endif
+    endif
     assign upsell_compare = upsell_variant.price
     if upsell_variant.compare_at_price > upsell_compare
       assign upsell_compare = upsell_variant.compare_at_price
@@ -138,7 +158,7 @@
           {%- endif -%}
           <span class="hz-minicart-upsell__prices">
             <span class="hz-minicart-upsell__price">{{ upsell_price | money }}</span>
-            {%- if upsell_compare > upsell_price -%}
+            {%- if upsell_compare > upsell_price and hide_compare != true -%}
               <s class="hz-minicart-upsell__compare">{{ upsell_compare | money }}</s>
             {%- endif -%}
           </span>
