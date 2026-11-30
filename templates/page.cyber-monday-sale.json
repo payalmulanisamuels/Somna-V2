@@ -338,7 +338,7 @@
           "nasal-strips",
           "mouth-tape"
         ],
-        "first_box_off": "1 Bag = 7\n2 Bags = 18\nStrips + Mouth Tape = 22",
+        "first_box_off": "1 Bag = 10\n2 Bags = 20\nStrips + Mouth Tape = 0",
         "sticker": "70% off",
         "bogo_label": "BOGO"
       }
@@ -939,7 +939,7 @@
           "nasal-strips",
           "mouth-tape"
         ],
-        "first_box_off": "1 Bag = 7\n2 Bags = 18\nStrips + Mouth Tape = 22",
+        "first_box_off": "1 Bag = 10\n2 Bags = 20\nStrips + Mouth Tape = 0",
         "then_label": "then [price]",
         "footnote": "Delivered in 7–9 business days · 30-Night Money-Back Guarantee"
       }

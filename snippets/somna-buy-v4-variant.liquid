@@ -1,9 +1,11 @@
 {%- comment -%}
   JSON for one variant in the stacked buy box (somna-buy-v4): one-time price, regular "was" price and its
   Subscribe & Save plans (first-order price and renewal price). Accepts: v, p (its product), s, once_factor, fb_rules
-  For the products in "First-box discount on" (s.first_box_products):
-    one-time = price less the "One-time discount ($)" rule for this variant title (s.v4_once_off), when there is one
-    first order = plan price less the first-box rule for this variant title (fb_rules)
+  One-time = price less the matching "One-time discount ($)" rule (s.v4_once_off), else price less the store's one-time %:
+    "1 Bag = 23.99"              variant title, products in "First-box discount on" only
+    "sleep-bundle:2 Bags = 95.99"  product handle : text in the variant title
+    "the-colour-set = 71.99"     product handle (every variant)
+  First order = plan price less the first-box rule for this variant title (fb_rules, first-box products only).
   These amounts must match the store's automatic discounts, so the box shows what checkout charges.
 {%- endcomment -%}
 {%- liquid
@@ -14,17 +16,32 @@
     endif
   endfor
   assign once = v.price | times: once_factor | divided_by: 100
+  assign once_rules = s.v4_once_off | newline_to_br | split: '<br />'
+  for r in once_rules
+    assign r_parts = r | split: '='
+    if r_parts.size < 2
+      continue
+    endif
+    assign r_key = r_parts.first | strip
+    assign hit = false
+    if r_key contains ':'
+      assign k_handle = r_key | split: ':' | first | strip
+      assign k_title = r_key | split: ':' | last | strip
+      if k_handle == p.handle and v.title contains k_title
+        assign hit = true
+      endif
+    elsif r_key == p.handle
+      assign hit = true
+    elsif p_fb and r_key == v.title
+      assign hit = true
+    endif
+    if hit
+      assign once_cut = r_parts.last | strip | times: 100 | round
+      assign once = v.price | minus: once_cut
+    endif
+  endfor
   assign fb = 0
   if p_fb
-    assign once_rules = s.v4_once_off | newline_to_br | split: '<br />'
-    for r in once_rules
-      assign r_parts = r | split: '='
-      assign r_title = r_parts.first | strip
-      if r_parts.size > 1 and r_title == v.title
-        assign once_cut = r_parts.last | strip | times: 100 | round
-        assign once = v.price | minus: once_cut
-      endif
-    endfor
     for r in fb_rules
       assign r_parts = r | split: '='
       assign r_title = r_parts.first | strip

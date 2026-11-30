@@ -154,7 +154,7 @@
           "nasal-strips",
           "mouth-tape"
         ],
-        "first_box_off": "1 Bag = 7\n2 Bags = 18\nStrips + Mouth Tape = 22",
+        "first_box_off": "1 Bag = 10\n2 Bags = 20\nStrips + Mouth Tape = 0",
         "moon_text": "[nights] nights left · ends [date]",
         "trust_1": "30 night money back guarantee",
         "trust_2": "Try SOMNA with confidence.",
@@ -236,7 +236,7 @@
         "v4_eta_max": 9,
         "v4_facts": "nasal-strips = Drug-free | Gentle on skin | 30 per bag\nmouth-tape = Drug-free | Gentle on skin | 30 per bag\nsleep-bundle = Drug-free | Gentle on skin | Nose + mouth in one\nthe-colour-set = Drug-free | Gentle on skin | 3 colors\nseason-bundle = Drug-free | Gentle on skin | Nose + mouth in one",
         "v4_sub_line_step": "<strong>Subscribe & save [pct]%</strong> · [first], then [price] · cancel anytime",
-        "v4_once_off": "1 Bag = 16.05\n2 Bags = 36.05\nStrips + Mouth Tape = 40.05"
+        "v4_once_off": "1 Bag = 23.99\n2 Bags = 47.99\nStrips + Mouth Tape = 47.99\nsleep-bundle:1 Bag = 47.99\nsleep-bundle:2 Bags = 95.99\nsleep-bundle:4 Bags = 191.99\nthe-colour-set = 71.99\nseason-bundle = 143.99"
       }
     },
     "recently_viewed": {
@@ -250,7 +250,7 @@
         "heading": "Still thinking about it?",
         "price_prefix": "From",
         "first_box_handles": "nasal-strips, mouth-tape",
-        "first_box_off": "1 Bag = 7\n2 Bags = 18\nStrips + Mouth Tape = 22",
+        "first_box_off": "1 Bag = 10\n2 Bags = 20\nStrips + Mouth Tape = 0",
         "subscribe_label": "Subscribe & Save",
         "button_label": "Shop now",
         "prev_label": "Previous products",
@@ -2229,7 +2229,7 @@
         "heading": "Still thinking about it?",
         "price_prefix": "From",
         "first_box_handles": "nasal-strips, mouth-tape",
-        "first_box_off": "1 Bag = 7\n2 Bags = 18\nStrips + Mouth Tape = 22",
+        "first_box_off": "1 Bag = 10\n2 Bags = 20\nStrips + Mouth Tape = 0",
         "subscribe_label": "Subscribe & Save",
         "button_label": "Shop now",
         "prev_label": "Previous products",
