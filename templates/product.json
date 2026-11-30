@@ -214,7 +214,9 @@
         ],
         "v4_bundle_product": "sleep-bundle",
         "v4_default": 3,
-        "v4_free_ship": 50
+        "v4_free_ship": 35,
+        "v4_ship_todo": "You're [amount] away from free shipping",
+        "v4_ship_done": "You've unlocked <strong>free shipping</strong>"
       }
     },
     "recently_viewed": {
