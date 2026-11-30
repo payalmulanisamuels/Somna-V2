@@ -259,7 +259,8 @@
             "title": "Nasal Strips",
             "text": "For a blocked nose. Sits outside, drug-free.",
             "button_label": "Shop strips →",
-            "sticker": "Buy 3 get 1 free"
+            "sticker": "Buy 3 get 1 free",
+            "bogo": true
           }
         },
         "p2": {
@@ -270,7 +271,8 @@
             "title": "Mouth Tape",
             "text": "For mouth breathing. Gentle, easy peel-off.",
             "button_label": "Shop tape →",
-            "sticker": "Buy 3 get 1 free"
+            "sticker": "Buy 3 get 1 free",
+            "bogo": true
           }
         },
         "p3": {
@@ -336,7 +338,8 @@
           "mouth-tape"
         ],
         "first_box_off": "1 Bag = 8\n2 Bags = 15\n4 Bags = 22",
-        "sticker": "70% off"
+        "sticker": "70% off",
+        "bogo_label": "BOGO"
       }
     },
     "wave_shop_gifts": {

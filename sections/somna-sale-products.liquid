@@ -27,9 +27,13 @@
   assign n_strips = 0
   assign n_tape = 0
   assign n_bundles = 0
+  assign n_bogo = 0
   for block in section.blocks
     if block.type == 'product' and block.settings.product != blank
       assign n_all = n_all | plus: 1
+      if block.settings.bogo
+        assign n_bogo = n_bogo | plus: 1
+      endif
       case block.settings.filter
         when 'strips'
           assign n_strips = n_strips | plus: 1
@@ -56,6 +60,7 @@
       {%- if s.show_filters and n_all > 1 -%}
         <div class="somna-sale-products__filters" role="group" aria-label="{{ s.filters_label | escape }}">
           <button type="button" class="somna-sale-products__filter" data-filter="all" aria-pressed="true">{{ s.all_label | escape }} ({{ n_all }})</button>
+          {%- if n_bogo > 0 -%}<button type="button" class="somna-sale-products__filter" data-filter="bogo" aria-pressed="false">{{ s.bogo_label | escape }}</button>{%- endif -%}
           {%- if n_strips > 0 -%}<button type="button" class="somna-sale-products__filter" data-filter="strips" aria-pressed="false">{{ s.strips_label | escape }}</button>{%- endif -%}
           {%- if n_tape > 0 -%}<button type="button" class="somna-sale-products__filter" data-filter="tape" aria-pressed="false">{{ s.tape_label | escape }}</button>{%- endif -%}
           {%- if n_bundles > 0 -%}<button type="button" class="somna-sale-products__filter" data-filter="bundles" aria-pressed="false">{{ s.bundles_label | escape }}</button>{%- endif -%}
@@ -79,7 +84,7 @@
             endif
             assign pic = b.image | default: p.metafields.custom.card_image.value | default: p.featured_image
           -%}
-          <li class="somna-sale-products__item" data-cat="{{ b.filter }}" {{ block.shopify_attributes }}>
+          <li class="somna-sale-products__item" data-cat="{{ b.filter }}"{% if b.bogo %} data-bogo{% endif %} {{ block.shopify_attributes }}>
             <article class="somna-sale-card" data-sale-card>
               {%- assign sticker = b.sticker | default: s.sticker -%}
               {%- if sticker != blank and sticker != '-' -%}<p class="somna-sale-card__sticker{% if sticker.size > 10 %} somna-sale-card__sticker--long{% endif %}"><span>{{ sticker | escape }}</span></p>{%- endif -%}
@@ -199,7 +204,7 @@
           const f = pill.dataset.filter;
           pills.forEach((p) => p.setAttribute('aria-pressed', String(p === pill)));
           this.querySelectorAll('.somna-sale-products__item').forEach((li) => {
-            li.hidden = !(f === 'all' || li.dataset.cat === f || li.dataset.cat === 'quiz');
+            li.hidden = !(f === 'all' || li.dataset.cat === f || li.dataset.cat === 'quiz' || (f === 'bogo' && li.hasAttribute('data-bogo')));
           });
         }));
         // buy box: size chips update the prices; the plan boxes choose Subscribe & Save or One-time.
@@ -659,6 +664,7 @@
     { "type": "checkbox", "id": "show_filters", "label": "Show filters", "default": true },
     { "type": "text", "id": "filters_label", "label": "Filters name (screen readers)", "default": "Filter products" },
     { "type": "text", "id": "all_label", "label": "All", "default": "All" },
+    { "type": "text", "id": "bogo_label", "label": "BOGO", "info": "Filter after All. It shows the cards with Show in the BOGO filter ticked.", "default": "BOGO" },
     { "type": "text", "id": "strips_label", "label": "Strips", "default": "Strips" },
     { "type": "text", "id": "tape_label", "label": "Tape", "default": "Tape" },
     { "type": "text", "id": "bundles_label", "label": "Bundles", "default": "Bundles" },
@@ -687,6 +693,7 @@
       "settings": [
         { "type": "product", "id": "product", "label": "Product" },
         { "type": "select", "id": "filter", "label": "Filter", "options": [{ "value": "strips", "label": "Strips" }, { "value": "tape", "label": "Tape" }, { "value": "bundles", "label": "Bundles" }], "default": "strips" },
+        { "type": "checkbox", "id": "bogo", "label": "Show in the BOGO filter", "default": false },
         { "type": "image_picker", "id": "image", "label": "Picture", "info": "Leave empty to use the product's Card image, else its main photo." },
         { "type": "text", "id": "title", "label": "Name", "info": "Leave empty to use the product title." },
         { "type": "text", "id": "text", "label": "Short line" },
