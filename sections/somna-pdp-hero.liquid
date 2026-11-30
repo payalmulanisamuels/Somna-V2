@@ -106,6 +106,15 @@
     assign current_color = current.options[color_idx]
   endif
   assign hero_sticker = mf.pdp_hero_sticker.value | default: s.sticker_text
+  # stacked buy box (v4): only for the products picked in the section
+  assign v4_on = false
+  if s.buy_v4
+    for vp in s.v4_products
+      if vp.id == product.id
+        assign v4_on = true
+      endif
+    endfor
+  endif
 
   assign rating = ''
   assign rating_count = ''
@@ -196,6 +205,51 @@
           {%- endfor -%}
         </div>
       {%- endif -%}
+      {%- if v4_on -%}
+        {%- comment -%} stacked buy box: one real Verified Buyer review (Judge.me, linked to an order) under the photo, else the product's PDP quote {%- endcomment -%}
+        {%- liquid
+          assign jm4 = product.metafields.judgeme.review_widget_data.value
+          assign q4 = nil
+          for rv in jm4.reviews
+            assign rb = rv.body | strip_html | strip
+            if rv.verified_buyer == true and rv.rating >= 5 and rv.is_anonymous_reviewer != true and rb.size <= 160
+              unless rb contains '(Review #'
+                assign q4 = rv
+                break
+              endunless
+            endif
+          endfor
+          assign q4_meta = mf.pdp_quote.value
+        -%}
+        {%- if q4 -%}
+          {%- liquid
+            assign q4_parts = q4.reviewer_name | strip | split: ' '
+            assign q4_name = q4_parts | first
+            if q4_parts.size > 1
+              assign q4_last = q4_parts | last | slice: 0 | upcase
+              assign q4_name = q4_name | append: ' ' | append: q4_last | append: '.'
+            endif
+          -%}
+          <figure class="sv4-quote">
+            <p class="sv4-quote__top"><span class="sv4-quote__stars" role="img" aria-label="{{ q4.rating }} out of 5 stars">{% for i in (1..q4.rating) %}★{% endfor %}</span> <strong>{{ q4_name }}</strong> <span class="sv4-quote__badge"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg>{{ s.verified_label }}</span></p>
+            <blockquote>“{{ q4.body | strip_html | strip }}”</blockquote>
+          </figure>
+        {%- elsif q4_meta != blank -%}
+          <figure class="sv4-quote">
+            {%- assign q4_stars = q4_meta.rating.value | default: 5 -%}
+            <p class="sv4-quote__top"><span class="sv4-quote__stars" role="img" aria-label="{{ q4_stars }} out of 5 stars">{% for i in (1..q4_stars) %}★{% endfor %}</span> <strong>{{ q4_meta.author.value }}</strong>{% if q4_meta.verified.value %} <span class="sv4-quote__badge">{{ s.verified_label }}</span>{% endif %}</p>
+            <blockquote>“{{ q4_meta.quote.value }}”</blockquote>
+          </figure>
+        {%- endif -%}
+        <script type="application/json" data-jm-debug>{{ jm4.reviews | slice: 0, 3 | json }}</script>
+        <style>
+          .sv4-quote { margin: 14px 0 0; padding: 12px 14px; border-radius: 12px; background: #f3feee; color: #0b0f1d; }
+          .sv4-quote__top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0 0 4px; font-size: 0.875rem; line-height: 1.3; }
+          .sv4-quote__stars { color: #0b0f1d; letter-spacing: 0.06em; }
+          .sv4-quote__badge { display: inline-flex; align-items: center; gap: 3px; padding: 2px 6px; border-radius: 999px; background: #e1f36b; font-size: 0.6875rem; font-weight: 800; }
+          .sv4-quote blockquote { margin: 0; font-size: 0.875rem; line-height: 1.45; }
+        </style>
+      {%- endif -%}
       {%- if s.badge_text != blank -%}<p class="somna-pdp-hero__badge{% if s.badge_motion != 'none' %} somna-shake--{{ s.badge_motion }}{% endif %}"><span>{{ s.badge_text }}</span>{% if s.bf_layout and s.badge_sub != blank %}<small>{{ s.badge_sub }}</small>{% endif %}</p>{%- endif -%}
       {%- comment -%} sale layout: the Bestseller sticker pinned over the photo's top-left corner (outside the photo, so
         the wavy edge doesn't clip it); its position follows the photo {%- endcomment -%}
@@ -215,13 +269,14 @@
 
     <div class="somna-pdp-hero__side">
       {%- assign quote = mf.pdp_quote.value -%}
-      {%- unless s.below_media == 'photos' -%}
+      {%- unless s.below_media == 'photos' or v4_on -%}
       {%- if quote == blank and s.quote_from_judgeme -%}
         {%- comment -%} Figma quote card: fall back to a real Judge.me review (short, 5★, named, no import tag) {%- endcomment -%}
         {%- assign jm = product.metafields.judgeme.review_widget_data.value -%}
         {%- assign quote_skip = s.quote_skip_words | split: ',' -%}
         {%- assign jm_pick = nil -%}
         {%- for rv in jm.reviews -%}
+          {%- if v4_on and rv.verified_buyer != true -%}{%- continue -%}{%- endif -%}
           {%- assign rv_body = rv.body | strip_html | strip -%}
           {%- if rv.rating >= 5 and rv.is_anonymous_reviewer != true and rv_body.size <= 110 -%}
             {%- comment -%} skip mixed reviews ("worked fine … but it came loose") via the skip-words setting {%- endcomment -%}
@@ -391,6 +446,9 @@
       {%- endif -%}
       {%- if mf.pdp_tagline != blank -%}<p class="somna-pdp-hero__tagline">{{ mf.pdp_tagline.value | newline_to_br }}</p>{%- endif -%}
 
+      {%- if v4_on -%}
+        {%- render 'somna-buy-v4', product: product, s: s, once_factor: once_factor, fb_rules: fb_rules, mode: mode, section_id: section.id -%}
+      {%- else -%}
       {%- assign features = mf.pdp_hero_features.value -%}
       {%- if features != blank -%}
         <ul class="somna-pdp-hero__features" role="list">
@@ -665,10 +723,11 @@
           </a>
         </div>
       {%- endif -%}
+      {%- endif -%}
     </div>
   </div>
 
-  {%- if sticker_blocks.size > 0 -%}
+  {%- if sticker_blocks.size > 0 and v4_on == false -%}
     <ul class="somna-pdp-hero__stickers somna-stickers somna-container" role="list">
       {%- for block in sticker_blocks -%}
         <li class="{% if s.sticker_motion != 'none' %}somna-shake--{{ s.sticker_motion }}{% endif %}" style="--somna-tilt: {{ block.settings.tilt }}deg; --somna-shake-delay: {{ forloop.index0 | times: 0.3 }}s;" {{ block.shopify_attributes }}>{{ block.settings.text }}</li>
@@ -676,7 +735,7 @@
     </ul>
   {%- endif -%}
 
-  {%- if s.sticky_enable -%}
+  {%- if s.sticky_enable and v4_on == false -%}
     {%- comment -%}
       Sticky add to cart (Figma 4927:555 bar, 4927:1736 "Choose your pack" sheet). Shows once the buy box's form has
       scrolled off the top. It has no form of its own: it reads and sets the buy box above (pack, colour,
@@ -759,7 +818,13 @@
       connectedCallback() {
         try { this.variants = JSON.parse(this.querySelector('[data-variants]').textContent); } catch (e) { this.variants = []; }
         this.form = this.querySelector('[data-form]');
-        if (!this.form || !this.variants.length) return;
+        if (!this.form || !this.variants.length) {
+          // stacked buy box (v4) has its own add to cart: keep the photo gallery (thumbs, arrows, swipe, videos) working
+          this.addEventListener('click', this.onClick);
+          const mp = this.querySelector('.somna-pdp-hero__main');
+          if (mp && this.querySelector('.somna-pdp-hero__dots')) { mp.addEventListener('touchstart', this.swipeStart, { passive: true }); mp.addEventListener('touchend', this.swipeEnd, { passive: true }); }
+          return;
+        }
         const checked = this.querySelector('[data-pack]:checked');
         this.v = checked ? Number(checked.value) : 0;
         this.mode = this.querySelector('[data-mode-input]:checked')?.value || 'once';
@@ -3948,6 +4013,30 @@
     { "type": "checkbox", "id": "bf_layout", "label": "Use the Black Friday layout", "info": "Ticket sticker, benefit chips, offer line, gift unlock bar, moon countdown (date from the sale countdown bar) and reviews + guarantee under the button.", "default": false },
     { "type": "header", "content": "New buy box design" },
     { "type": "checkbox", "id": "buy_v3", "label": "Use the new buy box design", "info": "Offer header, numbered steps, pack cards with nights and per-night price, gift panel, price in the button and a secure checkout line. Works with the Black Friday layout.", "default": false },
+    { "type": "header", "content": "Stacked buy box (v4)" },
+    { "type": "checkbox", "id": "buy_v4", "label": "Use the stacked buy box", "info": "Mobile-first: stacked packs, one subscription line, free-shipping bar, one price and one Add to cart. Only for the products below; other products keep the buy box above.", "default": false },
+    { "type": "product_list", "id": "v4_products", "label": "Stacked buy box: products", "limit": 10 },
+    { "type": "product", "id": "v4_bundle_product", "label": "Pack 3: bundle product", "info": "Its first variant is added to the cart." },
+    { "type": "text", "id": "v4_bundle_name", "label": "Pack 3: name", "default": "Strips + Mouth Tape" },
+    { "type": "text", "id": "v4_bundle_sub", "label": "Pack 3: line under the name", "default": "30 nights of each · breathe through your nose" },
+    { "type": "range", "id": "v4_default", "label": "Pack picked by default", "min": 1, "max": 3, "step": 1, "default": 3 },
+    { "type": "text", "id": "v4_tag_1", "label": "Pack 1 tag", "default": "Try it" },
+    { "type": "text", "id": "v4_tag_2", "label": "Pack 2 tag", "default": "Most popular" },
+    { "type": "text", "id": "v4_tag_3", "label": "Pack 3 tag", "default": "Best value" },
+    { "type": "text", "id": "v4_nights_label", "label": "Nights line (packs 1 and 2)", "info": "[nights] = bags × nights per bag", "default": "[nights] nights" },
+    { "type": "text", "id": "v4_night_label", "label": "Per night", "default": "/night" },
+    { "type": "text", "id": "v4_night_both", "label": "Per night (pack 3)", "default": "/night for both" },
+    { "type": "text", "id": "v4_save_label", "label": "Saving badge", "info": "[amount] = regular price minus this price", "default": "Save [amount]" },
+    { "type": "text", "id": "v4_sub_line", "label": "Subscription line", "info": "[pct] = % off the regular price on the first order, [price] = price of each later delivery", "default": "<strong>Subscribe & save [pct]%</strong> · [price]/month · cancel anytime" },
+    { "type": "text", "id": "v4_sub_none", "label": "Subscription line for a pack without subscription", "default": "One-time purchase only for this pack" },
+    { "type": "number", "id": "v4_free_ship", "label": "Free shipping from (dollars)", "info": "Must match the free shipping rate in Settings > Shipping and delivery. 0 hides the bar.", "default": 50 },
+    { "type": "text", "id": "v4_ship_todo", "label": "Free shipping: not yet", "info": "[amount] = amount left", "default": "Add [amount] more for free shipping" },
+    { "type": "text", "id": "v4_ship_done", "label": "Free shipping: unlocked", "info": "[threshold] = the amount above", "default": "You've unlocked <strong>free shipping</strong> (orders over [threshold])" },
+    { "type": "text", "id": "v4_guarantee", "label": "Guarantee line", "default": "30-night money-back, no need to send it back" },
+    { "type": "text", "id": "v4_eta_label", "label": "Delivery line", "info": "[dates] = delivery dates worked out from today", "default": "Order today, arrives [dates]" },
+    { "type": "number", "id": "v4_eta_min", "label": "Delivery: earliest (business days from today)", "default": 8 },
+    { "type": "number", "id": "v4_eta_max", "label": "Delivery: latest (business days from today)", "default": 11 },
+    { "type": "textarea", "id": "v4_facts", "label": "Facts under the button", "info": "One line per product: handle = fact | fact | fact. Use * for any product.", "default": "nasal-strips = Drug-free | Gentle on skin | Sits outside the nose\nmouth-tape = Drug-free | Gentle on skin | Easy peel-off\n* = Drug-free | Gentle on skin | 30-night guarantee" },
     { "type": "text", "id": "v3_eyebrow", "label": "Offer: small line", "default": "Limited time offer" },
     { "type": "text", "id": "v3_title", "label": "Offer: heading", "default": "Black Friday deals" },
     { "type": "text", "id": "v3_badge", "label": "Offer: sticker", "default": "3 free gifts on 2+ bags" },

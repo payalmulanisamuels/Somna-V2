@@ -124,7 +124,10 @@
         "v3_starter": "Starter",
         "v3_nights_label": "[nights] nights",
         "v3_deal_position": 3,
-        "v3_deal_products": ["nasal-strips", "mouth-tape"],
+        "v3_deal_products": [
+          "nasal-strips",
+          "mouth-tape"
+        ],
         "v3_deal_badge": "Buy 3, get 1 free",
         "v3_deal_nights": "3 + 1 free · [nights] nights",
         "v3_deal_foot": "4th bag free + 3 gifts",
@@ -203,7 +206,15 @@
         "padding_top": 48,
         "padding_bottom": 24,
         "wave_color": "#0b0f1d",
-        "wave_shape": "drip-1"
+        "wave_shape": "drip-1",
+        "buy_v4": true,
+        "v4_products": [
+          "nasal-strips",
+          "mouth-tape"
+        ],
+        "v4_bundle_product": "sleep-bundle",
+        "v4_default": 3,
+        "v4_free_ship": 50
       }
     },
     "recently_viewed": {
@@ -1040,7 +1051,7 @@
             "heading": {
               "type": "text",
               "settings": {
-                "text": "<h2>Your <em>first order</em> comes with <em>3 gifts.</em></h2>",
+                "text": "<h2>Your <em>first order</em> comes with <em>3 free sleep guides.</em></h2>",
                 "width": "100%",
                 "max_width": "none",
                 "alignment": "left",
