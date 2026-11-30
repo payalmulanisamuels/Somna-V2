@@ -189,7 +189,8 @@
         "reflection_opacity": 75,
         "padding-block-start": 56,
         "padding-block-end": 72
-      }
+      },
+      "disabled": true
     },
     "wave_hero_offers": {
       "type": "somna-wave",
@@ -1433,9 +1434,19 @@
         "bottom_color": "#f3feee",
         "shape": "drip-11"
       }
+    },
+    "cm_hero": {
+      "type": "somna-cm-hero",
+      "settings": {
+        "image": "shopify://shop_images/RoyalBlueSleepPouchesandAccessories.png",
+        "button_label": "",
+        "trust_line": "30-night guarantee · Free shipping over $35 · Cancel anytime",
+        "is_h1": true
+      }
     }
   },
   "order": [
+    "cm_hero",
     "hero",
     "wave_hero_offers",
     "offers",

@@ -1,0 +1,140 @@
+{%- comment -%}
+  Somna V2 — Cyber Monday hero ("Up to 50% off"). Used on the homepage and the Cyber Monday sale page.
+  Text left / pouches right on desktop; centered text with pouches below on phones.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign accent = settings.type_accent_font
+  assign heading_tag = 'h2'
+  if s.is_h1
+    assign heading_tag = 'h1'
+  endif
+-%}
+<style>{{ accent | font_face: font_display: 'swap' }}</style>
+<style>
+  #cmh-{{ section.id }} { --cmh-bg: {{ s.background_color }}; --cmh-accent: {{ s.accent_color }}; --cmh-cond: {{ accent.family }}, {{ accent.fallback_families }}; }
+  .cmh { position: relative; overflow: hidden; background: radial-gradient(120% 90% at 72% 45%, #1d2550 0%, var(--cmh-bg) 62%); color: #fff; }
+  .cmh__inner { position: relative; display: grid; grid-template-columns: 1fr; gap: 8px; align-items: center; max-width: 1360px; margin: 0 auto; padding: calc(var(--header-group-height, 0px) + clamp(20px, 6vw, 32px)) 20px 0; text-align: center; }
+  .cmh__copy { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; }
+  .cmh__badge { display: inline-block; margin: 0 0 14px; padding: 7px 14px; border-radius: 6px; background: var(--cmh-accent); color: var(--cmh-bg); font: 800 0.8125rem/1 var(--font-body--family, sans-serif); letter-spacing: 0.08em; text-transform: uppercase; transform: rotate(-2deg); }
+  .cmh__title { margin: 0; color: var(--cmh-accent); font: 700 clamp(3.25rem, 16vw, 7rem)/0.88 var(--cmh-cond); letter-spacing: -0.01em; text-transform: uppercase; }
+  .cmh__sub { max-width: 22em; margin: 14px 0 0; color: #fff; font-size: clamp(1.125rem, 4.6vw, 1.5rem); font-weight: 700; line-height: 1.2; text-transform: none; }
+  .cmh__small { max-width: 30em; margin: 10px 0 0; color: rgb(255 255 255 / 0.7); font-size: clamp(0.8125rem, 3.4vw, 0.9375rem); line-height: 1.35; }
+  .cmh__card { display: flex; align-items: center; gap: 14px; margin-top: 18px; padding: 12px 18px; border: 1px solid rgb(175 189 248 / 0.35); border-radius: 14px; background: rgb(255 255 255 / 0.06); }
+  .cmh__card-label { color: rgb(255 255 255 / 0.75); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; text-align: left; line-height: 1.2; }
+  .cmh__card-price { color: #fff; font: 700 2rem/1 var(--cmh-cond); }
+  .cmh__card-was { color: rgb(255 255 255 / 0.55); font-size: 1rem; text-decoration: line-through; }
+  .cmh__card-save { padding: 5px 9px; border-radius: 999px; background: var(--cmh-accent); color: var(--cmh-bg); font-size: 0.75rem; font-weight: 800; white-space: nowrap; }
+  .cmh__clock { display: flex; gap: 8px; margin-top: 16px; }
+  .cmh__unit { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 62px; padding: 8px 6px 7px; border-radius: 10px; background: rgb(255 255 255 / 0.08); }
+  .cmh__num { color: #fff; font: 700 1.75rem/1 var(--cmh-cond); font-variant-numeric: tabular-nums; }
+  .cmh__lbl { margin-top: 4px; color: rgb(255 255 255 / 0.6); font-size: 0.625rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+  .cmh__btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-width: 260px; height: 52px; margin-top: 20px; padding-inline: 30px; border-radius: 999px; background: var(--cmh-accent); color: var(--cmh-bg); font: 800 1.125rem/1 var(--font-body--family, sans-serif); letter-spacing: 0.02em; text-decoration: none; text-transform: uppercase; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+  .cmh__btn:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgb(175 189 248 / 0.3); }
+  .cmh__trust { margin: 12px 0 0; color: rgb(255 255 255 / 0.65); font-size: 0.8125rem; }
+  .cmh__media { position: relative; z-index: 1; margin: 0 -20px; }
+  .cmh__media img { display: block; width: 100%; height: auto; max-width: 560px; margin: 0 auto; -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); }
+  @media screen and (min-width: 990px) {
+    .cmh__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; min-height: clamp(560px, 42vw, 720px); padding: calc(var(--header-group-height, 0px) + 32px) clamp(32px, 5vw, 80px) 48px; text-align: left; }
+    .cmh__copy { align-items: flex-start; }
+    .cmh__title { font-size: clamp(5.5rem, 8.6vw, 9rem); }
+    .cmh__sub { font-size: clamp(1.375rem, 1.8vw, 1.75rem); }
+    .cmh__small { font-size: 1rem; }
+    .cmh__media { margin: 0; }
+    .cmh__media img { max-width: 680px; }
+  }
+  @media screen and (max-width: 360px) { .cmh__unit { min-width: 54px; } .cmh__card { gap: 10px; padding: 10px 12px; } .cmh__btn { min-width: 0; width: 100%; } }
+</style>
+
+<div class="cmh" id="cmh-{{ section.id }}">
+  <div class="cmh__inner">
+    <div class="cmh__copy">
+      {%- if s.badge != blank -%}<p class="cmh__badge">{{ s.badge }}</p>{%- endif -%}
+      {%- if s.heading != blank -%}<{{ heading_tag }} class="cmh__title">{{ s.heading }}</{{ heading_tag }}>{%- endif -%}
+      {%- if s.subheading != blank -%}<p class="cmh__sub">{{ s.subheading }}</p>{%- endif -%}
+      {%- if s.small_line != blank -%}<p class="cmh__small">{{ s.small_line }}</p>{%- endif -%}
+      {%- if s.card_price != blank -%}
+        <div class="cmh__card">
+          {%- if s.card_label != blank -%}<span class="cmh__card-label">{{ s.card_label }}</span>{%- endif -%}
+          <span class="cmh__card-price">{{ s.card_price }}</span>
+          {%- if s.card_was != blank -%}<s class="cmh__card-was">{{ s.card_was }}</s>{%- endif -%}
+          {%- if s.card_save != blank -%}<span class="cmh__card-save">{{ s.card_save }}</span>{%- endif -%}
+        </div>
+      {%- endif -%}
+      {%- if s.end_at != blank -%}
+        <div class="cmh__clock" data-cmh-end="{{ s.end_at | escape }}" role="timer" aria-label="{{ s.timer_label | escape }}">
+          <span class="cmh__unit"><span class="cmh__num" data-d>00</span><span class="cmh__lbl">Days</span></span>
+          <span class="cmh__unit"><span class="cmh__num" data-h>00</span><span class="cmh__lbl">Hrs</span></span>
+          <span class="cmh__unit"><span class="cmh__num" data-m>00</span><span class="cmh__lbl">Min</span></span>
+        </div>
+      {%- endif -%}
+      {%- if s.button_label != blank -%}
+        <a class="cmh__btn" href="{{ s.button_link | default: '#' }}">{{ s.button_label }} <span aria-hidden="true">→</span></a>
+      {%- endif -%}
+      {%- if s.trust_line != blank -%}<p class="cmh__trust">{{ s.trust_line }}</p>{%- endif -%}
+    </div>
+    <div class="cmh__media">
+      {%- assign img_m = s.image_mobile | default: s.image -%}
+      {%- if s.image != blank -%}
+        <picture>
+          {%- if s.image_mobile != blank -%}<source media="(max-width: 989px)" srcset="{{ img_m | image_url: width: 800 }}">{%- endif -%}
+          {{ s.image | image_url: width: 1400 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 50vw, 100vw', alt: s.image_alt, widths: '600, 900, 1200, 1400' }}
+        </picture>
+      {%- else -%}
+        {{ 'product-apparel-1' | placeholder_svg_tag: 'cmh__ph' }}
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var el = document.querySelector('#cmh-{{ section.id }} [data-cmh-end]');
+    if (!el) return;
+    var end = Date.parse(el.getAttribute('data-cmh-end'));
+    if (isNaN(end)) return;
+    var d = el.querySelector('[data-d]'), h = el.querySelector('[data-h]'), m = el.querySelector('[data-m]');
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function tick() {
+      var left = Math.max(0, end - Date.now()), mins = Math.floor(left / 60000);
+      d.textContent = pad(Math.floor(mins / 1440));
+      h.textContent = pad(Math.floor((mins % 1440) / 60));
+      m.textContent = pad(mins % 60);
+    }
+    tick();
+    setInterval(tick, 15000);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Cyber Monday hero",
+  "class": "section",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Pouch image" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Pouch image (phones, optional)" },
+    { "type": "text", "id": "image_alt", "label": "Image description", "default": "SOMNA Nasal Strips and Mouth Tape pouches" },
+    { "type": "text", "id": "badge", "label": "Badge", "default": "Cyber Monday sale" },
+    { "type": "text", "id": "heading", "label": "Headline", "default": "Up to 50% off" },
+    { "type": "checkbox", "id": "is_h1", "label": "Use as the page's main heading (H1)", "default": true },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Nasal strips and mouth tape for nose-breathing sleep." },
+    { "type": "text", "id": "small_line", "label": "Small line", "default": "1 bag 40% off · 2 bags 45% off · Strips + Mouth Tape and bundles up to 50% off." },
+    { "type": "header", "content": "Price card" },
+    { "type": "text", "id": "card_label", "label": "Label", "default": "Strips + Mouth Tape" },
+    { "type": "text", "id": "card_price", "label": "Price", "default": "$39.95", "info": "Leave empty to hide the card." },
+    { "type": "text", "id": "card_was", "label": "Was price", "default": "$80" },
+    { "type": "text", "id": "card_save", "label": "Save pill", "default": "Save $40" },
+    { "type": "header", "content": "Countdown" },
+    { "type": "text", "id": "end_at", "label": "Sale ends (ISO date)", "default": "2026-12-02T23:59:00-08:00", "info": "Leave empty to hide the countdown." },
+    { "type": "text", "id": "timer_label", "label": "Countdown label for screen readers", "default": "Time left in the Cyber Monday sale" },
+    { "type": "header", "content": "Button" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop the sale" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "text", "id": "trust_line", "label": "Line under the button", "default": "30-night guarantee · Free shipping over $35 · Cancel anytime" },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "background_color", "label": "Background", "default": "#0b0f1d" },
+    { "type": "color", "id": "accent_color", "label": "Accent", "default": "#afbdf8" }
+  ],
+  "presets": [{ "name": "Cyber Monday hero" }]
+}
+{% endschema %}
