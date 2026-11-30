@@ -9,43 +9,6 @@
  */
 {
   "sections": {
-    "cm_hero": {
-      "type": "somna-cm-hero",
-      "settings": {
-        "image": "shopify://shop_images/image_32.png",
-        "image_mobile": "shopify://shop_images/image_33.png",
-        "image_alt": "SOMNA Nasal Strips and Mouth Tape pouches",
-        "badge": "Cyber Monday sale",
-        "heading": "Up to 50% off",
-        "is_h1": true,
-        "subheading": "Nasal strips and mouth tape for nose-breathing sleep.",
-        "small_line": "1 bag 40% off · 2 bags 45% off · Strips + Mouth Tape and bundles up to 50% off.",
-        "card_label": "Strips + Mouth Tape",
-        "card_price": "$39.95",
-        "card_was": "$80",
-        "card_save": "Save $40",
-        "end_at": "",
-        "timer_label": "Time left in the Cyber Monday sale",
-        "benefits": "Drug-free\n30-Night guarantee\n3 Free gifts",
-        "button_label": "Claim up to 50% off",
-        "button_link": "shopify://pages/cyber-monday-sale",
-        "trust_line": "",
-        "show_proof": true,
-        "review_products": [
-          "nasal-strips",
-          "sleep-bundle",
-          "mouth-tape",
-          "the-colour-set",
-          "season-bundle"
-        ],
-        "quote": "\"Easy to put on and it stays on all night.\"",
-        "quote_name": "Sarah M.",
-        "quote_badge": "Verified Buyer",
-        "reviews_line": "[rating], Join 1,000+ people sleeping with SOMNA.",
-        "background_color": "#0b0f1d",
-        "accent_color": "#afbdf8"
-      }
-    },
     "recently_viewed": {
       "type": "somna-recently-viewed",
       "settings": {
@@ -3443,6 +3406,25 @@
         "roll": 8,
         "height": 140,
         "height_mobile": 48
+      }
+    },
+    "cm_hero": {
+      "type": "somna-cm-hero",
+      "settings": {
+        "image": "shopify://shop_images/RoyalBlueSleepPouchesandAccessories.png",
+        "button_link": "shopify://pages/cyber-monday-sale",
+        "is_h1": true,
+        "end_at": "",
+        "trust_line": "",
+        "review_products": [
+          "nasal-strips",
+          "sleep-bundle",
+          "mouth-tape",
+          "the-colour-set",
+          "season-bundle"
+        ],
+        "bg_desktop": "shopify://shop_images/image_32.png",
+        "bg_mobile": "shopify://shop_images/image_33.png"
       }
     }
   },

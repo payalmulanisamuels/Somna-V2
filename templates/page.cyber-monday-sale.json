@@ -1449,7 +1449,9 @@
           "mouth-tape",
           "the-colour-set",
           "season-bundle"
-        ]
+        ],
+        "bg_desktop": "shopify://shop_images/image_32.png",
+        "bg_mobile": "shopify://shop_images/image_33.png"
       }
     }
   },
