@@ -24,12 +24,29 @@
     assign has_color = false
     assign has_season = false
     assign sleep_bags = 0
+    assign combo_sets = 0
+    assign combo_item = nil
     for item in cart.items
       if st.ur_strips != blank and item.product_id == st.ur_strips.id
         assign has_strips = true
       endif
       if st.ur_tape != blank and item.product_id == st.ur_tape.id
         assign has_tape = true
+      endif
+      assign is_pair_product = false
+      if st.ur_strips != blank and item.product_id == st.ur_strips.id
+        assign is_pair_product = true
+      endif
+      if st.ur_tape != blank and item.product_id == st.ur_tape.id
+        assign is_pair_product = true
+      endif
+      if is_pair_product
+        if item.variant.title contains '+'
+          assign combo_sets = combo_sets | plus: item.quantity
+          if combo_item == nil
+            assign combo_item = item
+          endif
+        endif
       endif
       if st.ur_color != blank and item.product_id == st.ur_color.id
         assign has_color = true
@@ -49,14 +66,20 @@
           assign line_bags = 1
         endif
         assign sleep_bags = line_bags | times: item.quantity | plus: sleep_bags
+        if line_bags == 1 and combo_item == nil
+          assign combo_item = item
+        endif
         if rule_item == nil
           assign rule_item = item
         endif
       endif
     endfor
 
-    if has_season or sleep_bags >= 2
+    assign total_sets = sleep_bags | plus: combo_sets
+    if has_season or total_sets >= 2
       assign rule = 5
+    elsif total_sets == 1 and combo_item
+      assign rule = 7
     elsif sleep_bags == 1
       assign rule = 4
     elsif has_color
@@ -69,7 +92,47 @@
       assign rule = 2
     endif
 
-    if rule > 0
+    # Rule 7: Strips + Mouth Tape (or Sleep Bundle 1 set) → Season Bundle upgrade, same purchase type.
+    # One-time carts get a Subscribe & Save card first. Both cards replace the line (swap), never add on top.
+    if rule == 7
+      assign c7_sub = false
+      if combo_item.selling_plan_allocation
+        assign c7_sub = true
+      endif
+      assign c7_fee = st.ur7_ship_fee | default: '4.95' | times: 100 | round
+      assign c7_saving = c7_fee | times: 2 | money
+      assign rule_heading = st.ur7_heading | default: 'Make it *90 nights?*'
+      assign c7_sub_title = st.ur7_sub_title | default: 'Subscribe & Save'
+      assign c7_sub_button = st.ur7_sub_button | default: 'Switch'
+      assign c7_season_title = st.ur7_season_title | default: 'The Season Bundle'
+      assign c7_season_text = st.ur7_season_text | default: '3 Strips + 3 Tape · 90 nights'
+      assign c7_season_button = st.ur7_season_button | default: 'Upgrade'
+      assign rule_text = st.ur7_text | default: '3 Strips + 3 Tape in one box. One delivery instead of three, so you save [saving] on shipping.' | replace: '[saving]', c7_saving
+      capture upsell_cards
+        unless c7_sub
+          assign c7_alloc = combo_item.variant.selling_plan_allocations.first
+          if c7_alloc
+            capture c7_fb
+              render 'somna-first-box-off', product: combo_item.product, variant: combo_item.variant
+            endcapture
+            assign c7_sub_price = c7_fb | strip | plus: 0 | times: -1 | plus: c7_alloc.price
+            assign c7_line = st.ur7_sub_text | default: 'Subscribe and pay [sub] instead of [once]. Same price every delivery, cancel anytime.'
+            assign c7_sub_money = c7_sub_price | money
+            assign c7_once_money = combo_item.final_price | money
+            assign c7_line = c7_line | replace: '[sub]', c7_sub_money | replace: '[once]', c7_once_money
+            assign c7_vid = combo_item.variant.id | append: ''
+            render 'cart-upsell-card', product: combo_item.product, variant_setting: c7_vid, title: c7_sub_title, details: c7_line, button: c7_sub_button, swap_key: combo_item.key, plan_mode: 'sub', hide_compare: true, no_auto_badge: true
+          endif
+        endunless
+        if c7_sub
+          assign c7_mode = 'sub'
+        else
+          assign c7_mode = 'once'
+        endif
+        render 'cart-upsell-card', product: st.ur_season, title: c7_season_title, details: c7_season_text, button: c7_season_button, swap_key: combo_item.key, plan_mode: c7_mode, hide_compare: true, no_auto_badge: true
+      endcapture
+    endif
+    if rule > 0 and rule != 7
       assign r = 'ur' | append: rule | append: '_'
       assign rule_heading_key = r | append: 'heading'
       assign rule_text_key = r | append: 'text'
