@@ -96,14 +96,14 @@
           "type": "item",
           "settings": {
             "heading": "1. 70% off Subscribe & Save",
-            "text": "<ul><li><strong>When:</strong> Fri 27 Nov 2026, 12:00 AM ET to Wed 2 Dec 2026, 11:59 PM PT.</li><li><strong>What:</strong> 70% off Subscribe &amp; Save orders, site wide.</li><li><strong>Nasal Strips and Mouth Tape:</strong> the 70% discount applies to your first delivery. Later deliveries renew at the regular Subscribe &amp; Save price of $22.95 per bag.</li><li><strong>Sleep Bundle, The Color Set and Season Bundle:</strong> your sale price stays the same on every delivery.</li><li><strong>Not included:</strong> one-time purchases, which are 50% off during the sale.</li><li>Subscriptions renew automatically at the delivery interval you choose. Skip, pause or cancel anytime.</li></ul>"
+            "text": "<ul><li><strong>When:</strong> Fri 27 Nov 2026, 12:00 AM ET to Wed 2 Dec 2026, 11:59 PM PT.</li><li><strong>What:</strong> 70% off Subscribe &amp; Save orders, site wide.</li><li><strong>Pack options:</strong> 1 Bag and 4 Bags (3+1) on Nasal Strips, Mouth Tape and the Sleep Bundle. The 2 Bags option has been removed from every product.</li><li><strong>Nasal Strips and Mouth Tape:</strong> the 70% discount applies to your first delivery. Later deliveries renew at the regular Subscribe &amp; Save price of $22.95 per bag.</li><li><strong>Sleep Bundle, The Color Set and Season Bundle:</strong> your sale price stays the same on every delivery.</li><li><strong>Not included:</strong> one-time purchases, which are 60% off during the sale.</li><li>Subscriptions renew automatically at the delivery interval you choose. Skip, pause or cancel anytime.</li></ul>"
           }
         },
         "item_2": {
           "type": "item",
           "settings": {
             "heading": "2. Buy 3, Get 1 FREE",
-            "text": "<ul><li><strong>When:</strong> Mon 30 Nov 2026, 12:00 AM ET to Wed 2 Dec 2026, 11:59 PM PT.</li><li><strong>What:</strong> one-time purchases of 1 Bag Nasal Strips and 1 Bag Mouth Tape. Mix and match.</li><li><strong>How it applies:</strong> add 4 bags to your cart and the 4th bag is free. The discount applies automatically at checkout, with no code needed.</li><li><strong>Not included:</strong> subscriptions, the 2 Bags and 4 Bags options, and bundles.</li></ul>"
+            "text": "<ul><li><strong>When:</strong> Mon 30 Nov 2026, 12:00 AM ET to Wed 2 Dec 2026, 11:59 PM PT.</li><li><strong>What:</strong> one-time purchases of Nasal Strips and Mouth Tape. Mix and match: any combination of Strips and Tape counts.</li><li><strong>How it applies:</strong> choose the 1 Bag option and add 4 bags to your cart (for example 2 Strips + 2 Tape, or 3 Strips + 1 Tape). The 4th bag is free. The discount applies automatically at checkout, with no code needed.</li><li><strong>4 Bags option:</strong> the 4 Bags option is already 3 bags + 1 free (Buy 3, Get 1 Free built in). The free bag is not added again on top.</li><li><strong>Not included:</strong> subscriptions and bundles (Sleep Bundle, The Color Set, Season Bundle).</li></ul>"
           }
         }
       },
