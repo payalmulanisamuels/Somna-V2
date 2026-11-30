@@ -206,7 +206,7 @@
         "o1": {
           "type": "offer",
           "settings": {
-            "offer": "65% off",
+            "offer": "Up to 65% off",
             "title": "Subscribe & Save",
             "text": "Still on. Every product. Skip, pause or cancel anytime."
           }
@@ -218,18 +218,9 @@
             "title": "On 2+ packs or bags",
             "text": "2 sleep guides + a 30-Night Sleep Tracker."
           }
-        },
-        "b3g1": {
-          "type": "offer",
-          "settings": {
-            "offer": "Buy 3 get 1",
-            "title": "Buy 3, get 1 free",
-            "text": "1 Bag Strips & Tape, one-time. Mix and match, no code needed."
-          }
         }
       },
       "block_order": [
-        "b3g1",
         "o1",
         "o3"
       ],

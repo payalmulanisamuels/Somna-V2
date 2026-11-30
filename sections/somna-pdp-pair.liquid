@@ -661,6 +661,10 @@
       font-size: 1rem;
     }
   }
+  /* phones, wide card (Season Bundle / Color Set): arrow curls down to the left, like the other pair cards */
+  @media screen and (max-width: 749px) {
+    .somna-pdp-pair--wide .somna-pdp-pair__arrow { rotate: -60deg; scale: -1 1; }
+  }
 {% endstylesheet %}
 
 {% schema %}
