@@ -1,21 +1,30 @@
 {%- comment -%}
   JSON for one variant in the stacked buy box (somna-buy-v4): one-time price, regular "was" price and its
   Subscribe & Save plans (first-order price and renewal price). Accepts: v, p (its product), s, once_factor, fb_rules
+  For the products in "First-box discount on" (s.first_box_products):
+    one-time = price less the "One-time discount ($)" rule for this variant title (s.v4_once_off), when there is one
+    first order = plan price less the first-box rule for this variant title (fb_rules)
+  These amounts must match the store's automatic discounts, so the box shows what checkout charges.
 {%- endcomment -%}
 {%- liquid
-  assign once = v.price | times: once_factor | divided_by: 100
-  assign was = v.price
-  if v.compare_at_price > was
-    assign was = v.compare_at_price
-  endif
   assign p_fb = false
   for fp in s.first_box_products
     if fp.id == p.id
       assign p_fb = true
     endif
   endfor
+  assign once = v.price | times: once_factor | divided_by: 100
   assign fb = 0
   if p_fb
+    assign once_rules = s.v4_once_off | newline_to_br | split: '<br />'
+    for r in once_rules
+      assign r_parts = r | split: '='
+      assign r_title = r_parts.first | strip
+      if r_parts.size > 1 and r_title == v.title
+        assign once_cut = r_parts.last | strip | times: 100 | round
+        assign once = v.price | minus: once_cut
+      endif
+    endfor
     for r in fb_rules
       assign r_parts = r | split: '='
       assign r_title = r_parts.first | strip
@@ -23,6 +32,10 @@
         assign fb = r_parts.last | strip | times: 100 | round
       endif
     endfor
+  endif
+  assign was = v.price
+  if v.compare_at_price > was
+    assign was = v.compare_at_price
   endif
 -%}
 {"id":{{ v.id }},"available":{{ v.available | json }},"once":{{ once }},"was":{{ was }},"plans":[

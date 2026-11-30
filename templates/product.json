@@ -154,7 +154,7 @@
           "nasal-strips",
           "mouth-tape"
         ],
-        "first_box_off": "1 Bag = 1\n2 Bags = 5\n4 Bags = 22",
+        "first_box_off": "1 Bag = 16\n2 Bags = 36\nStrips + Mouth Tape = 40",
         "moon_text": "[nights] nights left · ends [date]",
         "trust_1": "30 night money back guarantee",
         "trust_2": "Try SOMNA with confidence.",
@@ -220,10 +220,7 @@
         "v4_free_ship": 35,
         "v4_ship_todo": "You're [amount] away from free shipping",
         "v4_ship_done": "You've unlocked <strong>free shipping</strong>",
-        "v4_bundle_for": [
-          "nasal-strips",
-          "mouth-tape"
-        ],
+        "v4_bundle_for": [],
         "v4_defaults": "sleep-bundle = 2",
         "v4_copy": "nasal-strips = 1 bag ~ 30 nights | 2 bags ~ 60 nights | Strips + Mouth Tape ~ 30 nights of each · nose + mouth\nmouth-tape = 1 bag ~ 30 nights | 2 bags ~ 60 nights | Mouth Tape + Strips ~ 30 nights of each · nose + mouth\nsleep-bundle = 1 set ~ 1 Strips + 1 Tape · 30 nights | 2 sets ~ 2 Strips + 2 Tape · 60 nights | 4 sets ~ 4 Strips + 4 Tape · 120 nights\nthe-colour-set = The Color Set ~ 3 bags of Strips, one of each color · 90 nights ~ 3 colors\nseason-bundle = Season Bundle ~ 3 Strips + 3 Tape · 90 nights ~ 90 nights",
         "v4_packs_heading": "Choose your pack",
@@ -238,7 +235,8 @@
         "v4_eta_min": 7,
         "v4_eta_max": 9,
         "v4_facts": "nasal-strips = Drug-free | Gentle on skin | Sits outside the nose\nmouth-tape = Drug-free | Gentle on skin | 30 per bag\nsleep-bundle = Drug-free | Gentle on skin | Nose + mouth in one\nthe-colour-set = Drug-free | Gentle on skin | Sits outside the nose\nseason-bundle = Drug-free | Gentle on skin | Nose + mouth in one",
-        "v4_sub_line_step": "<strong>Subscribe & save [pct]%</strong> · [first], then [price] · cancel anytime"
+        "v4_sub_line_step": "<strong>Subscribe & save [pct]%</strong> · [first], then [price] · cancel anytime",
+        "v4_once_off": "1 Bag = 15.99\n2 Bags = 35.99\nStrips + Mouth Tape = 39.99"
       }
     },
     "recently_viewed": {
@@ -252,7 +250,7 @@
         "heading": "Still thinking about it?",
         "price_prefix": "From",
         "first_box_handles": "nasal-strips, mouth-tape",
-        "first_box_off": "1 Bag = 1\n2 Bags = 5\n4 Bags = 22",
+        "first_box_off": "1 Bag = 16\n2 Bags = 36\nStrips + Mouth Tape = 40",
         "subscribe_label": "Subscribe & Save",
         "button_label": "Shop now",
         "prev_label": "Previous products",
@@ -2231,7 +2229,7 @@
         "heading": "Still thinking about it?",
         "price_prefix": "From",
         "first_box_handles": "nasal-strips, mouth-tape",
-        "first_box_off": "1 Bag = 1\n2 Bags = 5\n4 Bags = 22",
+        "first_box_off": "1 Bag = 16\n2 Bags = 36\nStrips + Mouth Tape = 40",
         "subscribe_label": "Subscribe & Save",
         "button_label": "Shop now",
         "prev_label": "Previous products",

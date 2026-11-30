@@ -20,7 +20,7 @@
         "heading": "Still thinking about it?",
         "price_prefix": "From",
         "first_box_handles": "nasal-strips, mouth-tape",
-        "first_box_off": "1 Bag = 1\n2 Bags = 5\n4 Bags = 22",
+        "first_box_off": "1 Bag = 16\n2 Bags = 36\nStrips + Mouth Tape = 40",
         "subscribe_label": "Subscribe & Save",
         "button_label": "Shop now",
         "prev_label": "Previous products",
@@ -1916,7 +1916,7 @@
           "nasal-strips",
           "mouth-tape"
         ],
-        "first_box_off": "1 Bag = 1\n2 Bags = 5\n4 Bags = 22",
+        "first_box_off": "1 Bag = 16\n2 Bags = 36\nStrips + Mouth Tape = 40",
         "mode_label": "Purchase option",
         "sub_label": "Subscribe & Save",
         "once_label": "One-time purchase",

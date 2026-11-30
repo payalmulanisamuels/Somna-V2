@@ -92,7 +92,7 @@
       "nasal-strips",
       "mouth-tape"
     ],
-    "somna_first_box_off": "1 Bag = 1\n2 Bags = 5\n4 Bags = 22",
+    "somna_first_box_off": "1 Bag = 16\n2 Bags = 36\nStrips + Mouth Tape = 40",
     "quick_add_background": "{{ settings.color_palette.background }}",
     "quick_add_text": "{{ settings.color_palette.foreground }}",
     "product_corner_radius": 0,
