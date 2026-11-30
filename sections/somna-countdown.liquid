@@ -368,6 +368,18 @@
     .somna-cd__clock { gap: 3px; }
     .somna-cd__tile { min-width: 30px; }
   }
+  /* small phones (320–389px): smaller tiles, and the offer line may wrap so the clock is never cut off */
+  @media screen and (max-width: 389px) {
+    .somna-cd__inner { gap: 8px; padding-inline: 8px; }
+    .somna-cd__label { flex: 1 1 auto; min-width: 0; }
+    .somna-cd__label-mob { font-size: 0.6875rem; letter-spacing: 0.02em; }
+    .somna-cd__label-mob .somna-cd__mob-top, .somna-cd__label-mob .somna-cd__offer { white-space: normal; }
+    .somna-cd__clock { flex: none; gap: 2px; }
+    .somna-cd__tile { min-width: 27px; height: 26px; padding: 0 3px; }
+    .somna-cd__num { font-size: 0.9375rem; }
+    .somna-cd__colon { height: 26px; font-size: 0.75rem; }
+    .somna-cd__unit-label { font-size: 0.4375rem; letter-spacing: 0.04em; }
+  }
   /* desktop: slim bar (about 45px tall) */
   @media screen and (min-width: 750px) {
     .somna-cd__inner { gap: 14px; padding: 5px 20px; }
