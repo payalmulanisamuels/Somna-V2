@@ -323,6 +323,11 @@
         "Real Nights, On Camera": the product's own videos (custom.pdp_videos) when set, otherwise the section's
         video blocks. The video's own preview frame is the poster.
       {%- endcomment -%}
+      {%- comment -%} v4 buy box: rotating customer review card (photo, stars, name, text, dots) under the thumbnails, above the videos {%- endcomment -%}
+      {%- if v4_on -%}
+        {%- assign rv_fill = s.photos_fill_from | map: 'handle' | join: ',' -%}
+        {%- render 'somna-pdp-reviews-box', product: product, heading: '', label: s.photos_label, reviews: s.photos_reviews, fill: rv_fill, skip: s.photos_skip, all_label: '', verified_label: s.verified_label, strip: false -%}
+      {%- endif -%}
       {%- if s.below_media == 'photos' and v4_on -%}
       {%- elsif s.below_media == 'photos' -%}
         {%- assign rv_fill = s.photos_fill_from | map: 'handle' | join: ',' -%}
