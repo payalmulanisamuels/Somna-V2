@@ -41,4 +41,13 @@
     .essential-free-gift-cart .efg-widget-content-col p { font-size: 14px !important; }
     .essential-free-gift-cart .efg-widget-progress-labels span { font-size: 10px !important; }
   }
+  /* gift carousel arrows: round prev / next buttons with the 1/2 counter between them */
+  .efg-widget-carousel-actions-col { align-items: flex-end !important; justify-content: space-between !important; gap: 10px !important; }
+  .efg-widget-carousel-arrows { display: flex !important; align-items: center !important; gap: 6px !important; }
+  .efg-widget-carousel-arrows > button { order: 0; width: 26px !important; height: 26px !important; min-width: 26px; padding: 0 !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; border: 1px solid #111827 !important; border-radius: 50% !important; background: #fff !important; color: #111827 !important; opacity: 1 !important; transition: background 0.2s, color 0.2s; }
+  .efg-widget-carousel-arrows > button:last-of-type { order: 2; }
+  .efg-widget-carousel-arrows > span { order: 1; min-width: 22px; text-align: center; font-size: 12px !important; font-weight: 600 !important; line-height: 1 !important; color: #111827 !important; opacity: 0.7; }
+  .efg-widget-carousel-arrows > button svg { width: 11px !important; height: 11px !important; }
+  .efg-widget-carousel-arrows > button:hover:not(:disabled) { background: #111827 !important; color: #fff !important; }
+  .efg-widget-carousel-arrows > button:disabled { opacity: 0.3 !important; cursor: default !important; }
 </style>
