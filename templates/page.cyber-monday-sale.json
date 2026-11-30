@@ -1440,8 +1440,16 @@
       "settings": {
         "image": "shopify://shop_images/RoyalBlueSleepPouchesandAccessories.png",
         "button_label": "",
-        "trust_line": "30-night guarantee · Free shipping over $35 · Cancel anytime",
-        "is_h1": true
+        "trust_line": "",
+        "is_h1": true,
+        "end_at": "",
+        "review_products": [
+          "nasal-strips",
+          "sleep-bundle",
+          "mouth-tape",
+          "the-colour-set",
+          "season-bundle"
+        ]
       }
     }
   },

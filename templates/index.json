@@ -3413,7 +3413,16 @@
       "settings": {
         "image": "shopify://shop_images/RoyalBlueSleepPouchesandAccessories.png",
         "button_link": "shopify://pages/cyber-monday-sale",
-        "is_h1": true
+        "is_h1": true,
+        "end_at": "",
+        "trust_line": "",
+        "review_products": [
+          "nasal-strips",
+          "sleep-bundle",
+          "mouth-tape",
+          "the-colour-set",
+          "season-bundle"
+        ]
       }
     }
   },
