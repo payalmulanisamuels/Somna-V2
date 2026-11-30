@@ -1585,7 +1585,11 @@
         "padding_top": 40,
         "padding_bottom": 40,
         "wave_color": "#0b0f1d",
-        "wave_shape": "drip-9"
+        "wave_shape": "drip-9",
+        "hide_on_products": [
+          "nasal-strips",
+          "mouth-tape"
+        ]
       }
     },
     "reviews": {
