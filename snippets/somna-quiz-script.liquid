@@ -326,6 +326,12 @@
   // else the quiz's own buy box. { id, plan, price, sub, image, color, size }
   function pdpOf(k) { var r = resEl(k); return r && $('somna-pdp-buy', r); }
   function choice(k) {
+    var w4r = resEl(k), w4 = w4r && $('somna-buy-v4', w4r);
+    if (w4 && w4.data && typeof w4.variant === 'function') {
+      var wv = w4.variant();
+      if (wv) { var wp = w4.mode === 'sub' ? w4.planOf(wv) : null;
+        return { id: wv.id, plan: wp ? wp.id : null, price: w4.priceOf(wv), sub: !!wp, image: wv.image || '', available: wv.available, color: w4.color || '', size: '' }; }
+    }
     var e = pdpOf(k);
     if (e && e.variants && e.variants.length && typeof e.plan === 'function') {
       var pv = e.variants[e.v] || e.variants[0], pl = e.plan(pv), opts = pv.options || [];
@@ -338,7 +344,7 @@
   }
   function stickyPrice(k) { var sp = $('[data-sq-sticky-price]'); if (sp && k) sp.textContent = money(choice(k).price); }
   document.addEventListener('change', function (e) {
-    var b = e.target.closest && e.target.closest('somna-pdp-buy'); if (!b) return;
+    var b = e.target.closest && (e.target.closest('somna-pdp-buy') || e.target.closest('somna-buy-v4')); if (!b) return;
     setTimeout(function () { stickyPrice(score().result); }, 0);
   });
 

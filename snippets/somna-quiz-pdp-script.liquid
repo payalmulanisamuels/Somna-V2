@@ -12,7 +12,7 @@
       connectedCallback() {
         try { this.variants = JSON.parse(this.querySelector('[data-variants]').textContent); } catch (e) { this.variants = []; }
         this.form = this.querySelector('[data-form]');
-        if (!this.form || !this.variants.length) return;
+        if (!this.form || !this.variants.length) { this.addEventListener('click', this.onClick); return; }
         const checked = this.querySelector('[data-pack]:checked');
         this.v = checked ? Number(checked.value) : 0;
         this.mode = this.querySelector('[data-mode-input]:checked')?.value || 'once';

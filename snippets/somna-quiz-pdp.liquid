@@ -200,6 +200,17 @@ Skip, pause or cancel anytime{%- endcapture -%}
         </ul>
       {%- endif -%}
 
+      {%- if s.use_v4 -%}
+        {%- comment -%} the product page's stacked buy box (snippets/somna-buy-v4), same as every product page {%- endcomment -%}
+        {%- assign v4_once_factor = 100 | minus: settings.somna_once_discount -%}
+        {%- assign v4_fb_rules = settings.somna_first_box_off | newline_to_br | split: '<br />' -%}
+        <div class="sq-pdp-v4">
+          {%- render 'somna-buy-v4', product: product, s: s, once_factor: v4_once_factor, fb_rules: v4_fb_rules, mode: 'once', section_id: sid -%}
+          {%- if buy_now_label != blank -%}<button type="button" class="somna-buy__add somna-pdp-hero__add sq-pdp-buynow" data-sq-buynow{% unless current.available %} disabled{% endunless %}>{{ buy_now_label }}</button>{%- endif -%}
+          <p class="sq-atc-err" data-sq-atc-err role="alert" hidden></p>
+        </div>
+      {%- endif -%}
+      {%- unless s.use_v4 -%}
       <p class="somna-pdp-hero__price">
         {%- assign price_parts = price | money | split: '.' -%}
         <span class="somna-pdp-hero__price-now" data-price>{{ price_parts[0] }}{% if price_parts[1] %}<sup>{{ price_parts[1] }}</sup>{% endif %}</span>
@@ -356,6 +367,7 @@ Skip, pause or cancel anytime{%- endcapture -%}
         <li>{% render 'somna-pdp-icon', name: 'delivery' %}<span>Arrives in 7–9 business days</span></li>
         <li>{% render 'somna-pdp-icon', name: 'cancel-anytime' %}<span>Cancel anytime</span></li>
       </ul>
+      {%- endunless -%}
 
 
       {{- extras -}}

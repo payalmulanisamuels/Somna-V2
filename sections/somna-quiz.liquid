@@ -131,7 +131,7 @@
             <div class="sq-res-pdp" data-sq-pdp>
               {{- pdp_head -}}
               {%- capture pdp_sid -%}sq-{{ sid }}-{{ rk }}{%- endcapture -%}
-              {% render 'somna-quiz-pdp', product: rp, sid: pdp_sid, buy_now_label: section.settings.buy_now_label, extras: pdp_extras, left_extras: pdp_left %}
+              {% render 'somna-quiz-pdp', product: rp, sid: pdp_sid, buy_now_label: section.settings.buy_now_label, s: section.settings, extras: pdp_extras, left_extras: pdp_left %}
             </div>
           {%- else -%}
           {%- comment -%} Match + product {%- endcomment -%}
@@ -575,9 +575,18 @@
       "id": "design",
       "label": "Design",
       "options": [
-        { "value": "night", "label": "Night (navy + purple)" },
-        { "value": "light", "label": "Light (periwinkle, product page colours)" },
-        { "value": "v2", "label": "SOMNA V2 (mint, lavender, Boldonse)" }
+        {
+          "value": "night",
+          "label": "Night (navy + purple)"
+        },
+        {
+          "value": "light",
+          "label": "Light (periwinkle, product page colours)"
+        },
+        {
+          "value": "v2",
+          "label": "SOMNA V2 (mint, lavender, Boldonse)"
+        }
       ],
       "default": "night"
     },
@@ -674,7 +683,24 @@
       "id": "intro_review_product",
       "label": "Product rating shown next to the stars",
       "info": "Average rating and review count from Judge.me, e.g. 4.7/5 (183)",
-      "options": [{ "value": "strips", "label": "Nasal Strips" }, { "value": "tape", "label": "Mouth Tape" }, { "value": "bundle", "label": "Sleep Bundle" }, { "value": "none", "label": "Don't show" }],
+      "options": [
+        {
+          "value": "strips",
+          "label": "Nasal Strips"
+        },
+        {
+          "value": "tape",
+          "label": "Mouth Tape"
+        },
+        {
+          "value": "bundle",
+          "label": "Sleep Bundle"
+        },
+        {
+          "value": "none",
+          "label": "Don't show"
+        }
+      ],
       "default": "strips"
     },
     {
@@ -1188,6 +1214,273 @@
       "id": "bundle_result_image",
       "label": "Sleep Bundle result image",
       "info": "Empty = the image of the colour they pick."
+    },
+    {
+      "type": "header",
+      "content": "Result: product page buy box"
+    },
+    {
+      "type": "text",
+      "id": "packs_label",
+      "label": "Pack label",
+      "default": "Choose Your Pack"
+    },
+    {
+      "type": "text",
+      "id": "plan_label",
+      "label": "Delivery frequency label (screen readers)",
+      "default": "Delivery frequency"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_v4",
+      "label": "Use the product page buy box",
+      "default": false
+    },
+    {
+      "type": "product",
+      "id": "v4_bundle_product",
+      "label": "Pack 3: bundle product",
+      "info": "Its first variant is added to the cart."
+    },
+    {
+      "type": "product_list",
+      "id": "v4_bundle_for",
+      "label": "Bundle pack on",
+      "info": "Products that show the bundle product as their last pack.",
+      "limit": 10
+    },
+    {
+      "type": "textarea",
+      "id": "v4_copy",
+      "label": "Pack copy",
+      "info": "One line per product: handle = name ~ line ~ tag | name ~ line ~ tag. Packs in order; the bundle pack is last. Tag is optional (packs 1-3 use the tags below)."
+    },
+    {
+      "type": "textarea",
+      "id": "v4_defaults",
+      "label": "Pack picked by default, per product",
+      "info": "One line per product: handle = pack number. Others use the setting above."
+    },
+    {
+      "type": "text",
+      "id": "v4_packs_heading",
+      "label": "Packs heading",
+      "default": "Choose your pack"
+    },
+    {
+      "type": "text",
+      "id": "v4_single_heading",
+      "label": "Heading for one-pack products",
+      "default": "What you get"
+    },
+    {
+      "type": "text",
+      "id": "v4_buy_heading",
+      "label": "Purchase heading",
+      "default": "How to buy"
+    },
+    {
+      "type": "text",
+      "id": "v4_once_label",
+      "label": "One-time option",
+      "default": "One-time purchase"
+    },
+    {
+      "type": "textarea",
+      "id": "v4_once_off",
+      "label": "One-time discount ($) per pack",
+      "info": "Products in First-box discount on only. Variant title = dollars off the price, one per line (e.g. 1 Bag = 15.99). Must match the store's one-time automatic discounts."
+    },
+    {
+      "type": "text",
+      "id": "v4_cb_title",
+      "label": "Subscribe checkbox: title",
+      "default": "Subscribe & save an extra [pct]%",
+      "info": "[pct] = extra % off the regular price vs one-time; [amount] = saving in $."
+    },
+    {
+      "type": "text",
+      "id": "v4_cb_line",
+      "label": "Subscribe checkbox: small line",
+      "default": "[prices] every [freq]. Cancel online anytime.",
+      "info": "[prices] = first-order and renewal price (or one price when they match); [freq] = delivery frequency."
+    },
+    {
+      "type": "text",
+      "id": "v4_you_save",
+      "label": "Saving next to the price",
+      "info": "[amount] = regular price minus this price",
+      "default": "You save [amount]"
+    },
+    {
+      "type": "text",
+      "id": "v4_bundle_name",
+      "label": "Pack 3: name",
+      "default": "Strips + Mouth Tape"
+    },
+    {
+      "type": "text",
+      "id": "v4_bundle_sub",
+      "label": "Pack 3: line under the name",
+      "default": "30 nights of each · breathe through your nose"
+    },
+    {
+      "type": "range",
+      "id": "v4_default",
+      "label": "Pack picked by default",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "text",
+      "id": "v4_tag_1",
+      "label": "Pack 1 tag",
+      "default": "Try it"
+    },
+    {
+      "type": "text",
+      "id": "v4_tag_2",
+      "label": "Pack 2 tag",
+      "default": "Most popular"
+    },
+    {
+      "type": "text",
+      "id": "v4_tag_3",
+      "label": "Pack 3 tag",
+      "default": "Best value"
+    },
+    {
+      "type": "text",
+      "id": "v4_nights_label",
+      "label": "Nights line (packs 1 and 2)",
+      "info": "[nights] = bags × nights per bag",
+      "default": "[nights] nights"
+    },
+    {
+      "type": "text",
+      "id": "v4_night_label",
+      "label": "Per night",
+      "default": "/night"
+    },
+    {
+      "type": "text",
+      "id": "v4_night_both",
+      "label": "Per night (pack 3)",
+      "default": "/night for both"
+    },
+    {
+      "type": "text",
+      "id": "v4_save_label",
+      "label": "Saving badge",
+      "info": "[amount] = regular price minus this price",
+      "default": "Save [amount]"
+    },
+    {
+      "type": "text",
+      "id": "v4_sub_line",
+      "label": "Subscription line",
+      "info": "[pct] = % off the regular price on the first order, [price] = price of each later delivery",
+      "default": "<strong>Subscribe & save [pct]%</strong> · [price]/month · cancel anytime"
+    },
+    {
+      "type": "text",
+      "id": "v4_sub_line_step",
+      "label": "Subscription line when the price goes up after the first order",
+      "info": "[pct] = % off the regular price on the first order, [first] = first-order price, [price] = price of each later delivery",
+      "default": "<strong>Subscribe & save [pct]%</strong> · [first], then [price] · cancel anytime"
+    },
+    {
+      "type": "text",
+      "id": "v4_sub_none",
+      "label": "Subscription line for a pack without subscription",
+      "default": "One-time purchase only for this pack"
+    },
+    {
+      "type": "number",
+      "id": "v4_free_ship",
+      "label": "Free shipping from (dollars)",
+      "info": "Must match the free shipping rate in Settings > Shipping and delivery. 0 hides the bar.",
+      "default": 50
+    },
+    {
+      "type": "text",
+      "id": "v4_ship_todo",
+      "label": "Free shipping: not yet",
+      "info": "[amount] = amount left",
+      "default": "Add [amount] more for free shipping"
+    },
+    {
+      "type": "text",
+      "id": "v4_ship_done",
+      "label": "Free shipping: unlocked",
+      "info": "[threshold] = the amount above",
+      "default": "You've unlocked <strong>free shipping</strong> (orders over [threshold])"
+    },
+    {
+      "type": "text",
+      "id": "v4_guarantee",
+      "label": "Guarantee line",
+      "default": "30-night money-back, no need to send it back"
+    },
+    {
+      "type": "text",
+      "id": "v4_eta_label",
+      "label": "Delivery line",
+      "info": "[dates] = delivery dates worked out from today",
+      "default": "Order today, arrives [dates]"
+    },
+    {
+      "type": "number",
+      "id": "v4_eta_min",
+      "label": "Delivery: earliest (business days from today)",
+      "default": 8
+    },
+    {
+      "type": "number",
+      "id": "v4_eta_max",
+      "label": "Delivery: latest (business days from today)",
+      "default": 11
+    },
+    {
+      "type": "textarea",
+      "id": "v4_facts",
+      "label": "Facts under the button",
+      "info": "One line per product: handle = fact | fact | fact. Use * for any product.",
+      "default": "nasal-strips = Drug-free | Gentle on skin | Sits outside the nose\nmouth-tape = Drug-free | Gentle on skin | Easy peel-off\n* = Drug-free | Gentle on skin | 30-night guarantee"
+    },
+    {
+      "type": "number",
+      "id": "nights_per_bag",
+      "label": "Nights per bag",
+      "info": "Used for the per-night price. 0 hides it.",
+      "default": 30
+    },
+    {
+      "type": "text",
+      "id": "add_label",
+      "label": "Add to cart label",
+      "default": "Add to cart"
+    },
+    {
+      "type": "text",
+      "id": "added_label",
+      "label": "Added message",
+      "default": "Added to your cart."
+    },
+    {
+      "type": "text",
+      "id": "error_label",
+      "label": "Error message",
+      "default": "Couldn’t add to cart. Please try again."
+    },
+    {
+      "type": "text",
+      "id": "sold_out_label",
+      "label": "Sold out label",
+      "default": "Sold out"
     }
   ],
   "blocks": [
