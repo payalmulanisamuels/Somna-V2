@@ -1033,7 +1033,7 @@
         "t2"
       ],
       "custom_css": [
-        ".somna-sale-table__table td.somna-sale-table__size {white-space: normal; min-width: 160px; line-height: 1.3; }"
+        ".somna-sale-table__table td.somna-sale-table__size {white-space: normal; min-width: 160px; line-height: 1.3;}"
       ],
       "settings": {
         "background_color": "#f4fef3",
@@ -1267,46 +1267,6 @@
                 "answer"
               ]
             },
-            "row_b3g1": {
-              "type": "_accordion-row",
-              "settings": {
-                "heading": "How does Buy 3, Get 1 Free work?",
-                "open_by_default": false,
-                "icon": "none",
-                "width": 20
-              },
-              "blocks": {
-                "answer": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Add 4 single bags (1 Bag) of Nasal Strips or Mouth Tape to your cart, in any mix, and the 4th bag is free. The discount applies automatically at checkout, no code needed. 8 bags gets 2 free. It is for one-time purchases only, so it does not apply to subscriptions, the 2 Bags and 4 Bags options, or bundles.</p>",
-                    "width": "100%",
-                    "max_width": "none",
-                    "alignment": "left",
-                    "type_preset": "custom",
-                    "font": "var(--font-body--family)",
-                    "font_size": "1rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "text_color": "#000000",
-                    "accent_color": "",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                }
-              },
-              "block_order": [
-                "answer"
-              ]
-            },
             "row_2": {
               "type": "_accordion-row",
               "settings": {
@@ -1510,7 +1470,6 @@
           },
           "block_order": [
             "row_1",
-            "row_b3g1",
             "row_2",
             "row_3",
             "row_4",
