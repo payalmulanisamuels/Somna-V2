@@ -67,6 +67,9 @@
         "size": "title",
         "eyebrow": "Somna policies",
         "heading": "",
+        "text": "",
+        "button_label": "",
+        "button_link": "",
         "pills_label": "Policies",
         "background": "#0b0f1d",
         "text_color": "#f3feee",
@@ -79,11 +82,16 @@
         "top_color": "#0b0f1d",
         "bottom_color": "#afbdf8",
         "shape": "drip-1",
+        "overlap": false,
         "flip": false,
+        "mobile_full": false,
         "drops": true,
         "animate": true,
+        "roll": 8,
         "height": 140,
-        "height_mobile": 48
+        "height_mobile": 48,
+        "alt_products": [],
+        "alt_bottom_color": ""
       }
     },
     "policy": {
@@ -104,35 +112,55 @@
           "type": "item",
           "settings": {
             "heading": "2. Managing Your Subscription",
-            "text": "<p>You can skip an upcoming order, change your product or color, change your delivery frequency, update your quantity or pack, or update your payment and shipping details at any time from your account, with no need to contact support. Visit <a href=\"/account\">Manage my subscription →</a>.</p>"
+            "text": "<p>You can skip an upcoming order, change your product or color, change your delivery frequency, update your quantity or pack, or update your payment and shipping details at any time from your account, with no need to contact support. Visit <a href=\"/account\">Manage my subscription →</a>.</p>",
+            "sub_heading": "",
+            "sub_text": "",
+            "table": "",
+            "table_note": ""
           }
         },
         "item_3": {
           "type": "item",
           "settings": {
             "heading": "3. Billing",
-            "text": "<p>Your payment method is charged automatically a few days before each scheduled order ships. If a payment fails, we will notify you by email and attempt to charge your payment method again before your subscription is affected.</p>"
+            "text": "<p>Your payment method is charged automatically a few days before each scheduled order ships. If a payment fails, we will notify you by email and attempt to charge your payment method again before your subscription is affected.</p>",
+            "sub_heading": "",
+            "sub_text": "",
+            "table": "",
+            "table_note": ""
           }
         },
         "item_4": {
           "type": "item",
           "settings": {
             "heading": "4. Pausing or Cancelling",
-            "text": "<p>You can pause or cancel your subscription at any time from your account, with no fees and no phone call required. A paused subscription can be restarted at any time. Cancelling stops all future orders immediately; it does not affect orders already placed or shipped.</p>"
+            "text": "<p>You can pause or cancel your subscription at any time from your account, with no fees and no phone call required. A paused subscription can be restarted at any time. Cancelling stops all future orders immediately; it does not affect orders already placed or shipped.</p>",
+            "sub_heading": "",
+            "sub_text": "",
+            "table": "",
+            "table_note": ""
           }
         },
         "item_5": {
           "type": "item",
           "settings": {
             "heading": "5. Price Changes",
-            "text": "<p>If the price of a product in your subscription changes, we will notify you by email before your next order processes at the new price. You are always free to cancel before that order ships.</p>"
+            "text": "<p>If the price of a product in your subscription changes, we will notify you by email before your next order processes at the new price. You are always free to cancel before that order ships.</p>",
+            "sub_heading": "",
+            "sub_text": "",
+            "table": "",
+            "table_note": ""
           }
         },
         "item_6": {
           "type": "item",
           "settings": {
             "heading": "6. Order Adjustments",
-            "text": "<p>Skips, pauses, or other changes take effect immediately if made before your next order begins processing. Changes made after an order has begun processing will apply to the following cycle instead.</p>"
+            "text": "<p>Skips, pauses, or other changes take effect immediately if made before your next order begins processing. Changes made after an order has begun processing will apply to the following cycle instead.</p>",
+            "sub_heading": "",
+            "sub_text": "",
+            "table": "",
+            "table_note": ""
           }
         }
       },
@@ -143,6 +171,9 @@
         "item_4",
         "item_5",
         "item_6"
+      ],
+      "custom_css": [
+        "@media (max-width:749px){.somna-policy__table-wrap{overflow-x:auto}.somna-policy__table{min-width:560px;font-size:14px}.somna-policy__table th,.somna-policy__table td{word-break:normal;overflow-wrap:normal;padding:10px}}"
       ],
       "settings": {
         "show_toc": true,
@@ -158,11 +189,16 @@
         "top_color": "#afbdf8",
         "bottom_color": "#000000",
         "shape": "drip-10",
+        "overlap": false,
         "flip": false,
+        "mobile_full": false,
         "drops": true,
         "animate": true,
+        "roll": 8,
         "height": 140,
-        "height_mobile": 48
+        "height_mobile": 48,
+        "alt_products": [],
+        "alt_bottom_color": ""
       }
     },
     "policy_contact": {
@@ -186,11 +222,16 @@
         "top_color": "#000000",
         "bottom_color": "#f3feee",
         "shape": "drip-11",
+        "overlap": false,
         "flip": false,
+        "mobile_full": false,
         "drops": true,
         "animate": true,
+        "roll": 8,
         "height": 140,
-        "height_mobile": 48
+        "height_mobile": 48,
+        "alt_products": [],
+        "alt_bottom_color": ""
       }
     }
   },
