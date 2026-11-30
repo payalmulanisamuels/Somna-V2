@@ -402,6 +402,23 @@
   .sv4 .sv4__pack .sv4__night:empty { display: none; }
   .sv4 .sv4__pack.is-on .sv4__night { color: #3d4463; }
   @media screen and (max-width: 360px) { .sv4 .sv4__pack .sv4__price { grid-template-columns: auto auto; } .sv4 .sv4__pack .sv4__off { grid-column: 1 / -1; justify-self: end; } .sv4 .sv4__pack .sv4__price strong { grid-column: 1; } .sv4 .sv4__pack .sv4__price s { grid-column: 2; } }
+  /* compact buy box (QA 30 Nov): tighter spacing so Add to cart shows sooner */
+  .sv4.sv4 { gap: 10px; margin-top: 14px; }
+  .sv4 .sv4__h { margin: 4px 0 -4px; font-size: 0.8125rem; }
+  .sv4 .sv4__packs { gap: 14px; }
+  .sv4 .sv4__modes { gap: 8px; }
+  .sv4 .sv4__mode { padding: 10px 14px; gap: 10px; }
+  .sv4 .sv4__mode.is-on { padding: 9.5px 13.5px; }
+  .sv4 .sv4__mode .sv4__dot { width: 20px; height: 20px; }
+  .sv4 .sv4__mode-text { font-size: 0.9375rem; line-height: 1.35; }
+  .sv4 .sv4__select { min-height: 40px; font-size: 0.9375rem; }
+  .sv4 .sv4__ship p { margin: 0 0 6px; font-size: 0.8125rem; }
+  .sv4 .sv4__total { margin: 2px 0 0; }
+  .sv4 .sv4__total strong { font-size: 1.75rem; }
+  .sv4 .sv4__add { min-height: 54px; font-size: 1.125rem; }
+  .sv4 .sv4__assure { gap: 4px; }
+  .sv4 .sv4__assure p { margin: 0; font-size: 0.8125rem; }
+  .sv4 .sv4__facts { margin-top: 2px; padding-top: 10px; }
 </style>
 
 <script type="module">

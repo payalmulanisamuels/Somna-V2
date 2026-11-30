@@ -1712,7 +1712,7 @@
         "verified_label": "Verified Buyer",
         "show_product": true,
         "show_dates": true,
-        "name_format": "short",
+        "name_format": "full",
         "samples_in_preview": true,
         "filters_label": "Filter reviews",
         "chip_all": "ALL",

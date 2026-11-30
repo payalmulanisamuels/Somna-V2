@@ -45,10 +45,12 @@
         {%- assign fb_on = false -%}
         {%- for fp in s.first_box_products -%}{%- if fp.id == p.id -%}{%- assign fb_on = true -%}{%- endif -%}{%- endfor -%}
         {%- assign fb_rules = s.first_box_off | newline_to_br | split: '<br />' -%}
+        {%- assign once_rules = s.once_off | newline_to_br | split: '<br />' -%}
         {%- for v in p.variants -%}
           {%- liquid
             assign alloc = v.selling_plan_allocations | first
             assign fb_v = 0
+            assign once_v = v.price | times: once_factor | divided_by: 100
             if fb_on
               for r in fb_rules
                 assign r_parts = r | split: '='
@@ -58,8 +60,18 @@
                 endif
               endfor
             endif
+            if fb_on
+              for r in once_rules
+                assign r_parts = r | split: '='
+                assign r_title = r_parts.first | strip
+                if r_parts.size > 1 and r_title == v.title
+                  assign once_cut = r_parts.last | strip | times: 100 | round
+                  assign once_v = v.price | minus: once_cut
+                endif
+              endfor
+            endif
           -%}
-          { "id": {{ v.id }}, "title": {{ v.title | json }}, "available": {{ v.available | json }}, "once": {{ v.price | times: once_factor | divided_by: 100 }}, "onceCompare": {% assign v_cmp = v.compare_at_price | default: 0 %}{% if v.price > v_cmp %}{{ v.price }}{% else %}{{ v_cmp }}{% endif %}, "sub": {% if alloc %}{{ alloc.price }}{% else %}null{% endif %}, "plan": {% if alloc %}{{ alloc.selling_plan.id }}{% else %}null{% endif %}, "plans": [{%- for a in v.selling_plan_allocations -%}{ "id": {{ a.selling_plan.id }}, "label": {{ a.selling_plan.options.first.value | default: a.selling_plan.name | json }}, "price": {{ a.price | minus: fb_v }}, "renew": {{ a.price }} }{% unless forloop.last %},{% endunless %}{%- endfor -%}] }{% unless forloop.last %},{% endunless %}
+          { "id": {{ v.id }}, "title": {{ v.title | json }}, "available": {{ v.available | json }}, "once": {{ once_v }}, "onceCompare": {% assign v_cmp = v.compare_at_price | default: 0 %}{% if v.price > v_cmp %}{{ v.price }}{% else %}{{ v_cmp }}{% endif %}, "sub": {% if alloc %}{{ alloc.price }}{% else %}null{% endif %}, "plan": {% if alloc %}{{ alloc.selling_plan.id }}{% else %}null{% endif %}, "plans": [{%- for a in v.selling_plan_allocations -%}{ "id": {{ a.selling_plan.id }}, "label": {{ a.selling_plan.options.first.value | default: a.selling_plan.name | json }}, "price": {{ a.price | minus: fb_v }}, "renew": {{ a.price }} }{% unless forloop.last %},{% endunless %}{%- endfor -%}] }{% unless forloop.last %},{% endunless %}
         {%- endfor -%}
       ]
     }{% unless forloop.last %},{% endunless %}
@@ -890,6 +902,7 @@
     { "type": "text", "id": "plan_label", "label": "Delivery frequency label (screen readers)", "default": "Delivery frequency" },
     { "type": "product_list", "id": "first_box_products", "label": "First-box discount: products", "info": "Products with a 'first payment only' subscription discount in Shopify Discounts." },
     { "type": "textarea", "id": "first_box_off", "label": "First-box discount: amount off per pack", "info": "One per line: pack name = amount off the first box. E.g. 1 Bag = 3" },
+    { "type": "textarea", "id": "once_off", "label": "One-time discount ($) per pack", "info": "First-box products only. Variant title = dollars off, one per line (e.g. 1 Bag = 16.05). Must match the one-time automatic discounts." },
     { "type": "text", "id": "mode_label", "label": "Purchase option label (screen readers)", "default": "Purchase option" },
     { "type": "text", "id": "sub_label", "label": "Subscribe label", "default": "Subscribe & Save" },
     { "type": "text", "id": "once_label", "label": "One-time label", "default": "One-time purchase" },

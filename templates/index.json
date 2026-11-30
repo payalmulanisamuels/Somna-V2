@@ -600,27 +600,6 @@
     "proof": {
       "type": "somna-proof",
       "blocks": {
-        "stat_1": {
-          "type": "stat",
-          "settings": {
-            "value": 92,
-            "label": "Found it easy to use"
-          }
-        },
-        "stat_2": {
-          "type": "stat",
-          "settings": {
-            "value": 89,
-            "label": "Comfortable all night"
-          }
-        },
-        "stat_3": {
-          "type": "stat",
-          "settings": {
-            "value": 94,
-            "label": "Would recommend Somna"
-          }
-        },
         "jm_review_2": {
           "type": "judgeme_review",
           "settings": {
@@ -722,9 +701,6 @@
         }
       },
       "block_order": [
-        "stat_1",
-        "stat_2",
-        "stat_3",
         "jm_review_2",
         "jm_review_3",
         "jm_review_4",
@@ -1829,7 +1805,7 @@
             "title": "Nasal Strips",
             "rating_text": "★★★★★ [rating]/5 ([count] reviews)",
             "description": "The strip that sits on the outside of your nose and stays put till morning. 30 per bag.",
-            "points": "Drug-free\nStays on all night\nGentle on skin\nSits outside",
+            "points": "Drug-free\nStays on all night\nGentle on skin\n30 per bag",
             "popular_position": 2,
             "popular_label": "Recommended",
             "badge_2_position": 1,
@@ -1837,10 +1813,10 @@
             "badge_3_position": 3,
             "badge_3_label": "Best value",
             "nights_per_bag": 30,
-            "deal_position": 3,
-            "deal_badge": "Buy 3, get 1 free",
-            "deal_line": "3 + 1 free · [nights] nights",
-            "deal_foot": "4th bag free + 3 gifts"
+            "deal_position": 0,
+            "deal_badge": "",
+            "deal_line": "",
+            "deal_foot": ""
           }
         },
         "tape": {
@@ -1859,10 +1835,10 @@
             "badge_3_position": 3,
             "badge_3_label": "Best value",
             "nights_per_bag": 30,
-            "deal_position": 3,
-            "deal_badge": "Buy 3, get 1 free",
-            "deal_line": "3 + 1 free · [nights] nights",
-            "deal_foot": "4th bag free + 3 gifts"
+            "deal_position": 0,
+            "deal_badge": "",
+            "deal_line": "",
+            "deal_foot": ""
           }
         },
         "q1": {
@@ -1920,7 +1896,7 @@
         "mode_label": "Purchase option",
         "sub_label": "Subscribe & Save",
         "once_label": "One-time purchase",
-        "default_mode": "sub",
+        "default_mode": "once",
         "add_label": "Add to cart",
         "added_label": "Added to your cart.",
         "error_label": "Couldn’t add to cart. Please try again.",
@@ -1933,7 +1909,8 @@
         "padding_top": 16,
         "padding_bottom": 16,
         "wave_color": "#000000",
-        "wave_shape": "drip-8"
+        "wave_shape": "drip-8",
+        "once_off": "1 Bag = 16.05\n2 Bags = 36.05\nStrips + Mouth Tape = 40.05"
       }
     },
     "bundles": {
@@ -1943,7 +1920,7 @@
           "type": "perk",
           "settings": {
             "icon_text": "%",
-            "text": "70% off first order"
+            "text": "Up to 65% off"
           }
         },
         "perk_2": {
@@ -1951,15 +1928,7 @@
           "settings": {
             "icon": "shopify://shop_images/somna-v2-mask-gift.png",
             "icon_text": "",
-            "text": "3 gifts on 2+ packs"
-          }
-        },
-        "perk_3": {
-          "type": "perk",
-          "settings": {
-            "icon": "shopify://shop_images/somna-v2-mask-moon.png",
-            "icon_text": "",
-            "text": "From $0.50 a night"
+            "text": "3 free sleep guides on 2+ packs"
           }
         },
         "perk_4": {
@@ -1976,7 +1945,7 @@
             "product": "sleep-bundle",
             "image": "shopify://shop_images/somna-v2-sleep-bundle.png",
             "subtitle": "The full routine: Strips + Tape",
-            "badge": "Up to 70% off",
+            "badge": "Up to 65% off",
             "nights": 30
           }
         },
@@ -1986,7 +1955,7 @@
             "product": "the-colour-set",
             "image": "shopify://shop_images/somna-v2-color-set.png",
             "subtitle": "",
-            "badge": "Up to 70% off",
+            "badge": "Up to 65% off",
             "nights": 90
           }
         },
@@ -1996,7 +1965,7 @@
             "product": "season-bundle",
             "image": "shopify://shop_images/somna-v2-season-bundle.png",
             "subtitle": "",
-            "badge": "Up to 70% off",
+            "badge": "Up to 65% off",
             "nights": 90
           }
         }
@@ -2004,7 +1973,6 @@
       "block_order": [
         "perk_1",
         "perk_2",
-        "perk_3",
         "perk_4",
         "p1",
         "p2",
@@ -2019,7 +1987,7 @@
         "default_mode": "sub",
         "show_variant_picker": false,
         "variant_label": "Choose an option",
-        "note": "Includes 3 free gifts on your first order.",
+        "note": "Includes 3 free sleep guides on your first order.",
         "no_plan_label": "This product is one-time purchase only.",
         "night_label": "/ night",
         "add_label": "Add to cart",
@@ -2027,7 +1995,7 @@
         "error_label": "Couldn’t add to cart. Please try again.",
         "sold_out_label": "Sold out",
         "bar_title": "Start Subscribe & Save",
-        "bar_text": "$14.95 first box",
+        "bar_text": "$27.95 first order",
         "bar_link": "shopify://products/sleep-bundle",
         "background_color": "#000000",
         "text_color": "#f3feee",
@@ -2824,7 +2792,7 @@
         "verified_label": "Verified Buyer",
         "show_product": true,
         "show_dates": true,
-        "name_format": "short",
+        "name_format": "full",
         "samples_in_preview": true,
         "filters_label": "Filter reviews",
         "chip_all": "ALL",
