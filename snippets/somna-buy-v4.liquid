@@ -481,6 +481,7 @@
             this.querySelectorAll('[data-color]').forEach((b) => { b.classList.toggle('is-on', b === sw); b.setAttribute('aria-pressed', String(b === sw)); });
             const cn = this.querySelector('[data-color-name]');
             if (cn) cn.textContent = this.color;
+            this.showImage();
             this.syncPlans();
             this.paint();
           }
@@ -506,6 +507,17 @@
         this.loadCart();
       }
       disconnectedCallback() { if (this.onDocClick) document.removeEventListener('click', this.onDocClick); }
+      // colour change: show that colour's photo in the product gallery (thumb with the same image, else swap the main photo)
+      showImage() {
+        const v = this.variant();
+        if (!v || !v.img) return;
+        const root = this.closest('.shopify-section') || document;
+        const key = (u) => String(u || '').split('?')[0].replace(/^https?:/, '');
+        const thumb = [...root.querySelectorAll('[data-media][data-src]')].find((b) => key(b.dataset.src) === key(v.img));
+        if (thumb) { thumb.click(); return; }
+        const main = root.querySelector('[data-main]');
+        if (main) { main.removeAttribute('srcset'); main.src = v.img; }
+      }
       variant(i = this.pack) {
         const v = this.data.packs[i - 1].v;
         return v[this.color] || v[''] || Object.values(v)[0];

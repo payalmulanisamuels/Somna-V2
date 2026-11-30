@@ -55,7 +55,7 @@
     assign was = v.compare_at_price
   endif
 -%}
-{"id":{{ v.id }},"available":{{ v.available | json }},"once":{{ once }},"was":{{ was }},"plans":[
+{"id":{{ v.id }},"img":{% if v.featured_media %}{{ v.featured_media | image_url: width: 1100 | json }}{% else %}null{% endif %},"available":{{ v.available | json }},"once":{{ once }},"was":{{ was }},"plans":[
 {%- for a in v.selling_plan_allocations -%}
 {%- assign lbl = a.selling_plan.name | split: ',' | first | strip -%}
 {"id":{{ a.selling_plan.id }},"label":{{ lbl | json }},"first":{{ a.price | minus: fb }},"renew":{{ a.price }}}{% unless forloop.last %},{% endunless %}
