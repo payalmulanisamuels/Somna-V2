@@ -216,7 +216,7 @@
 
   <div class="sv4__subbox{% if mode == 'sub' %} is-on{% endif %}" data-mode-card="sub">
     <label class="sv4__check">
-      <input class="sv4__cb" type="checkbox" data-sub-cb{% if mode == 'sub' %} checked{% endif %}>
+      <input class="sv4__cb" type="checkbox" role="switch" data-sub-cb{% if mode == 'sub' %} checked{% endif %}>
       <span class="sv4__cbox" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg></span>
       <span class="sv4__check-body">
         <span class="sv4__check-title" data-sub-title></span>
@@ -433,6 +433,15 @@
   .sv4 .sv4__check-line { color: rgb(232 236 253 / 0.7); font-size: 0.875rem; line-height: 1.35; }
   .sv4:not(.is-sub) [data-select-wrap] { display: none; }
   .sv4 .sv4__subbox .sv4__select-wrap { padding-left: 36px; }
+  /* Subscribe & save switch (toggle) */
+  .sv4 .sv4__cbox { position: relative; display: block; flex: none; width: 46px; height: 26px; margin-top: 0; border: 2px solid rgb(232 236 253 / 0.55); border-radius: 999px; background: rgb(255 255 255 / 0.08); transition: background-color 0.2s, border-color 0.2s; }
+  .sv4 .sv4__cbox svg { display: none; }
+  .sv4 .sv4__cbox::after { content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: #e8ecfd; box-shadow: 0 1px 3px rgb(0 0 0 / 0.35); transition: transform 0.2s ease, background-color 0.2s; }
+  .sv4 .sv4__cb:checked + .sv4__cbox { border-color: #afbdf8; background: #afbdf8; }
+  .sv4 .sv4__cb:checked + .sv4__cbox::after { transform: translateX(20px); background: #0b0f1d; }
+  .sv4 .sv4__cb:focus-visible + .sv4__cbox { outline: 2px solid #e1f36b; outline-offset: 2px; }
+  .sv4 .sv4__subbox .sv4__select-wrap { padding-left: 58px; }
+  @media (prefers-reduced-motion: reduce) { .sv4 .sv4__cbox, .sv4 .sv4__cbox::after { transition: none; } }
 </style>
 
 <script type="module">
