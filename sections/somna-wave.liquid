@@ -1,9 +1,19 @@
 {%- comment -%}
   Somna V2 — animated wave divider section. Pick the colour of the section above and the one below.
 {%- endcomment -%}
+{%- liquid
+  assign wave_bottom = section.settings.bottom_color
+  if section.settings.alt_bottom_color != blank and product
+    for ap in section.settings.alt_products
+      if ap.id == product.id
+        assign wave_bottom = section.settings.alt_bottom_color
+      endif
+    endfor
+  endif
+-%}
 {%- render 'somna-wave',
   top: section.settings.top_color,
-  bottom: section.settings.bottom_color,
+  bottom: wave_bottom,
   shape: section.settings.shape,
   overlap: section.settings.overlap,
   flip: section.settings.flip,
@@ -38,7 +48,64 @@
       "id": "shape",
       "label": "Shape",
       "info": "Drip and Soft shapes are traced from the Figma design. Speed, height and animation apply to the rolling wave only.",
-      "options": [{ "value": "drip-1", "label": "Drip 1" }, { "value": "drip-2", "label": "Drip 2" }, { "value": "drip-3", "label": "Drip 3" }, { "value": "drip-4", "label": "Drip 4" }, { "value": "drip-5", "label": "Drip 5" }, { "value": "drip-6", "label": "Drip 6" }, { "value": "drip-7", "label": "Drip 7" }, { "value": "drip-8", "label": "Drip 8" }, { "value": "drip-9", "label": "Drip 9" }, { "value": "drip-10", "label": "Drip 10" }, { "value": "drip-11", "label": "Drip 11" }, { "value": "soft-1", "label": "Soft 1" }, { "value": "soft-2", "label": "Soft 2" }, { "value": "sine", "label": "Rolling wave (animated)" }],
+      "options": [
+        {
+          "value": "drip-1",
+          "label": "Drip 1"
+        },
+        {
+          "value": "drip-2",
+          "label": "Drip 2"
+        },
+        {
+          "value": "drip-3",
+          "label": "Drip 3"
+        },
+        {
+          "value": "drip-4",
+          "label": "Drip 4"
+        },
+        {
+          "value": "drip-5",
+          "label": "Drip 5"
+        },
+        {
+          "value": "drip-6",
+          "label": "Drip 6"
+        },
+        {
+          "value": "drip-7",
+          "label": "Drip 7"
+        },
+        {
+          "value": "drip-8",
+          "label": "Drip 8"
+        },
+        {
+          "value": "drip-9",
+          "label": "Drip 9"
+        },
+        {
+          "value": "drip-10",
+          "label": "Drip 10"
+        },
+        {
+          "value": "drip-11",
+          "label": "Drip 11"
+        },
+        {
+          "value": "soft-1",
+          "label": "Soft 1"
+        },
+        {
+          "value": "soft-2",
+          "label": "Soft 2"
+        },
+        {
+          "value": "sine",
+          "label": "Rolling wave (animated)"
+        }
+      ],
       "default": "drip-1"
     },
     {
@@ -105,6 +172,20 @@
       "step": 4,
       "unit": "px",
       "default": 48
+    },
+    {
+      "type": "header",
+      "content": "Different colour below on some products"
+    },
+    {
+      "type": "product_list",
+      "id": "alt_products",
+      "label": "Products"
+    },
+    {
+      "type": "color",
+      "id": "alt_bottom_color",
+      "label": "Colour below on these products"
     }
   ],
   "presets": [

@@ -1565,7 +1565,12 @@
         "animate": true,
         "roll": 8,
         "height": 140,
-        "height_mobile": 48
+        "height_mobile": 48,
+        "alt_products": [
+          "nasal-strips",
+          "mouth-tape"
+        ],
+        "alt_bottom_color": "#0b0f1d"
       }
     },
     "pair": {

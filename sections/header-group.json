@@ -153,9 +153,9 @@
     "somna_countdown": {
       "type": "somna-countdown",
       "settings": {
-        "timer_mode": "date",
-        "session_minutes": 360,
         "end_at": "2026-12-02T23:59:00-08:00",
+        "timer_mode": "date",
+        "session_minutes": 240,
         "label": "Cyber Monday",
         "pdp_land_scroll": true,
         "offer": "UP TO 65% OFF + FREE GIFTS",
