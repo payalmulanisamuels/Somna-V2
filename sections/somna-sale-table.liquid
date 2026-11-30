@@ -54,6 +54,7 @@
             <tr class="somna-sale-table__grow"><th colspan="5" scope="colgroup">{{ block.settings.label | default: p.title | escape }}</th></tr>
             {%- for v in p.variants -%}
               {%- if first_color != '' and v.option1 != first_color -%}{%- continue -%}{%- endif -%}
+              {%- assign v_size = v.option1 -%}{%- if size_index == 1 -%}{%- assign v_size = v.option2 -%}{%- endif -%}{%- assign v_hide = block.settings.hide_sizes | downcase -%}{%- assign v_key = v_size | downcase -%}{%- if v_hide != blank and v_hide contains v_key -%}{%- continue -%}{%- endif -%}
               {%- liquid
                 assign row = row | plus: 1
                 if size_index == 1
@@ -135,6 +136,7 @@
           <p class="somna-sale-table__mtitle">{{ block.settings.label | default: p.title | escape }}</p>
           {%- for v in p.variants -%}
             {%- if first_color != '' and v.option1 != first_color -%}{%- continue -%}{%- endif -%}
+            {%- assign v_size = v.option1 -%}{%- if size_index == 1 -%}{%- assign v_size = v.option2 -%}{%- endif -%}{%- assign v_hide = block.settings.hide_sizes | downcase -%}{%- assign v_key = v_size | downcase -%}{%- if v_hide != blank and v_hide contains v_key -%}{%- continue -%}{%- endif -%}
             {%- liquid
               if size_index == 1
                 assign size_label = v.option2
@@ -385,7 +387,8 @@
       "name": "Product",
       "settings": [
         { "type": "product", "id": "product", "label": "Product" },
-        { "type": "text", "id": "label", "label": "Name in the table", "info": "Leave empty to use the product title." }
+        { "type": "text", "id": "label", "label": "Name in the table", "info": "Leave empty to use the product title." },
+        { "type": "text", "id": "hide_sizes", "label": "Sizes to hide", "info": "Sizes to leave out of the table, separated by commas, e.g. 2 Bags" }
       ]
     }
   ],

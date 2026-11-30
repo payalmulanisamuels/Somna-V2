@@ -911,7 +911,8 @@
           "type": "product",
           "settings": {
             "product": "nasal-strips",
-            "label": "Nasal Strips or Mouth Tape"
+            "label": "Nasal Strips or Mouth Tape",
+            "hide_sizes": "2 Bags"
           }
         },
         "t2": {
