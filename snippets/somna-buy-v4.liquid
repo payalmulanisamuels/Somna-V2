@@ -110,6 +110,7 @@
   data-todo="{{ s.v4_ship_todo | escape }}"
   data-done="{{ s.v4_ship_done | escape }}"
   data-sub-line="{{ s.v4_sub_line | escape }}"
+  data-sub-step="{{ s.v4_sub_line_step | escape }}"
   data-save="{{ s.v4_save_label | escape }}"
   data-you="{{ s.v4_you_save | escape }}"
   data-added="{{ s.added_label | escape }}"
@@ -491,7 +492,13 @@
         const subText = this.querySelector('[data-sub-text]');
         if (subText && plan) {
           const pct = v.was > plan.first ? Math.round((1 - plan.first / v.was) * 100) : 0;
-          subText.innerHTML = (this.dataset.subLine || '').replace('[pct]', pct).replace('[price]', `${this.money(plan.renew)}${this.every(plan.label)}`);
+          const every = this.every(plan.label);
+          const stepTpl = this.dataset.subStep;
+          if (plan.first !== plan.renew && stepTpl) {
+            subText.innerHTML = stepTpl.replace('[pct]', pct).replace('[first]', `${this.money(plan.first)} ${every === '/month' ? 'first month' : 'first order'}`).replace('[price]', `${this.money(plan.renew)}${every}`);
+          } else {
+            subText.innerHTML = (this.dataset.subLine || '').replace('[pct]', pct).replace('[price]', `${this.money(plan.renew)}${every}`);
+          }
         }
         const op = this.querySelector('[data-once-price]');
         if (op) op.textContent = this.money(v.once);

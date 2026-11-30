@@ -87,12 +87,12 @@
     "currency_code_enabled_product_pages": false,
     "currency_code_enabled_product_cards": false,
     "currency_code_enabled_cart_items": false,
-    "somna_once_discount": 60,
+    "somna_once_discount": 0,
     "somna_first_box_products": [
       "nasal-strips",
       "mouth-tape"
     ],
-    "somna_first_box_off": "1 Bag = 8\n2 Bags = 15\n4 Bags = 22",
+    "somna_first_box_off": "1 Bag = 1\n2 Bags = 5\n4 Bags = 22",
     "quick_add_background": "{{ settings.color_palette.background }}",
     "quick_add_text": "{{ settings.color_palette.foreground }}",
     "product_corner_radius": 0,
@@ -277,11 +277,6 @@
       "1877152918344802950": {
         "type": "shopify://apps/intelligems-a-b-testing/blocks/intelligems-script/fa83b64c-0c77-4c0c-b4b2-b94b42f5ef19",
         "disabled": true,
-        "settings": {}
-      },
-      "8146928938815853587": {
-        "type": "shopify://apps/essential-free-gifts/blocks/app-embed/019dad42-b5e4-708e-b27c-0dd45d7a0eb5",
-        "disabled": false,
         "settings": {}
       }
     },

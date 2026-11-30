@@ -154,7 +154,7 @@
           "nasal-strips",
           "mouth-tape"
         ],
-        "first_box_off": "1 Bag = 8\n2 Bags = 15\n4 Bags = 22",
+        "first_box_off": "1 Bag = 1\n2 Bags = 5\n4 Bags = 22",
         "moon_text": "[nights] nights left · ends [date]",
         "trust_1": "30 night money back guarantee",
         "trust_2": "Try SOMNA with confidence.",
@@ -237,7 +237,8 @@
         "v4_eta_label": "Order today, arrives [dates]",
         "v4_eta_min": 7,
         "v4_eta_max": 9,
-        "v4_facts": "nasal-strips = Drug-free | Gentle on skin | Sits outside the nose\nmouth-tape = Drug-free | Gentle on skin | 30 per bag\nsleep-bundle = Drug-free | Gentle on skin | Nose + mouth in one\nthe-colour-set = Drug-free | Gentle on skin | Sits outside the nose\nseason-bundle = Drug-free | Gentle on skin | Nose + mouth in one"
+        "v4_facts": "nasal-strips = Drug-free | Gentle on skin | Sits outside the nose\nmouth-tape = Drug-free | Gentle on skin | 30 per bag\nsleep-bundle = Drug-free | Gentle on skin | Nose + mouth in one\nthe-colour-set = Drug-free | Gentle on skin | Sits outside the nose\nseason-bundle = Drug-free | Gentle on skin | Nose + mouth in one",
+        "v4_sub_line_step": "<strong>Subscribe & save [pct]%</strong> · [first], then [price] · cancel anytime"
       }
     },
     "recently_viewed": {
@@ -251,7 +252,7 @@
         "heading": "Still thinking about it?",
         "price_prefix": "From",
         "first_box_handles": "nasal-strips, mouth-tape",
-        "first_box_off": "1 Bag = 8\n2 Bags = 15\n4 Bags = 22",
+        "first_box_off": "1 Bag = 1\n2 Bags = 5\n4 Bags = 22",
         "subscribe_label": "Subscribe & Save",
         "button_label": "Shop now",
         "prev_label": "Previous products",
@@ -2230,7 +2231,7 @@
         "heading": "Still thinking about it?",
         "price_prefix": "From",
         "first_box_handles": "nasal-strips, mouth-tape",
-        "first_box_off": "1 Bag = 8\n2 Bags = 15\n4 Bags = 22",
+        "first_box_off": "1 Bag = 1\n2 Bags = 5\n4 Bags = 22",
         "subscribe_label": "Subscribe & Save",
         "button_label": "Shop now",
         "prev_label": "Previous products",
