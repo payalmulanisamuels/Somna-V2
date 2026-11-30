@@ -121,7 +121,6 @@
                 <scroll-hint class="cart-drawer__items">
                   {% render 'cart-products', context: 'drawer' %}
                 </scroll-hint>
-                <div class="essential-free-gift-cart"></div>
                 {% render 'cart-upsell' %}
 
                 <div class="somna-cd-trust">{% render 'somna-cart-trust' %}</div>
@@ -187,6 +186,11 @@
   }
 </script>
 
+<style>
+  /* keep the drawer panel itself from scrolling: hidden screen-reader labels in the cart lines were positioned against the panel, stretching it so the checkout bar rose to mid-screen with a blank strip below */
+  #cart-drawer .cart-drawer__content { position: relative; overscroll-behavior: contain; }
+  #cart-drawer .theme-drawer__dialog { overscroll-behavior: contain; }
+</style>
 {% stylesheet %}
   /* ---------- Somna V2 cart drawer (approved demo): live features, new design ---------- */
 
