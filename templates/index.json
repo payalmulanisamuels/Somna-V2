@@ -728,7 +728,8 @@
         "padding_bottom": 24,
         "wave_color": "#f3feee",
         "wave_shape": "drip-5"
-      }
+      },
+      "disabled": true
     },
     "trust": {
       "type": "section",
