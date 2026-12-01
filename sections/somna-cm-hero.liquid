@@ -205,7 +205,8 @@
   @media screen and (max-width: 989px) {
     {%- if template.name == 'index' -%}
     /* Figma mobile: headline on top, pouches in the middle, price/perks/button/reviews below */
-    #cmh-{{ section.id }}.cmh--stacked .cmh__badge { order: 1; }
+    #cmh-{{ section.id }}.cmh--stacked.cmh--mob-below .cmh__inner { padding-top: calc(var(--header-group-height, 0px) + 28px); }
+    #cmh-{{ section.id }}.cmh--stacked .cmh__badge { order: 1; margin-bottom: 6px; }
     #cmh-{{ section.id }}.cmh--stacked .cmh__title { order: 2; }
     #cmh-{{ section.id }}.cmh--stacked .cmh__sub { order: 3; }
     #cmh-{{ section.id }}.cmh--stacked .cmh__mob2 { order: 4; margin: 4px -20px -6px; }
