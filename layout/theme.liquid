@@ -168,12 +168,26 @@
                 defaults: '2026-05-30'
             })
           };
-          var whenIdle = function () {
-            if ('requestIdleCallback' in window) requestIdleCallback(startPostHog, { timeout: 2000 });
-            else setTimeout(startPostHog, 1);
+          // Speed (2026-12-01): PostHog (recording, surveys, events) starts on the visitor's first
+          // interaction, or 3.5s after the page has loaded, whichever comes first.
+          var phStarted = false;
+          var phEvents = ['pointerdown', 'keydown', 'touchstart', 'scroll', 'mousemove'];
+          var phOpts = { passive: true, capture: true };
+          var phStart = function () {
+            if (phStarted) return;
+            phStarted = true;
+            phEvents.forEach(function (ev) { window.removeEventListener(ev, phStart, phOpts); });
+            startPostHog();
           };
-          if (document.readyState === 'complete') whenIdle();
-          else window.addEventListener('load', whenIdle, { once: true });
+          var phArm = function () {
+            phEvents.forEach(function (ev) { window.addEventListener(ev, phStart, phOpts); });
+            setTimeout(function () {
+              if ('requestIdleCallback' in window) requestIdleCallback(phStart, { timeout: 2000 });
+              else phStart();
+            }, 3500);
+          };
+          if (document.readyState === 'complete') phArm();
+          else window.addEventListener('load', phArm, { once: true });
         })();
 </script>
 
