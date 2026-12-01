@@ -211,7 +211,8 @@
     #cmh-{{ section.id }}.cmh--bgm:not(.cmh--mob-below) .cmh__inner { padding-top: {% if template.name == "index" %}var(--header-group-height, 0px){% else %}0px{% endif %}; }
   }
   /* "Build your routine" two-line headline + pack tiles */
-  .cmh--twoline .cmh__title { width: auto; }
+  .cmh--twoline .cmh__title { width: auto; line-height: 1.3; }
+  .cmh--twoline .cmh__title-main, .cmh--twoline .cmh__title-accent { padding: 0.12em 0.04em; margin: -0.12em -0.04em; }
   .cmh--twoline .cmh__title-main, .cmh--twoline .cmh__title-accent { display: block; }
   .cmh__sub strong { color: #fff; font-weight: 800; }
   .cmh__tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; width: 100%; max-width: 520px; margin-top: 26px; }
