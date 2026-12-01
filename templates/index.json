@@ -20,6 +20,7 @@
         "badge": "Cyber Monday sale",
         "heading": "Up to 50% off",
         "is_h1": true,
+        "h1_seo_words": "Somna nasal strips and mouth tape",
         "title_top": "Up to",
         "title_number": "65%",
         "title_suffix": "Off",
@@ -97,7 +98,9 @@
         "animate": true,
         "roll": 8,
         "height": 140,
-        "height_mobile": 48
+        "height_mobile": 48,
+        "alt_products": [],
+        "alt_bottom_color": ""
       }
     },
     "steps": {
@@ -1844,7 +1847,9 @@
         "animate": true,
         "roll": 8,
         "height": 140,
-        "height_mobile": 48
+        "height_mobile": 48,
+        "alt_products": [],
+        "alt_bottom_color": ""
       }
     },
     "buy_box": {
@@ -2762,7 +2767,9 @@
         "animate": true,
         "roll": 8,
         "height": 140,
-        "height_mobile": 48
+        "height_mobile": 48,
+        "alt_products": [],
+        "alt_bottom_color": ""
       }
     },
     "reviews": {
@@ -2910,7 +2917,9 @@
         "animate": true,
         "roll": 8,
         "height": 140,
-        "height_mobile": 48
+        "height_mobile": 48,
+        "alt_products": [],
+        "alt_bottom_color": ""
       }
     },
     "guarantee": {
@@ -3077,7 +3086,9 @@
         "animate": true,
         "roll": 8,
         "height": 140,
-        "height_mobile": 48
+        "height_mobile": 48,
+        "alt_products": [],
+        "alt_bottom_color": ""
       }
     },
     "final_cta": {
@@ -3334,6 +3345,7 @@
         "strip",
         "button"
       ],
+      "disabled": true,
       "settings": {
         "content_direction": "column",
         "vertical_on_mobile": true,
@@ -3461,7 +3473,9 @@
         "animate": true,
         "roll": 8,
         "height": 140,
-        "height_mobile": 48
+        "height_mobile": 48,
+        "alt_products": [],
+        "alt_bottom_color": ""
       }
     }
   },
