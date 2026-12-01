@@ -126,6 +126,11 @@
   .cmh__big-num { color: var(--cmh-accent); font: 700 clamp(6rem, 33vw, 9.5rem)/0.84 var(--cmh-cond); letter-spacing: -0.02em; text-shadow: 0 0.05em 0 #5562d6, 0 0 44px rgb(175 189 248 / 0.35); }
   .cmh__big-off { margin-bottom: 0.1em; color: #f3feee; font: 700 clamp(3rem, 15vw, 4.5rem)/0.84 var(--cmh-cond); }
   .cmh__big + .cmh__sub { margin-top: 22px; }
+  /* line under the badge, e.g. "Missed it? We've extended the sale." (extended sale, 1 Dec) */
+  .cmh__kicker { margin: 6px 0 0; color: #f3feee; font: 800 clamp(1rem, 4.4vw, 1.25rem)/1.25 var(--font-body--family, sans-serif); text-transform: none; }
+  .cmh__kicker span { color: var(--cmh-accent); }
+  .cmh__kicker + .cmh__big { margin-top: 14px; }
+  @media screen and (min-width: 990px) { .cmh__kicker { margin-top: 4px; font-size: clamp(1.125rem, 1.45vw, 1.5rem); } }
   .cmh__sub2 { max-width: 24em; margin: 4px 0 0; color: var(--cmh-accent); font-size: clamp(1.125rem, 4.6vw, 1.5rem); font-weight: 800; line-height: 1.2; }
   .cmh__trust { font-size: 0.9375rem; color: rgb(255 255 255 / 0.85); }
   @media screen and (min-width: 990px) {
@@ -199,6 +204,10 @@
   <div class="cmh__inner">
     <div class="cmh__copy">
       {%- if s.badge != blank -%}<p class="cmh__badge{% if s.badge_dot %} cmh__badge--dot{% endif %}">{{ s.badge }}</p>{%- endif -%}
+      {%- if s.kicker != blank -%}
+        {%- assign kick = s.kicker | split: '*' -%}
+        <p class="cmh__kicker">{%- for part in kick -%}{%- assign odd = forloop.index | modulo: 2 -%}{%- if odd == 0 -%}<span>{{ part }}</span>{%- else -%}{{ part }}{%- endif -%}{%- endfor -%}</p>
+      {%- endif -%}
       {%- if s.title_number != blank -%}
         <{{ heading_tag }} class="cmh__big">{%- if s.title_top != blank -%}<span class="cmh__big-top">{{ s.title_top }}</span>{%- endif -%}<span class="cmh__big-row"><span class="cmh__big-num">{{ s.title_number }}</span>{%- if s.title_suffix != blank -%}<span class="cmh__big-off">{{ s.title_suffix }}</span>{%- endif -%}</span></{{ heading_tag }}>
       {%- elsif s.heading != blank -%}<{{ heading_tag }} class="cmh__title">{{ s.heading }}</{{ heading_tag }}>{%- endif -%}
@@ -341,6 +350,7 @@
     { "type": "text", "id": "title_suffix", "label": "Big headline: word after the number", "info": "e.g. Off" },
     { "type": "text", "id": "subheading_2", "label": "Second subheading (accent colour)" },
     { "type": "checkbox", "id": "badge_dot", "label": "Badge: red live dot", "default": false },
+    { "type": "text", "id": "kicker", "label": "Line under the badge", "info": "Put *stars* around words to show them in the accent colour." },
     { "type": "text", "id": "subheading", "label": "Subheading", "default": "Nasal strips and mouth tape for nose-breathing sleep." },
     { "type": "text", "id": "small_line", "label": "Small line", "default": "1 bag 40% off · 2 bags 45% off · Strips + Mouth Tape and bundles up to 50% off." },
     { "type": "header", "content": "Offer cards" },
