@@ -230,7 +230,7 @@
     .cmh__tile-img { height: 56px; }
     .cmh__tile-price { font-size: clamp(1.375rem, 1.7vw, 1.625rem); }
     .cmh--twoline .cmh__title { font-size: clamp(3.75rem, 5vw, 5.75rem); }
-    .cmh--twoline.cmh--bg .cmh__inner { min-height: 0; padding-top: calc(var(--header-group-height, 0px) + 56px); padding-bottom: 64px; }
+    .cmh--twoline.cmh--bg .cmh__inner { min-height: 0; padding-top: {% if template.name == "index" %}calc(var(--header-group-height, 0px) + 56px){% else %}64px{% endif %}; padding-bottom: 64px; }
     .cmh--twoline .cmh__sub { font-size: clamp(1.0625rem, 1.35vw, 1.375rem); }
   }
   @media screen and (max-width: 360px) { .cmh__unit { min-width: 54px; } .cmh__card { gap: 10px; padding: 10px 12px; } .cmh__btn { min-width: 0; width: 100%; } }
