@@ -19,7 +19,7 @@
         "mobile_layout": "top",
         "badge": "Try it for 30 nights",
         "heading": "Small change, *softer nights.*",
-        "title_style": "stacked",
+        "title_style": "two_line",
         "is_h1": true,
         "title_top": "",
         "title_number": "",

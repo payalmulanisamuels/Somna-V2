@@ -230,6 +230,8 @@
     .cmh__tile-img { height: 56px; }
     .cmh__tile-price { font-size: clamp(1.375rem, 1.7vw, 1.625rem); }
     .cmh--twoline .cmh__title { font-size: clamp(3.75rem, 5vw, 5.75rem); }
+    .cmh--twoline .cmh__title-main, .cmh--twoline .cmh__title-accent { white-space: nowrap; }
+    {%- if template.name == 'index' -%}#cmh-{{ section.id }}.cmh--twoline .cmh__title { font-size: clamp(3rem, 4.1vw, 4.5rem); }{%- endif %}
     .cmh--twoline.cmh--bg .cmh__inner { min-height: 0; padding-top: {% if template.name == "index" %}calc(var(--header-group-height, 0px) + 56px){% else %}64px{% endif %}; padding-bottom: 64px; }
     .cmh--twoline .cmh__sub { font-size: clamp(1.0625rem, 1.35vw, 1.375rem); }
   }
