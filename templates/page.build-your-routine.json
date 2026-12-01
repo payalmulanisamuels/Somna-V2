@@ -291,6 +291,7 @@
       "blocks": {
         "o1": {
           "type": "offer",
+          "disabled": true,
           "settings": {
             "offer": "Up to 65% off",
             "title": "Subscribe & Save",
