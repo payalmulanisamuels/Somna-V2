@@ -190,7 +190,7 @@
     #cmh-{{ section.id }} .cmh__big-top { font-size: clamp(1.0625rem, 5vw, 1.375rem); }
     #cmh-{{ section.id }} .cmh__big-num { font-size: clamp(4.75rem, 25vw, 7rem); }
     #cmh-{{ section.id }} .cmh__big-off { font-size: clamp(2.375rem, 11.5vw, 3.375rem); }
-    #cmh-{{ section.id }} .cmh__big-row { margin-top: calc(4px - clamp(4.75rem, 25vw, 7rem) * 0.089); }
+    #cmh-{{ section.id }} .cmh__big-row { margin-top: calc(clamp(4.75rem, 25vw, 7rem) * -0.336); }
     #cmh-{{ section.id }} .cmh__big + .cmh__sub { margin-top: 14px; }
     #cmh-{{ section.id }}.cmh--mob-below .cmh__inner { padding-top: {% if template.name == "index" %}calc(var(--header-group-height, 0px) + 8px){% else %}12px{% endif %}; }
     /* image-on-top layout (extended sale, 1 Dec): pouches start right under the header */
