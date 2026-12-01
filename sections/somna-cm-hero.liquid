@@ -194,7 +194,7 @@
 
 <div class="cmh{% if s.bg_desktop != blank %} cmh--bg{% endif %}{% if s.bg_mobile != blank %} cmh--bgm{% if s.mobile_layout == "below" %} cmh--mob-below{% endif %}{% endif %}" id="cmh-{{ section.id }}">
   {%- if s.bg_desktop != blank -%}
-    <div class="cmh__bg" aria-hidden="true">{{ s.bg_desktop | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '1200, 1600, 2000, 2400', alt: '' }}</div>
+    <div class="cmh__bg" aria-hidden="true"><picture style="display: contents;"><source media="(max-width: 989px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">{{ s.bg_desktop | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '1200, 1600, 2000, 2400', alt: '' }}</picture></div>
   {%- endif -%}
   <div class="cmh__inner">
     <div class="cmh__copy">
@@ -265,7 +265,7 @@
       {%- endif -%}
       {%- if s.trust_line != blank -%}<p class="cmh__trust">{{ s.trust_line }}</p>{%- endif -%}
       {%- if s.bg_mobile != blank and s.mobile_layout == 'below' -%}
-        <div class="cmh__mob2" aria-hidden="true">{{ s.bg_mobile | image_url: width: 1000 | image_tag: loading: 'eager', sizes: '100vw', widths: '500, 750, 1000', alt: '' }}</div>
+        <div class="cmh__mob2" aria-hidden="true"><picture style="display: contents;"><source media="(min-width: 990px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">{{ s.bg_mobile | image_url: width: 1000 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '500, 750, 1000', alt: '' }}</picture></div>
       {%- endif -%}
       {%- if s.show_proof -%}
         <div class="cmh__proof">
@@ -289,14 +289,16 @@
       {%- if s.image != blank -%}
         <picture>
           {%- if s.image_mobile != blank -%}<source media="(max-width: 989px)" srcset="{{ img_m | image_url: width: 800 }}">{%- endif -%}
-          {{ s.image | image_url: width: 1400 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 50vw, 100vw', alt: s.image_alt, widths: '600, 900, 1200, 1400' }}
+          {%- if s.bg_desktop != blank and s.bg_mobile != blank -%}{%- assign img_load = 'lazy' -%}{%- assign img_prio = 'low' -%}{%- else -%}{%- assign img_load = 'eager' -%}{%- assign img_prio = 'high' -%}{%- endif -%}
+          {{ s.image | image_url: width: 1400 | image_tag: loading: img_load, fetchpriority: img_prio, sizes: '(min-width: 990px) 50vw, 100vw', alt: s.image_alt, widths: '600, 900, 1200, 1400' }}
         </picture>
       {%- else -%}
         {{ 'product-apparel-1' | placeholder_svg_tag: 'cmh__ph' }}
       {%- endif -%}
     </div>
     {%- if s.bg_mobile != blank -%}
-      <div class="cmh__mob">{{ s.bg_mobile | image_url: width: 1000 | image_tag: loading: 'eager', sizes: '100vw', widths: '500, 750, 1000', alt: s.image_alt }}</div>
+      {%- if s.mobile_layout == 'below' -%}{%- assign mob_load = 'lazy' -%}{%- else -%}{%- assign mob_load = 'eager' -%}{%- endif -%}
+      <div class="cmh__mob">{{ s.bg_mobile | image_url: width: 1000 | image_tag: loading: mob_load, sizes: '100vw', widths: '500, 750, 1000', alt: s.image_alt }}</div>
     {%- endif -%}
   </div>
 </div>
