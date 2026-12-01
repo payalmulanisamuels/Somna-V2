@@ -302,6 +302,7 @@
                   "blocks": {
                     "connect_1": {
                       "type": "_somna-link",
+                      "disabled": true,
                       "settings": {
                         "label": "Instagram",
                         "link": "https://www.instagram.com/somnasleep_official",
