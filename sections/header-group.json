@@ -17,7 +17,7 @@
         "announcement_BxgCk9": {
           "type": "_announcement",
           "settings": {
-            "text": "Cyber Monday · 70% off with Subscribe & Save<em> · Free gifts · Ends Wed 2nd Dec</em>",
+            "text": "Subscribe & save 40% · from $23.95 a bag",
             "link": "",
             "font": "var(--font-body--family)",
             "font_size": "0.875rem",
@@ -168,7 +168,8 @@
         "accent_color": "#afbdf8",
         "tile_color": "#262c52",
         "muted_color": "#c3c9e8"
-      }
+      },
+      "disabled": true
     }
   },
   "order": [

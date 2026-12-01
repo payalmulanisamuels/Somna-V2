@@ -63,7 +63,7 @@
         "card_was": "$80",
         "card_save": "Save $40",
         "end_at": "",
-        "timer_label": "Time left in the Cyber Monday sale",
+        "timer_label": "",
         "benefits": "Drug-free\n30-Night guarantee\n3 Free sleep guides",
         "button_label": "Shop Strips + Tape",
         "button_link": "shopify://products/sleep-bundle",
@@ -2035,7 +2035,7 @@
           "type": "perk",
           "settings": {
             "icon_text": "%",
-            "text": "Up to 65% off"
+            "text": "Subscribe & save 40%"
           }
         },
         "perk_2": {
@@ -2060,7 +2060,7 @@
             "product": "sleep-bundle",
             "image": "shopify://shop_images/somna-v2-sleep-bundle.png",
             "subtitle": "The full routine: Strips + Tape",
-            "badge": "Up to 65% off",
+            "badge": "Save 40%",
             "nights": 30
           }
         },
@@ -2070,7 +2070,7 @@
             "product": "the-colour-set",
             "image": "shopify://shop_images/somna-v2-color-set.png",
             "subtitle": "",
-            "badge": "Up to 65% off",
+            "badge": "Save 40%",
             "nights": 90
           }
         },
@@ -2080,7 +2080,7 @@
             "product": "season-bundle",
             "image": "shopify://shop_images/somna-v2-season-bundle.png",
             "subtitle": "",
-            "badge": "Up to 65% off",
+            "badge": "Save 40%",
             "nights": 90
           }
         }

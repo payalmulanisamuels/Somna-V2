@@ -117,8 +117,8 @@
         "gallery_layout": "side",
         "bf_layout": true,
         "buy_v3": true,
-        "v3_eyebrow": "Limited time offer",
-        "v3_title": "Cyber Monday deals",
+        "v3_eyebrow": "",
+        "v3_title": "Choose your pack",
         "v3_badge": "3 free sleep guides on 2+ bags",
         "v3_packs_note": "More bags, more value",
         "v3_starter": "Starter",
@@ -522,8 +522,8 @@
             "eyebrow": "Do the maths",
             "heading": "90 NIGHTS. <em>ONE BOX.</em>",
             "text": "Same strips and tape, fewer orders, less shipping.",
-            "sticker": "Save up to $49.65",
-            "note": "Subscribe & Save prices, including $4.95 shipping per delivery. Strips + Tape bought separately: $13.95 each for the first bag, then $23.95 each."
+            "sticker": "Save $9.65",
+            "note": "Subscribe & Save prices, including $4.95 shipping per delivery. Strips + Tape bought separately: $23.95 each per delivery."
           }
         },
         "tab_color": {

@@ -176,7 +176,7 @@
                 "badge": {
                   "type": "somna-badge",
                   "settings": {
-                    "label": "Cyber Monday sale",
+                    "label": "Build your routine",
                     "text": "",
                     "color": "#afbdf8",
                     "text_color": "#000000",
@@ -293,9 +293,9 @@
           "type": "offer",
           "disabled": true,
           "settings": {
-            "offer": "Up to 65% off",
+            "offer": "Save 40%",
             "title": "Subscribe & Save",
-            "text": "Still on. Every product. Skip, pause or cancel anytime."
+            "text": "With Subscribe & Save, on every product. Skip, pause or cancel anytime."
           }
         },
         "o3": {
@@ -349,7 +349,7 @@
             "title": "Nasal Strips",
             "text": "For a blocked nose. Sits outside, drug-free.",
             "button_label": "Shop strips →",
-            "sticker": "Up to 65% off"
+            "sticker": "Save 40%"
           }
         },
         "p2": {
@@ -361,7 +361,7 @@
             "title": "Mouth Tape",
             "text": "For mouth breathing. Gentle, easy peel-off.",
             "button_label": "Shop tape →",
-            "sticker": "Up to 65% off"
+            "sticker": "Save 40%"
           }
         },
         "p3": {
@@ -424,7 +424,7 @@
       "settings": {
         "background_color": "#f3feee",
         "anchor": "shop-everything",
-        "badge": "Cyber Monday sale",
+        "badge": "Build your routine",
         "heading": "<p>Shop everything</p>",
         "show_filters": true,
         "filters_label": "Filter products",
@@ -443,7 +443,7 @@
         "first_box_off": "1 Bag = 10\n2 Bags = 20\nStrips + Mouth Tape = 0",
         "once_label": "One-time:",
         "size_label": "Choose a size",
-        "sticker": "Up to 65% off",
+        "sticker": "Save 40%",
         "gifts_note": "3 gifts on 2+",
         "button_label": "Shop now →",
         "add_to_cart": true,
@@ -964,7 +964,7 @@
               "type": "button",
               "settings": {
                 "label": "CLAIM MY 3 GIFTS →",
-                "link": "/pages/cyber-monday-sale#shop-everything",
+                "link": "/pages/build-your-routine#shop-everything",
                 "open_in_new_tab": false,
                 "style_class": "button-custom",
                 "custom_button_background": "#98a3de",
@@ -1066,11 +1066,11 @@
       "settings": {
         "background_color": "#f4fef3",
         "eyebrow": "Stock up",
-        "heading": "<p>More nights, same 65%</p>",
+        "heading": "<p>More nights, same 40%</p>",
         "col_product": "Product",
         "col_size": "Size",
-        "col_sub": "Subscribe & Save (65% off)",
-        "col_once": "One-time (60% off)",
+        "col_sub": "Subscribe & Save (40% off)",
+        "col_once": "One-time",
         "col_gifts": "Gifts",
         "single_size": "1 box · [nights] nights",
         "gifts_note": "3 gifts on 2+",
@@ -1080,7 +1080,7 @@
           "nasal-strips",
           "mouth-tape"
         ],
-        "first_box_off": "1 Bag = 10\n2 Bags = 20\nStrips + Mouth Tape = 0",
+        "first_box_off": "1 Bag = 0\n2 Bags = 0\nStrips + Mouth Tape = 0",
         "then_label": "then [price]",
         "once_short": "one-time",
         "footnote": "Delivered in 7–9 business days · 30-Night Money-Back Guarantee",
@@ -1179,7 +1179,7 @@
             "heading": {
               "type": "text",
               "settings": {
-                "text": "<h2>Sale questions</h2>",
+                "text": "<h2>Pricing questions</h2>",
                 "width": "100%",
                 "max_width": "none",
                 "alignment": "left",
@@ -1258,7 +1258,7 @@
             "row_1": {
               "type": "_accordion-row",
               "settings": {
-                "heading": "How long do these prices last?",
+                "heading": "Are these sale prices?",
                 "open_by_default": false,
                 "icon": "none",
                 "width": 20
@@ -1267,7 +1267,7 @@
                 "answer": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Buy 3, Get 1 Free runs from Mon 30 Nov, 12:00 AM ET to Wed 2 Dec, 11:59 PM PT. 70% off Subscribe &amp; Save ends at the same time. After that, prices go back to normal.</p>",
+                    "text": "<p>No. These are our regular prices. One-time is $39.95 a bag, and Subscribe &amp; Save is 40% off: $23.95 a bag.</p>",
                     "width": "100%",
                     "max_width": "none",
                     "alignment": "left",
@@ -1307,7 +1307,7 @@
                 "answer": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Strips and Tape: your first bag is $13.95, then each bag renews at $23.95, $16.05 less than the regular $40 price. 2 bags: $27.95 for your first order, then $47.95 per delivery. Strips + Mouth Tape and all bundles stay the same price on every delivery. $4.95 shipping per delivery. Skip, pause or cancel anytime.</p>",
+                    "text": "<p>The same price on every delivery, with no step-up: 1 bag $23.95, 2 bags $47.95, Strips + Mouth Tape $47.95, Season Bundle $143.95. $4.95 shipping per delivery. Skip, pause or cancel anytime.</p>",
                     "width": "100%",
                     "max_width": "none",
                     "alignment": "left",
@@ -1387,7 +1387,7 @@
                 "answer": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Yes. Your 10% welcome code works on top of the sale prices at checkout.</p>",
+                    "text": "<p>Yes. Your 10% welcome code works on your first order at checkout.</p>",
                     "width": "100%",
                     "max_width": "none",
                     "alignment": "left",
