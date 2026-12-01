@@ -48,6 +48,7 @@
     assign heading_tag = 'h1'
   endif
 -%}
+{%- capture h1_extra -%}{%- if s.is_h1 and s.h1_seo_words != blank -%}<span class="visually-hidden"> {{ s.h1_seo_words | escape }}</span>{%- endif -%}{%- endcapture -%}
 {%- render 'somna-shared-styles' -%}
 <style>{{ accent | font_face: font_display: 'swap' }}</style>
 <style>
@@ -200,8 +201,8 @@
     <div class="cmh__copy">
       {%- if s.badge != blank -%}<p class="cmh__badge{% if s.badge_dot %} cmh__badge--dot{% endif %}">{{ s.badge }}</p>{%- endif -%}
       {%- if s.title_number != blank -%}
-        <{{ heading_tag }} class="cmh__big">{%- if s.title_top != blank -%}<span class="cmh__big-top">{{ s.title_top }}</span>{%- endif -%}<span class="cmh__big-row"><span class="cmh__big-num">{{ s.title_number }}</span>{%- if s.title_suffix != blank -%}<span class="cmh__big-off">{{ s.title_suffix }}</span>{%- endif -%}</span></{{ heading_tag }}>
-      {%- elsif s.heading != blank -%}<{{ heading_tag }} class="cmh__title">{{ s.heading }}</{{ heading_tag }}>{%- endif -%}
+        <{{ heading_tag }} class="cmh__big">{%- if s.title_top != blank -%}<span class="cmh__big-top">{{ s.title_top }}</span>{%- endif -%}<span class="cmh__big-row"><span class="cmh__big-num">{{ s.title_number }}</span>{%- if s.title_suffix != blank -%}<span class="cmh__big-off">{{ s.title_suffix }}</span>{%- endif -%}</span>{{ h1_extra }}</{{ heading_tag }}>
+      {%- elsif s.heading != blank -%}<{{ heading_tag }} class="cmh__title">{{ s.heading }}{{ h1_extra }}</{{ heading_tag }}>{%- endif -%}
       {%- if s.subheading != blank -%}<p class="cmh__sub">{{ s.subheading }}</p>{%- endif -%}
       {%- if s.subheading_2 != blank -%}<p class="cmh__sub2">{{ s.subheading_2 }}</p>{%- endif -%}
       {%- if s.small_line != blank -%}<p class="cmh__small">{{ s.small_line }}</p>{%- endif -%}
@@ -336,6 +337,7 @@
     { "type": "text", "id": "badge", "label": "Badge", "default": "Cyber Monday sale" },
     { "type": "text", "id": "heading", "label": "Headline", "default": "Up to 50% off" },
     { "type": "checkbox", "id": "is_h1", "label": "Use as the page's main heading (H1)", "default": true },
+    { "type": "text", "id": "h1_seo_words", "label": "Extra H1 words for search engines (not shown)", "info": "Added to the H1 for Google and screen readers only", "default": "Somna nasal strips and mouth tape" },
     { "type": "text", "id": "title_top", "label": "Big headline: small line above", "info": "e.g. Up to" },
     { "type": "text", "id": "title_number", "label": "Big headline: number", "info": "e.g. 65%. When set, replaces the Headline above." },
     { "type": "text", "id": "title_suffix", "label": "Big headline: word after the number", "info": "e.g. Off" },
