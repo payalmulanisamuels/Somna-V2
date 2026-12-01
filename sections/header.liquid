@@ -325,17 +325,7 @@
   {% endif %}
 {% endcapture %}
 
-<script type="application/ld+json">
-  {
-    "@context": "http://schema.org",
-    "@type": "Organization",
-    "name": {{ shop.name | json }},
-    {% if settings.logo %}
-      "logo": {{ settings.logo | image_url: width: 500 | prepend: "https:" | json }},
-    {% endif %}
-    "url": {{ request.origin | append: page.url | json }}
-  }
-</script>
+{%- comment -%} Organization schema moved to snippets/somna-seo-schema.liquid (homepage only, correct URL) — SEO audit 2026-12-01 {%- endcomment -%}
 
 <header-component
   id="header-component"

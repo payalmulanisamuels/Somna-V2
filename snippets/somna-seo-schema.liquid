@@ -1,0 +1,77 @@
+{%- comment -%}
+  SEO structured data (2026-12-01 SEO audit). Prints JSON-LD only, nothing visible.
+  - Homepage: Organization + WebSite (moved here from sections/header.liquid, which printed it on
+    every page with the current page's address as the company URL).
+  - Product, collection, page, blog and article pages: BreadcrumbList.
+  Product and article schema stay where they were (somna-pdp-hero / main-blog-post).
+  Rendered from layout/theme.liquid. Remove the render line there to undo.
+{%- endcomment -%}
+{%- liquid
+  assign home_url = request.origin | append: routes.root_url
+-%}
+{%- if request.page_type == 'index' -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "@id": {{ home_url | append: '#organization' | json }},
+      "name": {{ shop.name | json }},
+      "url": {{ home_url | json }}
+      {%- if settings.logo -%},
+      "logo": {{ settings.logo | image_url: width: 500 | prepend: 'https:' | json }}
+      {%- endif %}
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": {{ shop.name | json }},
+      "url": {{ home_url | json }},
+      "publisher": { "@id": {{ home_url | append: '#organization' | json }} }
+    }
+  </script>
+{%- endif -%}
+
+{%- liquid
+  assign crumb_names = ''
+  assign crumb_urls = ''
+  assign sep = '|~|'
+  case request.page_type
+    when 'product'
+      if collection
+        assign crumb_names = collection.title | append: sep
+        assign crumb_urls = request.origin | append: collection.url | append: sep
+      endif
+      assign crumb_names = crumb_names | append: product.title
+      assign crumb_urls = crumb_urls | append: canonical_url
+    when 'collection'
+      assign crumb_names = collection.title
+      assign crumb_urls = canonical_url
+    when 'page'
+      assign crumb_names = page.title
+      assign crumb_urls = canonical_url
+    when 'blog'
+      assign crumb_names = blog.title
+      assign crumb_urls = canonical_url
+    when 'article'
+      assign crumb_names = blog.title | append: sep | append: article.title
+      assign crumb_urls = request.origin | append: blog.url | append: sep | append: canonical_url
+  endcase
+-%}
+{%- if crumb_names != blank -%}
+  {%- assign names = crumb_names | split: sep -%}
+  {%- assign urls = crumb_urls | split: sep -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ home_url | json }} }
+        {%- for name in names -%},
+        { "@type": "ListItem", "position": {{ forloop.index | plus: 1 }}, "name": {{ name | strip_html | json }}, "item": {{ urls[forloop.index0] | json }} }
+        {%- endfor %}
+      ]
+    }
+  </script>
+{%- endif -%}
