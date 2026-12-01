@@ -1289,6 +1289,14 @@
   </script>
 {% endunless %}
 
+<style id="somna-hdr-mobile">
+  /* phones (1 Dec): same space left and right, search closer to cart, logo stays centred */
+  @media screen and (max-width: 749px) {
+    #header-component .header__columns .header__icon--menu { margin-inline-start: -12px; }
+    #header-component .header__columns header-actions { margin-inline-end: -9px; }
+    #header-component .header__columns .search-action { justify-self: end; margin-inline-end: -21px; }
+  }
+</style>
 {% schema %}
 {
   "name": "t:names.header",
