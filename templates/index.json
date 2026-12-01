@@ -16,7 +16,7 @@
         "image_alt": "SOMNA Nasal Strips and Mouth Tape pouches",
         "bg_desktop": "shopify://shop_images/image_32.png",
         "bg_mobile": "shopify://shop_images/image_33.png",
-        "mobile_layout": "below",
+        "mobile_layout": "top",
         "badge": "Cyber Monday Extended",
         "kicker": "Missed it? *We've extended the sale.*",
         "heading": "Up to 50% off",

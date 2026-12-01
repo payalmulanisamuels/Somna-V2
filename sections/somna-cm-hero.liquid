@@ -192,6 +192,8 @@
     #cmh-{{ section.id }} .cmh__big-row { margin-top: -3.5vw; }
     #cmh-{{ section.id }} .cmh__big + .cmh__sub { margin-top: 14px; }
     #cmh-{{ section.id }}.cmh--mob-below .cmh__inner { padding-top: {% if template.name == "index" %}calc(var(--header-group-height, 0px) + 8px){% else %}12px{% endif %}; }
+    /* image-on-top layout (extended sale, 1 Dec): pouches start right under the header */
+    #cmh-{{ section.id }}.cmh--bgm:not(.cmh--mob-below) .cmh__inner { padding-top: {% if template.name == "index" %}var(--header-group-height, 0px){% else %}0px{% endif %}; }
     #cmh-{{ section.id }} .cmh__badge { margin-bottom: 4px; }
   }
   @media screen and (max-width: 360px) { .cmh__unit { min-width: 54px; } .cmh__card { gap: 10px; padding: 10px 12px; } .cmh__btn { min-width: 0; width: 100%; } }
@@ -306,8 +308,8 @@
       {%- endif -%}
     </div>
     {%- if s.bg_mobile != blank -%}
-      {%- if s.mobile_layout == 'below' -%}{%- assign mob_load = 'lazy' -%}{%- else -%}{%- assign mob_load = 'eager' -%}{%- endif -%}
-      <div class="cmh__mob">{{ s.bg_mobile | image_url: width: 1000 | image_tag: loading: mob_load, sizes: '100vw', widths: '500, 750, 1000', alt: s.image_alt }}</div>
+      {%- if s.mobile_layout == 'below' -%}{%- assign mob_load = 'lazy' -%}{%- assign mob_prio = 'low' -%}{%- else -%}{%- assign mob_load = 'eager' -%}{%- assign mob_prio = 'high' -%}{%- endif -%}
+      <div class="cmh__mob"><picture style="display: contents;"><source media="(min-width: 990px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">{{ s.bg_mobile | image_url: width: 1000 | image_tag: loading: mob_load, fetchpriority: mob_prio, sizes: '100vw', widths: '500, 750, 1000', alt: s.image_alt }}</picture></div>
     {%- endif -%}
   </div>
 </div>
