@@ -55,7 +55,8 @@
 >
 
 {%- comment -%} SEO audit 2026-12-01: https image URL, alt text, and the logo when the page has no image {%- endcomment -%}
-{%- assign og_image = page_image | default: settings.logo -%}
+{%- assign fallback_share = images['RoyalBlueSleepPouchesandAccessories.png'] -%}
+{%- assign og_image = page_image | default: settings.share_image | default: fallback_share | default: settings.logo -%}
 {%- if og_image -%}
   <meta
     property="og:image"
@@ -120,6 +121,11 @@
   rel="canonical"
   href="{{ canonical_url }}"
 >
+
+{%- comment -%} SEO audit 2026-12-01: keep the blog out of Google while it has no articles {%- endcomment -%}
+{%- if request.page_type == 'blog' and blog.articles_count == 0 -%}
+  <meta name="robots" content="noindex">
+{%- endif -%}
 
 {% if page_description %}
   <meta
