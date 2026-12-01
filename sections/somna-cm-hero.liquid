@@ -203,6 +203,19 @@
     {%- endif %}
   }
   @media screen and (max-width: 989px) {
+    {%- if template.name == 'index' -%}
+    /* Figma mobile: headline on top, pouches in the middle, price/perks/button/reviews below */
+    #cmh-{{ section.id }}.cmh--stacked .cmh__badge { order: 1; }
+    #cmh-{{ section.id }}.cmh--stacked .cmh__title { order: 2; }
+    #cmh-{{ section.id }}.cmh--stacked .cmh__sub { order: 3; }
+    #cmh-{{ section.id }}.cmh--stacked .cmh__mob2 { order: 4; margin: 4px -20px -6px; }
+    #cmh-{{ section.id }}.cmh--stacked .cmh__mob2 img { aspect-ratio: 398 / 420; object-position: 50% 72%; }
+    #cmh-{{ section.id }}.cmh--stacked .cmh__price { order: 5; margin-top: 0; }
+    #cmh-{{ section.id }}.cmh--stacked .cmh__price-note { order: 6; }
+    #cmh-{{ section.id }}.cmh--stacked .cmh__perks { order: 7; }
+    #cmh-{{ section.id }}.cmh--stacked .cmh__btn { order: 8; }
+    #cmh-{{ section.id }}.cmh--stacked .cmh__proof { order: 9; margin-top: 22px; }
+    {%- endif -%}
     {%- if template.name == 'index' -%}#cmh-{{ section.id }}.cmh--stacked .cmh__mob img { width: 84%; margin: 0 auto; aspect-ratio: 398 / 400; object-position: 50% 72%; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%); }{%- endif %}
   }
   .cmh--stacked .cmh__badge { display: inline-flex; align-items: center; padding: 9px 18px; border-radius: 8px; box-shadow: 4px 6px 0 #f3feee; font-size: clamp(0.875rem, 3.6vw, 1rem); }

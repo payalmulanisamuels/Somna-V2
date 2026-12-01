@@ -16,7 +16,7 @@
         "image_alt": "SOMNA Nasal Strips and Mouth Tape pouches",
         "bg_desktop": "shopify://shop_images/somna-hero-figma-desktop.jpg",
         "bg_mobile": "shopify://shop_images/somna-hero-figma-mobile.jpg",
-        "mobile_layout": "top",
+        "mobile_layout": "below",
         "badge": "Try it for 30 nights",
         "heading": "Small change, *softer nights.*",
         "title_style": "two_line",
