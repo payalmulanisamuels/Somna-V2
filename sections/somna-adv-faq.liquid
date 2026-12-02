@@ -1,0 +1,35 @@
+{{ 'somna-adv.css' | asset_url | stylesheet_tag }}
+<section class="sadv sadv-faq">
+  <div class="sadv__wrap">
+    <h2 class="sadv__h2">{{ section.settings.heading }}</h2>
+    <div class="sadv-faq__list">
+      {%- for block in section.blocks -%}
+        <div class="sadv-faq__item" {{ block.shopify_attributes }}>
+          <p class="sadv-faq__q">{{ block.settings.question }}</p>
+          <div class="sadv-faq__a">{{ block.settings.answer }}</div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% stylesheet %}
+  .sadv-faq { padding: 56px 0 40px; background: #fff; }
+  .sadv-faq__list { max-width: 640px; margin-top: 18px; }
+  .sadv-faq__item { padding: 16px 0; border-top: 1px solid #e3e6f0; }
+  .sadv-faq__q { font-weight: 800; }
+  .sadv-faq__a { margin-top: 4px; color: #5b6174; font-size: 0.875rem; line-height: 1.5; }
+  .sadv-faq__a p { margin: 0; }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "Advertorial FAQ",
+  "settings": [ { "type": "text", "id": "heading", "label": "Heading", "default": "Questions people ask" } ],
+  "blocks": [
+    { "type": "question", "name": "Question", "settings": [
+      { "type": "text", "id": "question", "label": "Question", "default": "Question" },
+      { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Answer</p>" }
+    ] }
+  ],
+  "presets": [{ "name": "Advertorial FAQ" }]
+}
+{% endschema %}

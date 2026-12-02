@@ -1,0 +1,57 @@
+{{ 'somna-adv.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+{%- assign p = s.product -%}
+<section class="sadv sadv-reviews">
+  <div class="sadv__wrap">
+    <div class="sadv-reviews__top">
+      <h2 class="sadv__h2">{{ s.heading }}</h2>
+      {%- if p != blank and p.metafields.reviews.rating.value != blank -%}
+        <p class="sadv-reviews__score"><span class="sadv__stars">★★★★★</span> {{ p.metafields.reviews.rating.value.rating | round: 1 }} · {{ p.metafields.reviews.rating_count.value }} verified reviews</p>
+      {%- elsif s.rating_text != blank -%}
+        <p class="sadv-reviews__score"><span class="sadv__stars">★★★★★</span> {% render 'somna-adv-text', text: s.rating_text %}</p>
+      {%- endif -%}
+    </div>
+    <div class="sadv-reviews__grid">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        <div class="sadv-reviews__card" {{ block.shopify_attributes }}>
+          <p class="sadv__stars">{% for i in (1..b.stars) %}★{% endfor %}</p>
+          <p class="sadv-reviews__title">{% render 'somna-adv-text', text: b.title %}</p>
+          <p class="sadv-reviews__text">{% render 'somna-adv-text', text: b.text %}</p>
+          <p class="sadv-reviews__name">{% render 'somna-adv-text', text: b.name %}{% if b.verified %} · <span>Verified Buyer</span>{% endif %}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% stylesheet %}
+  .sadv-reviews { padding: 56px 0; background: #eef1f9; }
+  .sadv-reviews__top { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+  .sadv-reviews__score { font-size: 0.8125rem; }
+  .sadv-reviews__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .sadv-reviews__card { display: flex; flex-direction: column; gap: 8px; padding: 18px; border: 1px solid #dfe3ea; border-radius: 12px; background: #fff; font-size: 0.875rem; line-height: 1.45; }
+  .sadv-reviews__title { font-weight: 800; }
+  .sadv-reviews__name { font-size: 0.8125rem; }
+  .sadv-reviews__name span { color: #2e8b3d; font-weight: 700; }
+  @media screen and (max-width: 749px) { .sadv-reviews { padding: 44px 0; } .sadv-reviews__grid { grid-template-columns: 1fr; } }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "Advertorial reviews",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "And from our customers" },
+    { "type": "product", "id": "product", "label": "Product for the live rating" },
+    { "type": "text", "id": "rating_text", "label": "Rating text (only if the product has no Judge.me rating)", "default": "[live Judge.me rating · verified count]" }
+  ],
+  "blocks": [
+    { "type": "review", "name": "Review", "settings": [
+      { "type": "range", "id": "stars", "label": "Stars", "min": 1, "max": 5, "step": 1, "default": 5 },
+      { "type": "text", "id": "title", "label": "Title", "default": "[Real verified review title]" },
+      { "type": "textarea", "id": "text", "label": "Review", "default": "[Real review text from Judge.me]" },
+      { "type": "text", "id": "name", "label": "Name", "default": "[First name L.]" },
+      { "type": "checkbox", "id": "verified", "label": "Verified buyer", "info": "Only tick this for reviews that are verified in Judge.me.", "default": false }
+    ] }
+  ],
+  "presets": [{ "name": "Advertorial reviews" }]
+}
+{% endschema %}

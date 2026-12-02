@@ -1,0 +1,168 @@
+{%- comment -%}
+  Creator advertorial: article column (text, quote, videos, products used, routine, creator quotes)
+  with a sticky product card on the right.
+{%- endcomment -%}
+{{ 'somna-adv.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="sadv sadv-story" id="watch">
+  <div class="sadv__wrap sadv-story__grid">
+    <div class="sadv-story__main">
+      {%- assign open = '' -%}
+      {%- for block in section.blocks -%}
+        {%- assign t = block.type -%}
+        {%- assign group = '' -%}
+        {%- if t == 'video' or t == 'item' or t == 'saying' -%}{%- assign group = t -%}{%- endif -%}
+        {%- if open != '' and open != group -%}</div>{%- assign open = '' -%}{%- endif -%}
+        {%- if group != '' and open == '' -%}<div class="sadv-story__group sadv-story__group--{{ group }}">{%- assign open = group -%}{%- endif -%}
+        {%- assign b = block.settings -%}
+        {%- case t -%}
+          {%- when 'heading' -%}
+            <h2 class="sadv__h2 sadv-story__h" {{ block.shopify_attributes }}>{{ b.heading }}</h2>
+          {%- when 'text' -%}
+            <div class="sadv-story__text" {{ block.shopify_attributes }}>{{ b.text }}</div>
+          {%- when 'quote' -%}
+            <blockquote class="sadv-story__quote" {{ block.shopify_attributes }}>
+              <p>“{% render 'somna-adv-text', text: b.quote %}”</p>
+              <cite>{% render 'somna-adv-text', text: b.cite %}</cite>
+            </blockquote>
+          {%- when 'video' -%}
+            <div class="sadv-story__video{% if b.wide %} is-wide{% endif %}" {{ block.shopify_attributes }}>
+              {% render 'somna-adv-media', video: b.video, image: b.image, tag: b.tag, creator: b.creator, caption: b.caption, ratio: '9 / 11', sizes: '(min-width: 990px) 240px, 50vw' %}
+            </div>
+          {%- when 'note' -%}
+            <p class="sadv-story__note" {{ block.shopify_attributes }}>{{ b.text }}</p>
+          {%- when 'item' -%}
+            <div class="sadv-story__item" {{ block.shopify_attributes }}>
+              {%- if b.image != blank -%}{{ b.image | image_url: width: 200 | image_tag: loading: 'lazy', class: 'sadv-story__item-img' }}{%- endif -%}
+              <div><p class="sadv-story__item-title">{{ b.title }}</p><p class="sadv-story__item-text">{{ b.text }}</p></div>
+            </div>
+          {%- when 'routine' -%}
+            <p class="sadv-story__routine" {{ block.shopify_attributes }}>{{ b.text }}</p>
+          {%- when 'saying' -%}
+            <div class="sadv-story__saying" {{ block.shopify_attributes }}>
+              <p class="sadv-story__saying-n">{{ b.number }}</p>
+              <p class="sadv-story__saying-t">{{ b.title }}</p>
+              {%- if b.text != blank -%}<p class="sadv-story__saying-x">{% render 'somna-adv-text', text: b.text %}</p>{%- endif -%}
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+      {%- if open != '' -%}</div>{%- endif -%}
+    </div>
+
+    <aside class="sadv-story__aside">
+      <div class="sadv-card">
+        {%- if s.card_image != blank -%}{{ s.card_image | image_url: width: 700 | image_tag: class: 'sadv-card__img', loading: 'lazy', sizes: '(min-width: 990px) 300px, 100vw' }}{%- endif -%}
+        {%- if s.card_eyebrow != blank -%}<p class="sadv__eyebrow">{{ s.card_eyebrow }}</p>{%- endif -%}
+        <p class="sadv-card__title">{{ s.card_title }}</p>
+        {%- assign p = s.product -%}
+        {%- if p != blank and p.metafields.reviews.rating.value != blank -%}
+          <p class="sadv-card__rating"><span class="sadv__stars">★★★★★</span> {{ p.metafields.reviews.rating.value.rating | round: 1 }} · {{ p.metafields.reviews.rating_count.value }} reviews</p>
+        {%- elsif s.card_rating != blank -%}
+          <p class="sadv-card__rating"><span class="sadv__stars">★★★★★</span> {% render 'somna-adv-text', text: s.card_rating %}</p>
+        {%- endif -%}
+        {%- assign lines = s.card_points | newline_to_br | split: '<br />' -%}
+        <ul class="sadv-card__list">{%- for l in lines -%}{%- assign l = l | strip -%}{%- if l != blank -%}<li>{{ l }}</li>{%- endif -%}{%- endfor -%}</ul>
+        {%- if s.card_price != blank -%}<p class="sadv-card__price">{{ s.card_price }}</p>{%- endif -%}
+        {%- if s.card_button != blank -%}<a class="sadv__btn sadv__btn--accent sadv__btn--block" href="{{ s.card_button_link | default: '/pages/quiz' }}">{{ s.card_button }}</a>{%- endif -%}
+        {%- if s.card_link_label != blank -%}<a class="sadv-card__link" href="{{ s.card_link | default: p.url | default: routes.all_products_collection_url }}">{{ s.card_link_label }}</a>{%- endif -%}
+      </div>
+    </aside>
+  </div>
+</section>
+{% render 'somna-adv-media-script' %}
+{% stylesheet %}
+  .sadv-story { padding: 56px 0 64px; background: #fff; }
+  .sadv-story__grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: start; }
+  .sadv-story__main > * + * { margin-top: 18px; }
+  .sadv-story__main > .sadv-story__h:not(:first-child) { margin-top: 44px; }
+  .sadv-story__text { color: #2b3142; font-size: 1rem; line-height: 1.65; }
+  .sadv-story__text p + p { margin-top: 14px; }
+  .sadv-story__quote { margin: 26px 0 8px; padding: 6px 0 6px 18px; border-left: 4px solid #afbdf8; }
+  .sadv-story__quote p { font: 700 1.125rem/1.4 Georgia, 'Times New Roman', serif; }
+  .sadv-story__quote cite { display: block; margin-top: 8px; color: #5b6174; font-size: 0.8125rem; font-style: normal; }
+  .sadv-story__group--video { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+  .sadv-story__video { grid-column: span 2; }
+  .sadv-story__video.is-wide { grid-column: span 3; }
+  .sadv-story__video.is-wide .sadv-media { aspect-ratio: 16 / 10 !important; }
+  .sadv-story__note { margin-top: 8px !important; color: #8a90a2; font-size: 0.75rem; }
+  .sadv-story__group--item { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .sadv-story__item { display: flex; gap: 14px; padding: 16px; border: 1px solid #e3e6f0; border-radius: 12px; }
+  .sadv-story__item-img { flex: none; width: 56px; height: auto; border-radius: 6px; align-self: flex-start; }
+  .sadv-story__item-title { font-weight: 900; font-size: 1.0625rem; }
+  .sadv-story__item-text { margin-top: 4px !important; color: #5b6174; font-size: 0.875rem; line-height: 1.45; }
+  .sadv-story__routine { padding: 16px 18px; border-radius: 12px; background: #afbdf8; color: #0b0f1d; font-weight: 800; line-height: 1.4; }
+  .sadv-story__group--saying { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .sadv-story__saying { padding: 16px; border: 1px solid #e3e6f0; border-radius: 12px; }
+  .sadv-story__saying-n { color: #5562d6; font-weight: 800; font-size: 0.75rem; }
+  .sadv-story__saying-t { margin-top: 6px !important; font-weight: 900; font-size: 1rem; }
+  .sadv-story__saying-x { margin-top: 8px !important; font-size: 0.8125rem; line-height: 1.4; }
+  .sadv-story__aside { position: sticky; top: 24px; }
+  .sadv-card { padding: 16px 16px 20px; border-radius: 16px; background: #0b0f1d; color: #fff; }
+  .sadv-card__img { display: block; width: 100%; height: auto; margin-bottom: 14px; border-radius: 10px; }
+  .sadv-card .sadv__eyebrow { margin-bottom: 4px; color: #afbdf8; }
+  .sadv-card__title { font: 900 1.375rem/1.1 var(--font-heading--family, Inter, sans-serif); letter-spacing: -0.03em; }
+  .sadv-card__rating { margin-top: 6px !important; font-size: 0.75rem; }
+  .sadv-card__list { margin: 14px 0 0; padding: 0; list-style: none; font-size: 0.8125rem; line-height: 1.45; }
+  .sadv-card__list li { position: relative; padding-left: 18px; }
+  .sadv-card__list li + li { margin-top: 4px; }
+  .sadv-card__list li::before { content: "✓"; position: absolute; left: 0; color: #afbdf8; font-weight: 800; }
+  .sadv-card__price { margin: 14px 0 12px !important; font-weight: 800; font-size: 0.9375rem; }
+  .sadv-card__link { display: block; margin-top: 10px; color: rgb(255 255 255 / 0.8); font-size: 0.8125rem; text-align: center; }
+  @media screen and (max-width: 989px) {
+    .sadv-story { padding: 40px 0 48px; }
+    .sadv-story__grid { grid-template-columns: 1fr; gap: 32px; }
+    .sadv-story__aside { position: static; order: 2; }
+    .sadv-story__group--video { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sadv-story__video, .sadv-story__video.is-wide { grid-column: span 1; }
+    .sadv-story__video.is-wide .sadv-media { aspect-ratio: 9 / 11 !important; }
+    .sadv-story__group--item, .sadv-story__group--saying { grid-template-columns: 1fr; }
+  }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "Advertorial story",
+  "settings": [
+    { "type": "header", "content": "Product card (right column)" },
+    { "type": "product", "id": "product", "label": "Product", "info": "Used for the live review rating and the shop link." },
+    { "type": "image_picker", "id": "card_image", "label": "Image" },
+    { "type": "text", "id": "card_eyebrow", "label": "Eyebrow", "default": "What the creators tried" },
+    { "type": "text", "id": "card_title", "label": "Title", "default": "SOMNA Strips + Tape" },
+    { "type": "text", "id": "card_rating", "label": "Rating text (only if the product has no Judge.me rating)", "default": "[live Judge.me rating · count]" },
+    { "type": "textarea", "id": "card_points", "label": "Points (one per line)", "default": "Strip opens your nose, tape keeps lips closed\nDrug-free, nothing goes inside\n3 free sleep guides on 2+ packs\n30-Night Money-Back Guarantee" },
+    { "type": "text", "id": "card_price", "label": "Price line", "default": "Subscribe & save 40% · from $23.95" },
+    { "type": "text", "id": "card_button", "label": "Button", "default": "Take the 60-second Sleep Quiz" },
+    { "type": "url", "id": "card_button_link", "label": "Button link" },
+    { "type": "text", "id": "card_link_label", "label": "Link under the button", "default": "Or shop Strips + Tape" },
+    { "type": "url", "id": "card_link", "label": "Link" }
+  ],
+  "blocks": [
+    { "type": "heading", "name": "Heading", "settings": [ { "type": "text", "id": "heading", "label": "Heading", "default": "Watch their week" } ] },
+    { "type": "text", "name": "Text", "settings": [ { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Text</p>" } ] },
+    { "type": "quote", "name": "Quote", "settings": [
+      { "type": "text", "id": "quote", "label": "Quote", "default": "[Strongest real quote from a creator video]" },
+      { "type": "text", "id": "cite", "label": "Who said it", "default": "[@handle] · night [X]" }
+    ] },
+    { "type": "video", "name": "Video", "settings": [
+      { "type": "video", "id": "video", "label": "Video" },
+      { "type": "image_picker", "id": "image", "label": "Image (used when there's no video)" },
+      { "type": "text", "id": "tag", "label": "Tag", "default": "Gifted by SOMNA" },
+      { "type": "text", "id": "creator", "label": "Creator handle", "default": "@creator" },
+      { "type": "text", "id": "caption", "label": "Caption", "default": "Night 1: first time trying it" },
+      { "type": "checkbox", "id": "wide", "label": "Wide card (desktop)", "default": false }
+    ] },
+    { "type": "note", "name": "Small note", "settings": [ { "type": "text", "id": "text", "label": "Text", "default": "Captions are placeholders. Use each creator's own words from their video." } ] },
+    { "type": "item", "name": "Product used", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Image" },
+      { "type": "text", "id": "title", "label": "Title", "default": "Strips." },
+      { "type": "textarea", "id": "text", "label": "Text" }
+    ] },
+    { "type": "routine", "name": "Routine bar", "settings": [ { "type": "text", "id": "text", "label": "Text", "default": "10:01 PM strip on · 10:02 PM tape on · lights out · 7:00 AM peel off. That's the whole routine." } ] },
+    { "type": "saying", "name": "Creator quote card", "settings": [
+      { "type": "text", "id": "number", "label": "Number", "default": "01" },
+      { "type": "text", "id": "title", "label": "Title", "default": "\"It actually stays on\"" },
+      { "type": "text", "id": "text", "label": "Text", "default": "[Creator line about the strip holding all night]" }
+    ] }
+  ],
+  "presets": [{ "name": "Advertorial story" }]
+}
+{% endschema %}

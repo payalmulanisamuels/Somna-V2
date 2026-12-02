@@ -1,0 +1,61 @@
+{{ 'somna-adv.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="sadv sadv--dark sadv-hero">
+  <div class="sadv__wrap sadv-hero__grid">
+    <div class="sadv-hero__copy">
+      {%- if s.eyebrow != blank -%}<p class="sadv__eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      <h1 class="sadv__h1">{% render 'somna-adv-text', text: s.heading %}</h1>
+      {%- if s.text != blank -%}<p class="sadv-hero__text">{% render 'somna-adv-text', text: s.text %}</p>{%- endif -%}
+      {%- if s.byline != blank -%}
+        <p class="sadv-hero__by"><span class="sadv-hero__avatar" aria-hidden="true">{{ s.avatar_letter }}</span>{% render 'somna-adv-text', text: s.byline %}</p>
+      {%- endif -%}
+      <div class="sadv-hero__btns">
+        {%- if s.button_label != blank -%}<a class="sadv__btn sadv__btn--accent" href="{{ s.button_link | default: '/pages/quiz' }}">{{ s.button_label }}</a>{%- endif -%}
+        {%- if s.button2_label != blank -%}<a class="sadv__btn sadv__btn--ghost" href="{{ s.button2_link | default: '#watch' }}">{{ s.button2_label }}</a>{%- endif -%}
+      </div>
+    </div>
+    <div class="sadv-hero__media">
+      {% render 'somna-adv-media', video: s.video, image: s.image, tag: s.media_tag, creator: s.media_creator, ratio: '5 / 6', sizes: '(min-width: 990px) 420px, 100vw' %}
+      {%- if s.media_quote != blank -%}<p class="sadv-hero__quote">{% render 'somna-adv-text', text: s.media_quote %}</p>{%- endif -%}
+    </div>
+  </div>
+</section>
+{% render 'somna-adv-media-script' %}
+{% stylesheet %}
+  .sadv-hero { padding: 72px 0 64px; background: #0b0f1d; color: #fff; }
+  .sadv-hero__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.8fr); gap: 56px; align-items: center; }
+  .sadv-hero__text { max-width: 36em; margin-top: 16px !important; color: rgb(255 255 255 / 0.82); font-size: 1.0625rem; line-height: 1.55; }
+  .sadv-hero__by { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 18px !important; color: rgb(255 255 255 / 0.7); font-size: 0.8125rem; }
+  .sadv-hero__avatar { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #afbdf8; color: #0b0f1d; font-weight: 800; font-size: 0.75rem; }
+  .sadv-hero__btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .sadv-hero__media { position: relative; }
+  .sadv-hero__media .sadv-media { border-radius: 16px 16px 0 0; }
+  .sadv-hero__quote { padding: 12px 16px 14px; border-radius: 0 0 16px 16px; background: #000; color: #fff; font-weight: 700; font-size: 0.875rem; }
+  @media screen and (max-width: 989px) {
+    .sadv-hero { padding: 36px 0 48px; }
+    .sadv-hero__grid { grid-template-columns: 1fr; gap: 28px; }
+  }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "Advertorial hero",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Creator test · Real nights, no script" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "We sent Strips + Tape to [5] creators. Here's what they said after a week.", "info": "Text in [brackets] shows as a yellow placeholder until you replace it." },
+    { "type": "text", "id": "text", "label": "Text", "default": "No script and no edits to their opinions. Just real people trying SOMNA at home, on camera, and telling it straight." },
+    { "type": "text", "id": "byline", "label": "Byline", "default": "By the SOMNA Sleep Team · [publish date] · 4 min read" },
+    { "type": "text", "id": "avatar_letter", "label": "Byline badge letter", "default": "S" },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Take the 60-second Sleep Quiz" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "text", "id": "button2_label", "label": "Second button", "default": "Watch the videos" },
+    { "type": "url", "id": "button2_link", "label": "Second button link" },
+    { "type": "header", "content": "Video card" },
+    { "type": "video", "id": "video", "label": "Video" },
+    { "type": "image_picker", "id": "image", "label": "Image (used when there's no video)" },
+    { "type": "text", "id": "media_tag", "label": "Tag", "default": "Gifted by SOMNA" },
+    { "type": "text", "id": "media_creator", "label": "Creator handle", "default": "@creator" },
+    { "type": "text", "id": "media_quote", "label": "Quote under the video", "default": "\"[Creator's best one-line reaction from the video]\"" }
+  ],
+  "presets": [{ "name": "Advertorial hero" }]
+}
+{% endschema %}

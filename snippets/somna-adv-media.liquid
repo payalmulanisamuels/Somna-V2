@@ -1,0 +1,21 @@
+{%- comment -%}
+  Video / photo card used on the creator advertorial.
+  Params: video (video object), image (image), tag, creator, caption, ratio (e.g. '9 / 16'), sizes
+{%- endcomment -%}
+<div class="sadv-media" style="aspect-ratio: {{ ratio | default: '9 / 14' }};" data-sadv-media>
+  {%- if video != blank -%}
+    {{ video | video_tag: preload: 'none', playsinline: true, controls: false, image_size: '800x', class: 'sadv-media__video' }}
+  {%- elsif image != blank -%}
+    {{ image | image_url: width: 1000 | image_tag: loading: 'lazy', sizes: sizes | default: '(min-width: 990px) 360px, 50vw', widths: '400, 600, 800, 1000' }}
+  {%- else -%}
+    <span class="sadv-media__fill" aria-hidden="true"></span>
+  {%- endif -%}
+  <div class="sadv-media__tags">
+    {%- if tag != blank -%}<span class="sadv__tag">{{ tag }}</span>{%- endif -%}
+    {%- if creator != blank -%}<span class="sadv__tag sadv__tag--creator">{{ creator }}</span>{%- endif -%}
+  </div>
+  {%- if video != blank or image == blank -%}
+    <button class="sadv-media__play" type="button" aria-label="Play video" {% if video == blank %}tabindex="-1" aria-hidden="true"{% endif %}><svg viewBox="0 0 16 18" fill="currentColor" aria-hidden="true"><path d="M0 0l16 9-16 9z"/></svg></button>
+  {%- endif -%}
+  {%- if caption != blank -%}<p class="sadv-media__cap">{% render 'somna-adv-text', text: caption %}</p>{%- endif -%}
+</div>

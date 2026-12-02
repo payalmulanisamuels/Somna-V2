@@ -1,0 +1,12 @@
+<script>
+  (function () {
+    if (window.__sadvMedia) return; window.__sadvMedia = true;
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest && e.target.closest('[data-sadv-media] .sadv-media__play');
+      if (!btn) return;
+      var card = btn.closest('[data-sadv-media]'); var v = card.querySelector('video');
+      if (!v) return;
+      card.classList.add('is-playing'); v.controls = true; v.play();
+    });
+  })();
+</script>

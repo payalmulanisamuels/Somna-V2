@@ -1,0 +1,11 @@
+{%- comment -%}
+  Prints text and turns any [placeholder] into a yellow "fill me in" chip, so unfinished copy is easy to spot.
+  Usage: render 'somna-adv-text', text: block.settings.text
+{%- endcomment -%}
+{%- assign _parts = text | split: '[' -%}
+{%- for _p in _parts -%}
+  {%- if forloop.first -%}{{ _p }}{%- else -%}
+    {%- assign _q = _p | split: ']' -%}
+    {%- if _p contains ']' -%}<span class="sadv__ph">[{{ _q[0] }}]</span>{{ _p | remove_first: _q[0] | remove_first: ']' }}{%- else -%}[{{ _p }}{%- endif -%}
+  {%- endif -%}
+{%- endfor -%}

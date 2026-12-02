@@ -1,0 +1,357 @@
+{
+  "sections": {
+    "header": {
+      "type": "somna-adv-header",
+      "blocks": {
+        "l1": {
+          "type": "link",
+          "settings": {
+            "label": "The Sleep Journal",
+            "link": "#"
+          }
+        },
+        "l2": {
+          "type": "link",
+          "settings": {
+            "label": "Creator Tests",
+            "link": "#"
+          }
+        },
+        "l3": {
+          "type": "link",
+          "settings": {
+            "label": "Sleep Science",
+            "link": "shopify://pages/how-to-use"
+          }
+        }
+      },
+      "block_order": [
+        "l1",
+        "l2",
+        "l3"
+      ],
+      "settings": {
+        "button_link": "shopify://products/sleep-bundle"
+      }
+    },
+    "hero": {
+      "type": "somna-adv-hero",
+      "settings": {
+        "image": "shopify://shop_images/somna-v2-steps-model.png",
+        "button_link": "shopify://pages/quiz",
+        "button2_link": "#watch"
+      }
+    },
+    "testers": {
+      "type": "somna-adv-testers",
+      "blocks": {
+        "t1": {
+          "type": "tester",
+          "settings": {
+            "letter": "A",
+            "handle": "[@handle · city]",
+            "title": "The light sleeper",
+            "text": "Wakes up at every sound"
+          }
+        },
+        "t2": {
+          "type": "tester",
+          "settings": {
+            "letter": "B",
+            "handle": "[@handle · city]",
+            "title": "The couple",
+            "text": "One of them snores"
+          }
+        },
+        "t3": {
+          "type": "tester",
+          "settings": {
+            "letter": "C",
+            "handle": "[@handle · city]",
+            "title": "The runner",
+            "text": "Wakes up with a dry mouth"
+          }
+        },
+        "t4": {
+          "type": "tester",
+          "settings": {
+            "letter": "D",
+            "handle": "[@handle · city]",
+            "title": "The new parent",
+            "text": "Needs every minute of sleep"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "settings": {}
+    },
+    "story": {
+      "type": "somna-adv-story",
+      "blocks": {
+        "h1": {
+          "type": "heading",
+          "settings": {
+            "heading": "Most people blame the mattress. A lot of the time, it's the nose."
+          }
+        },
+        "p1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>If you wake up with a dry mouth, or someone next to you nudges you at 2am, mouth breathing could be part of the story. Most people never connect the two, because it happens while they're asleep.</p><p>So we asked creators with very different nights to try one simple routine: a strip for the nose, tape for the lips, every night for a week, and to film the whole thing.</p>"
+          }
+        },
+        "q1": {
+          "type": "quote",
+          "settings": {
+            "quote": "[Strongest real quote from a creator video]",
+            "cite": "[@handle] · night [X]"
+          }
+        },
+        "h2": {
+          "type": "heading",
+          "settings": {
+            "heading": "Watch their week"
+          }
+        },
+        "v1": {
+          "type": "video",
+          "settings": {
+            "tag": "Gifted by SOMNA",
+            "creator": "@creator",
+            "caption": "Night 1: first time trying it",
+            "wide": false
+          }
+        },
+        "v2": {
+          "type": "video",
+          "settings": {
+            "tag": "Gifted by SOMNA",
+            "creator": "@creator",
+            "caption": "Night 3: \"Okay, I get it now\"",
+            "wide": false
+          }
+        },
+        "v3": {
+          "type": "video",
+          "settings": {
+            "tag": "Gifted by SOMNA",
+            "creator": "@creator",
+            "caption": "Night 7: the honest verdict",
+            "wide": false
+          }
+        },
+        "v4": {
+          "type": "video",
+          "settings": {
+            "tag": "Gifted by SOMNA",
+            "creator": "@creator",
+            "caption": "The couple test: one snores, one does not",
+            "wide": true
+          }
+        },
+        "v5": {
+          "type": "video",
+          "settings": {
+            "tag": "Gifted by SOMNA",
+            "creator": "@creator",
+            "caption": "How I put it on in under a minute",
+            "wide": true
+          }
+        },
+        "n1": {
+          "type": "note",
+          "settings": {
+            "text": "Captions are placeholders. Use each creator's own words from their video."
+          }
+        },
+        "h3": {
+          "type": "heading",
+          "settings": {
+            "heading": "What they actually used"
+          }
+        },
+        "i1": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/somna-v2-strips-pouch.png",
+            "title": "Strips.",
+            "text": "Sits on the outside of the nose and gently lifts the sides to open it up. Nothing goes inside. Drug-free."
+          }
+        },
+        "i2": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/somna-v2-tape-pouch.png",
+            "title": "Tape.",
+            "text": "Goes over closed lips, snug but never tight, so you breathe through your nose. Peels off easily in the morning."
+          }
+        },
+        "r1": {
+          "type": "routine",
+          "settings": {
+            "text": "10:01 PM strip on · 10:02 PM tape on · lights out · 7:00 AM peel off. That's the whole routine."
+          }
+        },
+        "h4": {
+          "type": "heading",
+          "settings": {
+            "heading": "What the creators kept saying"
+          }
+        },
+        "s1": {
+          "type": "saying",
+          "settings": {
+            "number": "01",
+            "title": "\"It actually stays on\"",
+            "text": "[Creator line about the strip holding all night]"
+          }
+        },
+        "s2": {
+          "type": "saying",
+          "settings": {
+            "number": "02",
+            "title": "\"Weird for one night\"",
+            "text": "[Creator line about getting used to the tape]"
+          }
+        },
+        "s3": {
+          "type": "saying",
+          "settings": {
+            "number": "03",
+            "title": "\"Better together\"",
+            "text": "[Creator line about using Strips and Tape as a pair]"
+          }
+        }
+      },
+      "block_order": [
+        "h1",
+        "p1",
+        "q1",
+        "h2",
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "n1",
+        "h3",
+        "i1",
+        "i2",
+        "r1",
+        "h4",
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {
+        "product": "sleep-bundle",
+        "card_image": "shopify://shop_images/somna-v2-hero-pouches.png",
+        "card_button_link": "shopify://pages/quiz",
+        "card_link": "shopify://products/sleep-bundle"
+      }
+    },
+    "reviews": {
+      "type": "somna-adv-reviews",
+      "blocks": {
+        "rv1": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "[Real verified review title]",
+            "text": "[Real review text from Judge.me]",
+            "name": "[First name L.]",
+            "verified": false
+          }
+        },
+        "rv2": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "[Real verified review title]",
+            "text": "[Real review text from Judge.me]",
+            "name": "[First name L.]",
+            "verified": false
+          }
+        },
+        "rv3": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "[Real verified review title]",
+            "text": "[Real review text from Judge.me]",
+            "name": "[First name L.]",
+            "verified": false
+          }
+        }
+      },
+      "block_order": [
+        "rv1",
+        "rv2",
+        "rv3"
+      ],
+      "settings": {
+        "product": "sleep-bundle"
+      }
+    },
+    "faq": {
+      "type": "somna-adv-faq",
+      "blocks": {
+        "f1": {
+          "type": "question",
+          "settings": {
+            "question": "Does taping my mouth feel strange?",
+            "answer": "<p>It may feel new on night one. It's snug, never tight, and designed to be gentle. Give it a few nights.</p>"
+          }
+        },
+        "f2": {
+          "type": "question",
+          "settings": {
+            "question": "Do I need both Strips and Tape?",
+            "answer": "<p>Strips help the nose, Tape helps keep the mouth closed. Not sure which you need? The 60-second Sleep Quiz will tell you.</p>"
+          }
+        },
+        "f3": {
+          "type": "question",
+          "settings": {
+            "question": "What if it's not for me?",
+            "answer": "<p>Try it for 30 nights from delivery. Not for you? Send it back for a full refund.</p>"
+          }
+        },
+        "f4": {
+          "type": "question",
+          "settings": {
+            "question": "How long does delivery take?",
+            "answer": "<p>7–9 business days. $4.95 standard shipping.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4"
+      ],
+      "settings": {}
+    },
+    "cta": {
+      "type": "somna-adv-cta",
+      "settings": {
+        "button_link": "shopify://pages/quiz"
+      }
+    }
+  },
+  "order": [
+    "header",
+    "hero",
+    "testers",
+    "story",
+    "reviews",
+    "faq",
+    "cta"
+  ]
+}

@@ -1,0 +1,58 @@
+{{ 'somna-adv.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="sadv sadv-testers">
+  <div class="sadv__wrap">
+    {%- if s.eyebrow != blank -%}<p class="sadv__eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+    {%- if s.heading != blank -%}<h2 class="sadv__h2">{{ s.heading }}</h2>{%- endif -%}
+    <div class="sadv-testers__grid">
+      {%- for block in section.blocks -%}
+        <div class="sadv-testers__card" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}
+            {{ block.settings.image | image_url: width: 160 | image_tag: class: 'sadv-testers__av', loading: 'lazy', alt: block.settings.title }}
+          {%- else -%}
+            <span class="sadv-testers__av" aria-hidden="true">{{ block.settings.letter }}</span>
+          {%- endif -%}
+          {%- if block.settings.handle != blank -%}<p class="sadv-testers__handle">{% render 'somna-adv-text', text: block.settings.handle %}</p>{%- endif -%}
+          <p class="sadv-testers__title">{{ block.settings.title }}</p>
+          {%- if block.settings.text != blank -%}<p class="sadv-testers__text">{{ block.settings.text }}</p>{%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+    {%- if s.note != blank -%}<p class="sadv-testers__note">{% render 'somna-adv-text', text: s.note %}</p>{%- endif -%}
+  </div>
+</section>
+{% stylesheet %}
+  .sadv-testers { padding: 56px 0; background: #f3feee; text-align: center; }
+  .sadv-testers .sadv__h2 { margin-bottom: 28px; }
+  .sadv-testers__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .sadv-testers__card { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px 12px; border: 1px solid #dfe3ea; border-radius: 12px; background: #fff; }
+  .sadv-testers__av { display: grid; place-items: center; width: 52px; height: 52px; border: 3px solid #5562d6; border-radius: 50%; background: #afbdf8; color: #0b0f1d; font-weight: 900; font-size: 1.25rem; object-fit: cover; }
+  .sadv-testers__handle { font-size: 0.75rem; }
+  .sadv-testers__title { font-weight: 800; font-size: 1rem; }
+  .sadv-testers__text { color: #5b6174; font-size: 0.8125rem; line-height: 1.35; }
+  .sadv-testers__note { margin-top: 14px !important; color: #5b6174; font-size: 0.75rem; }
+  @media screen and (max-width: 749px) {
+    .sadv-testers { padding: 44px 0; }
+    .sadv-testers__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "Advertorial testers",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Meet the testers" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Different people. Same two-minute routine." },
+    { "type": "text", "id": "note", "label": "Note under the cards", "default": "Each creator received SOMNA free of charge [and was paid for their time, if applicable]." }
+  ],
+  "blocks": [
+    { "type": "tester", "name": "Tester", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Photo (optional)" },
+      { "type": "text", "id": "letter", "label": "Letter (when no photo)", "default": "A" },
+      { "type": "text", "id": "handle", "label": "Handle", "default": "[@handle · city]" },
+      { "type": "text", "id": "title", "label": "Title", "default": "The light sleeper" },
+      { "type": "text", "id": "text", "label": "Text", "default": "Wakes up at every sound" }
+    ] }
+  ],
+  "presets": [{ "name": "Advertorial testers" }]
+}
+{% endschema %}

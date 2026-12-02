@@ -1,0 +1,59 @@
+{%- comment -%}
+  Creator advertorial: own slim header (disclosure bar, logo, journal links, shop button).
+  On pages using this section the normal store header, announcement bar and footer are hidden.
+{%- endcomment -%}
+{{ 'somna-adv.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<div class="sadv sadv-header">
+  {%- if s.disclosure != blank -%}<p class="sadv-header__bar">{{ s.disclosure }}</p>{%- endif -%}
+  <div class="sadv-header__main">
+    <div class="sadv__wrap sadv-header__row">
+      <a class="sadv-header__logo" href="{{ routes.root_url }}">{{ s.logo_text | default: shop.name }}</a>
+      <nav class="sadv-header__nav" aria-label="Journal">
+        {%- for block in section.blocks -%}
+          <a href="{{ block.settings.link | default: '#' }}" {{ block.shopify_attributes }}>{{ block.settings.label }}</a>
+        {%- endfor -%}
+      </nav>
+      {%- if s.button_label != blank -%}<a class="sadv-header__btn" href="{{ s.button_link | default: routes.all_products_collection_url }}">{{ s.button_label }}</a>{%- endif -%}
+    </div>
+  </div>
+</div>
+<style>
+  body:has(.sadv-header) #header-group, body:has(.sadv-header) body > footer, body:has(.sadv-header) .page-wrapper > footer, body:has(.sadv-header) footer:has(.shopify-section-group-footer-group) { display: none !important; }
+  body:has(.sadv-header) { --header-group-height: 0px; }
+</style>
+{% stylesheet %}
+  .sadv-header__bar { margin: 0; padding: 7px 12px; background: #000; color: #fff; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.16em; text-align: center; text-transform: uppercase; }
+  .sadv-header__main { background: #0b0f1d; }
+  .sadv-header__row { display: flex; align-items: center; gap: 24px; min-height: 64px; border-bottom: 1px solid rgb(255 255 255 / 0.1); }
+  .sadv-header__logo { color: #afbdf8; font: 800 1.375rem/1 var(--font-heading--family, Inter, sans-serif); letter-spacing: -0.03em; text-decoration: none; }
+  .sadv-header__nav { display: flex; gap: 28px; margin-inline: auto; }
+  .sadv-header__nav a { color: rgb(255 255 255 / 0.85); font-size: 0.875rem; font-weight: 600; text-decoration: none; }
+  .sadv-header__nav a:hover { color: #fff; }
+  .sadv-header__btn { padding: 9px 16px; border-radius: 999px; background: #fff; color: #0b0f1d; font-size: 0.8125rem; font-weight: 800; text-decoration: none; white-space: nowrap; }
+  @media screen and (max-width: 749px) {
+    .sadv-header__bar { font-size: 0.5625rem; letter-spacing: 0.12em; line-height: 1.5; }
+    .sadv-header__nav { display: none; }
+    .sadv-header__btn { margin-left: auto; }
+    .sadv-header__row { min-height: 56px; }
+  }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "Advertorial header",
+  "class": "somna-adv-header-section",
+  "settings": [
+    { "type": "text", "id": "disclosure", "label": "Disclosure bar", "default": "Advertorial · Paid content by SOMNA · Creators received free product" },
+    { "type": "text", "id": "logo_text", "label": "Logo text", "default": "somna." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop Strips + Tape" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "blocks": [
+    { "type": "link", "name": "Link", "settings": [
+      { "type": "text", "id": "label", "label": "Label", "default": "The Sleep Journal" },
+      { "type": "url", "id": "link", "label": "Link" }
+    ] }
+  ],
+  "presets": [{ "name": "Advertorial header" }]
+}
+{% endschema %}
