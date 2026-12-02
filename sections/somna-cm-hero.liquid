@@ -204,7 +204,7 @@
   #shopify-section-{{ section.id }} + .shopify-section .somna-wave svg rect,
   #shopify-section-{{ section.id }} + .shopify-section:has(.somna-rv[hidden]) + .shopify-section .somna-wave svg rect { fill: transparent; }
   #shopify-section-{{ section.id }}:has(+ .shopify-section .somna-wave) .cmh,
-  #shopify-section-{{ section.id }}:has(+ .shopify-section:has(.somna-rv[hidden]) + .shopify-section .somna-wave) .cmh { padding-bottom: clamp(30px, 6.4vw, 92px); }
+  #shopify-section-{{ section.id }}:has(+ .shopify-section .somna-rv[hidden]) .cmh { padding-bottom: clamp(30px, 6.4vw, 92px); }
 </style>
 
 <div class="cmh{% if s.bg_desktop != blank %} cmh--bg{% endif %}{% if s.bg_mobile != blank %} cmh--bgm{% if s.mobile_layout == "below" %} cmh--mob-below{% endif %}{% endif %}" id="cmh-{{ section.id }}">
