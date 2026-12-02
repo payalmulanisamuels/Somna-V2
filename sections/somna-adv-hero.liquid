@@ -1,6 +1,19 @@
 {{ 'somna-adv.css' | asset_url | stylesheet_tag }}
 {%- assign s = section.settings -%}
-<section class="sadv sadv--dark sadv-hero">
+{%- liquid
+  if s.bg_image != blank
+    assign smoke_d = s.bg_image | image_url: width: 2400
+  else
+    assign smoke_d = 'somna-adv-smoke-desktop.jpg' | asset_url
+  endif
+  if s.bg_image_mobile != blank
+    assign smoke_m = s.bg_image_mobile | image_url: width: 1200
+  else
+    assign smoke_m = 'somna-adv-smoke-mobile.jpg' | asset_url
+  endif
+-%}
+<section class="sadv sadv--dark sadv-hero{% if s.smoke %} sadv-hero--smoke{% endif %}" style="--sadv-smoke: url('{{ smoke_d }}'); --sadv-smoke-m: url('{{ smoke_m }}');">
+  {%- if s.smoke -%}<div class="sadv-hero__smoke" aria-hidden="true"><span></span><span></span></div>{%- endif -%}
   <div class="sadv__wrap sadv-hero__grid">
     <div class="sadv-hero__copy">
       {%- if s.disclosure != blank -%}<p class="sadv-hero__disclosure">{{ s.disclosure }}</p>{%- endif -%}
@@ -23,6 +36,18 @@
 </section>
 {% render 'somna-adv-media-script' %}
 {% stylesheet %}
+  /* smoky banner background (2 Dec) */
+  .sadv-hero--smoke { position: relative; isolation: isolate; overflow: hidden; }
+  .sadv-hero__smoke { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .sadv-hero__smoke span { position: absolute; inset: -4%; background: var(--sadv-smoke) 70% 100% / cover no-repeat; }
+  .sadv-hero__smoke span + span { opacity: 0.45; mix-blend-mode: screen; transform: scaleX(-1); animation: sadv-smoke-drift 26s ease-in-out infinite alternate; }
+  .sadv-hero__smoke::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(11 15 29 / 0.55) 0%, rgb(11 15 29 / 0) 55%), linear-gradient(0deg, #0b0f1d 0%, rgb(11 15 29 / 0) 16%); }
+  @keyframes sadv-smoke-drift { from { transform: scaleX(-1) translate3d(0, 0, 0) scale(1.04); } to { transform: scaleX(-1) translate3d(3%, -2%, 0) scale(1.1); } }
+  @media screen and (max-width: 749px) {
+    .sadv-hero__smoke span { background-image: var(--sadv-smoke-m); background-position: 60% 100%; }
+    .sadv-hero__smoke::after { background: linear-gradient(0deg, #0b0f1d 0%, rgb(11 15 29 / 0) 14%), linear-gradient(180deg, rgb(11 15 29 / 0.35), rgb(11 15 29 / 0.35)); }
+  }
+  @media (prefers-reduced-motion: reduce) { .sadv-hero__smoke span + span { animation: none; } }
   .sadv-hero__disclosure { margin: 0 0 18px !important; color: rgb(255 255 255 / 0.55); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
   .sadv-hero { padding: 72px 0 64px; background: #0b0f1d; color: #fff; }
   .sadv-hero__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.8fr); gap: 56px; align-items: center; }
@@ -42,6 +67,9 @@
 {
   "name": "Advertorial hero",
   "settings": [
+    { "type": "checkbox", "id": "smoke", "label": "Smoky background", "default": true },
+    { "type": "image_picker", "id": "bg_image", "label": "Background image (desktop)", "info": "Leave empty to use the built-in smoke." },
+    { "type": "image_picker", "id": "bg_image_mobile", "label": "Background image (mobile)" },
     { "type": "text", "id": "disclosure", "label": "Disclosure line", "default": "Advertorial · Paid content by SOMNA · Creators received free product" },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Creator test · Real nights, no script" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "We sent Strips + Tape to [5] creators. Here's what they said after a week.", "info": "Text in [brackets] shows as a yellow placeholder until you replace it." },
