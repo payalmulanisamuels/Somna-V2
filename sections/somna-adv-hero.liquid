@@ -40,8 +40,8 @@
   .sadv-hero--smoke { position: relative; isolation: isolate; overflow: hidden; }
   .sadv-hero__smoke { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
   .sadv-hero__smoke span { position: absolute; inset: -4%; background: var(--sadv-smoke) 70% 100% / cover no-repeat; }
-  .sadv-hero__smoke span + span { opacity: 0.45; mix-blend-mode: screen; transform: scaleX(-1); animation: sadv-smoke-drift 26s ease-in-out infinite alternate; }
-  .sadv-hero__smoke::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(11 15 29 / 0.55) 0%, rgb(11 15 29 / 0) 55%), linear-gradient(0deg, #0b0f1d 0%, rgb(11 15 29 / 0) 16%); }
+  .sadv-hero__smoke span + span { opacity: 0.22; mix-blend-mode: screen; transform: scaleX(-1); animation: sadv-smoke-drift 26s ease-in-out infinite alternate; }
+  .sadv-hero__smoke::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(11 15 29 / 0.85) 0%, rgb(11 15 29 / 0.55) 30%, rgb(11 15 29 / 0) 62%), linear-gradient(0deg, #0b0f1d 0%, rgb(11 15 29 / 0) 16%); }
   @keyframes sadv-smoke-drift { from { transform: scaleX(-1) translate3d(0, 0, 0) scale(1.04); } to { transform: scaleX(-1) translate3d(3%, -2%, 0) scale(1.1); } }
   @media screen and (max-width: 749px) {
     .sadv-hero__smoke span { background-image: var(--sadv-smoke-m); background-position: 60% 100%; }
