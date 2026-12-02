@@ -83,8 +83,8 @@
     wv.units = vb.height;
     wv.below = d.indexOf('M-4,-2') !== 0; // the filled region is below the edge (else above it)
     wv.fill = path.getAttribute('fill');
-    var hostEl = svg.closest ? svg.closest('.somna-wave') : null, hostBg = hostEl ? getComputedStyle(hostEl).backgroundColor : '';
-    wv.bg = (hostBg === 'transparent' || hostBg === 'rgba(0, 0, 0, 0)') ? '' : (rect ? rect.getAttribute('fill') : '');
+    wv.bg = rect ? rect.getAttribute('fill') : '';
+    wv.host = svg.closest ? svg.closest('.somna-wave') : null; // a host with --somna-wave-nobg: 1 skips the flat top colour
     wv.dropList = Array.prototype.map.call(svg.querySelectorAll('ellipse'), function (e) {
       var r = /rotate\(([-\d.]+)/.exec(e.getAttribute('transform') || '');
       return [+e.getAttribute('cx'), +e.getAttribute('cy'), +e.getAttribute('rx'), +e.getAttribute('ry'), r ? +r[1] : 0, e.getAttribute('fill')];
@@ -120,7 +120,7 @@
     var surf = function (u) { return edgeAt(prof, u) + swell(u); };
     var step = 2 * dpr, x, u;
     ctx.clearRect(0, 0, W, H);
-    if (this.bg) { ctx.fillStyle = this.bg; ctx.fillRect(0, 0, W, H); }
+    if (this.bg && !(this.host && getComputedStyle(this.host).getPropertyValue('--somna-wave-nobg').trim() === '1')) { ctx.fillStyle = this.bg; ctx.fillRect(0, 0, W, H); }
     ctx.fillStyle = this.fill;
     ctx.beginPath();
     var edgeY = this.below ? H + 2 : -2;

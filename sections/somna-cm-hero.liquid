@@ -199,9 +199,12 @@
   }
   @media screen and (max-width: 360px) { .cmh__unit { min-width: 54px; } .cmh__card { gap: 10px; padding: 10px 12px; } .cmh__btn { min-width: 0; width: 100%; } }
   /* wave right after this banner: no flat dark strip, the curve sits straight on the photo (2 Dec) */
-  #shopify-section-{{ section.id }} + .shopify-section .somna-wave { background: transparent; margin-block-start: calc(var(--somna-wave-height) * -0.94); position: relative; z-index: 2; }
-  #shopify-section-{{ section.id }} + .shopify-section .somna-wave svg rect { fill: transparent; }
-  #shopify-section-{{ section.id }}:has(+ .shopify-section .somna-wave) .cmh { padding-bottom: clamp(30px, 6.4vw, 92px); }
+  #shopify-section-{{ section.id }} + .shopify-section .somna-wave,
+  #shopify-section-{{ section.id }} + .shopify-section:has(.somna-rv[hidden]) + .shopify-section .somna-wave { --somna-wave-nobg: 1; margin-block-start: calc(var(--somna-wave-height) * -0.94); position: relative; z-index: 2; }
+  #shopify-section-{{ section.id }} + .shopify-section .somna-wave svg rect,
+  #shopify-section-{{ section.id }} + .shopify-section:has(.somna-rv[hidden]) + .shopify-section .somna-wave svg rect { fill: transparent; }
+  #shopify-section-{{ section.id }}:has(+ .shopify-section .somna-wave) .cmh,
+  #shopify-section-{{ section.id }}:has(+ .shopify-section:has(.somna-rv[hidden]) + .shopify-section .somna-wave) .cmh { padding-bottom: clamp(30px, 6.4vw, 92px); }
 </style>
 
 <div class="cmh{% if s.bg_desktop != blank %} cmh--bg{% endif %}{% if s.bg_mobile != blank %} cmh--bgm{% if s.mobile_layout == "below" %} cmh--mob-below{% endif %}{% endif %}" id="cmh-{{ section.id }}">
