@@ -47,3 +47,4 @@
 /* time badge inside quiz buttons */
 .sadv__badge { display: inline-flex; align-items: center; gap: 4px; margin-left: 2px; padding: 3px 8px 3px 6px; border-radius: 999px; background: #0b0f1d; color: #fff; font-size: 0.6875rem; font-weight: 700; line-height: 1; }
 .sadv__badge svg { width: 13px; height: 13px; }
+.sadv-reviews .sadv__h2, .sadv-reviews .sadv-reviews__score { color: #fff !important; -webkit-text-fill-color: #fff; }
