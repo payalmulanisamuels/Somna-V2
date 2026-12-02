@@ -5,10 +5,10 @@
 .sadv__wrap { width: min(100% - 40px, var(--sadv-wrap)); margin-inline: auto; }
 .sadv__eyebrow { margin: 0 0 10px; color: #5562d6; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; }
 .sadv--dark .sadv__eyebrow { color: var(--sadv-accent); }
-.sadv__h1, .sadv__h2, .sadv__h3 { margin: 0; font-family: var(--font-heading--family, Inter, sans-serif); font-weight: 900; letter-spacing: -0.045em; line-height: 1.02; }
-.sadv__h1 { font-size: clamp(2.125rem, 4.4vw, 3.25rem); }
-.sadv__h2 { font-size: clamp(1.625rem, 3vw, 2.125rem); }
-.sadv__h3 { font-size: clamp(1.25rem, 2.2vw, 1.5rem); }
+.sadv__h1, .sadv__h2, .sadv__h3 { margin: 0; font-family: var(--font-accent--family, 'Boldonse', sans-serif); font-weight: 400; letter-spacing: 0; line-height: 1.5; }
+.sadv__h1 { font-size: clamp(1.625rem, 2.7vw, 2.375rem); line-height: 1.55; }
+.sadv__h2 { font-size: clamp(1.375rem, 2.2vw, 1.875rem); }
+.sadv__h3 { font-size: clamp(1.125rem, 1.6vw, 1.375rem); }
 .sadv__btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 24px; border: 2px solid transparent; border-radius: 999px; font-weight: 800; font-size: 0.9375rem; text-decoration: none; transition: transform 0.15s ease, box-shadow 0.15s ease; }
 .sadv__btn:hover { transform: translateY(-1px); }
 .sadv__btn--accent { background: var(--sadv-accent); color: var(--sadv-dark); box-shadow: 3px 4px 0 var(--sadv-cream); }
@@ -31,7 +31,7 @@
 .sadv-media__cap { position: absolute; inset: auto 12px 12px; font-weight: 800; font-size: 0.875rem; line-height: 1.3; }
 
 @media screen and (max-width: 749px) {
-  .sadv__h1 { font-size: clamp(2rem, 9vw, 2.5rem); }
+  .sadv__h1 { font-size: clamp(1.5rem, 6.6vw, 1.875rem); }
 }
 .sadv .sadv__h1, .sadv .sadv__h2, .sadv .sadv__h3 { color: inherit; -webkit-text-fill-color: currentColor; background: none; text-transform: none; }
 .sadv--dark, .sadv-card, .sadv-cta__box { color: #fff; }
@@ -39,3 +39,11 @@
 .sadv-media video { background: #0b0f1d; }
 .sadv-media.is-playing > video { z-index: 1; object-fit: contain; }
 .sadv-media.is-playing .sadv-media__tags { z-index: 2; pointer-events: none; }
+
+/* theme typography for the article body (2 Dec) */
+.sadv-story p, .sadv-story li { font-size: 1.0625rem; line-height: 1.65; }
+.sadv-story .sadv-card p, .sadv-story .sadv-card li { font-size: 0.9375rem; line-height: 1.5; }
+.sadv-story blockquote, .sadv-story .sadv-story__quote { font-size: 1.25rem; line-height: 1.5; }
+/* time badge inside quiz buttons */
+.sadv__badge { display: inline-flex; align-items: center; gap: 4px; margin-left: 2px; padding: 3px 8px 3px 6px; border-radius: 999px; background: #0b0f1d; color: #fff; font-size: 0.6875rem; font-weight: 700; line-height: 1; }
+.sadv__badge svg { width: 13px; height: 13px; }

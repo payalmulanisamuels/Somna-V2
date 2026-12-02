@@ -63,7 +63,7 @@
         {%- assign lines = s.card_points | newline_to_br | split: '<br />' -%}
         <ul class="sadv-card__list">{%- for l in lines -%}{%- assign l = l | strip -%}{%- if l != blank -%}<li>{{ l }}</li>{%- endif -%}{%- endfor -%}</ul>
         {%- if s.card_price != blank -%}<p class="sadv-card__price">{{ s.card_price }}</p>{%- endif -%}
-        {%- if s.card_button != blank -%}<a class="sadv__btn sadv__btn--accent sadv__btn--block" href="{{ s.card_button_link | default: '/pages/quiz' }}">{{ s.card_button }}</a>{%- endif -%}
+        {%- if s.card_button != blank -%}<a class="sadv__btn sadv__btn--accent sadv__btn--block" href="{{ s.card_button_link | default: '/pages/quiz' }}">{{ s.card_button }}{% render 'somna-adv-badge', text: s.card_button_badge %}</a>{%- endif -%}
         {%- if s.card_link_label != blank -%}<a class="sadv-card__link" href="{{ s.card_link | default: p.url | default: routes.all_products_collection_url }}">{{ s.card_link_label }}</a>{%- endif -%}
       </div>
     </aside>
@@ -71,14 +71,14 @@
 </section>
 {% render 'somna-adv-media-script' %}
 {% stylesheet %}
-  .sadv-story { padding: 56px 0 64px; background: #fff; }
+  .sadv-story { padding: 56px 0 64px; background: #f3feee; }
   .sadv-story__grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: start; }
   .sadv-story__main > * + * { margin-top: 18px; }
   .sadv-story__main > .sadv-story__h:not(:first-child) { margin-top: 44px; }
   .sadv-story__text { color: #2b3142; font-size: 1rem; line-height: 1.65; }
   .sadv-story__text p + p { margin-top: 14px; }
   .sadv-story__quote { margin: 26px 0 8px; padding: 6px 0 6px 18px; border-left: 4px solid #afbdf8; }
-  .sadv-story__quote p { font: 700 1.125rem/1.4 Georgia, 'Times New Roman', serif; }
+  .sadv-story__quote p { font: 700 1.25rem/1.45 var(--font-body--family, Inter, sans-serif); }
   .sadv-story__quote cite { display: block; margin-top: 8px; color: #5b6174; font-size: 0.8125rem; font-style: normal; }
   .sadv-story__group--video { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
   .sadv-story__video { grid-column: span 2; }
@@ -130,7 +130,8 @@
     { "type": "text", "id": "card_rating", "label": "Rating text (only if the product has no Judge.me rating)", "default": "[live Judge.me rating · count]" },
     { "type": "textarea", "id": "card_points", "label": "Points (one per line)", "default": "Strip opens your nose, tape keeps lips closed\nDrug-free, nothing goes inside\n3 free sleep guides on 2+ packs\n30-Night Money-Back Guarantee" },
     { "type": "text", "id": "card_price", "label": "Price line", "default": "Subscribe & save 40% · from $23.95" },
-    { "type": "text", "id": "card_button", "label": "Button", "default": "Take the 60-second Sleep Quiz" },
+    { "type": "text", "id": "card_button", "label": "Button", "default": "Take the Quiz" },
+    { "type": "text", "id": "card_button_badge", "label": "Button time badge", "default": "60s" },
     { "type": "url", "id": "card_button_link", "label": "Button link" },
     { "type": "text", "id": "card_link_label", "label": "Link under the button", "default": "Or shop Strips + Tape" },
     { "type": "url", "id": "card_link", "label": "Link" }

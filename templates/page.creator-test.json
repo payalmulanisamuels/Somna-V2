@@ -1,46 +1,14 @@
 {
   "sections": {
-    "header": {
-      "type": "somna-adv-header",
-      "blocks": {
-        "l1": {
-          "type": "link",
-          "settings": {
-            "label": "The Sleep Journal",
-            "link": "#"
-          }
-        },
-        "l2": {
-          "type": "link",
-          "settings": {
-            "label": "Creator Tests",
-            "link": "#"
-          }
-        },
-        "l3": {
-          "type": "link",
-          "settings": {
-            "label": "Sleep Science",
-            "link": "shopify://pages/how-to-use"
-          }
-        }
-      },
-      "block_order": [
-        "l1",
-        "l2",
-        "l3"
-      ],
-      "settings": {
-        "button_link": "shopify://products/sleep-bundle"
-      }
-    },
     "hero": {
       "type": "somna-adv-hero",
       "settings": {
         "image": "shopify://shop_images/somna-v2-steps-model.png",
         "button_link": "shopify://pages/quiz",
         "button2_link": "#watch",
-        "video": "shopify://files/videos/somna-how-to-use-tape-strip_890be868-ad48-4314-9f82-249d02539844.mp4"
+        "video": "shopify://files/videos/somna-how-to-use-tape-strip_890be868-ad48-4314-9f82-249d02539844.mp4",
+        "button_label": "Take the Quiz",
+        "button_badge": "60s"
       }
     },
     "testers": {
@@ -258,7 +226,9 @@
         "product": "sleep-bundle",
         "card_image": "shopify://shop_images/somna-v2-hero-pouches.png",
         "card_button_link": "shopify://pages/quiz",
-        "card_link": "shopify://products/sleep-bundle"
+        "card_link": "shopify://products/sleep-bundle",
+        "card_button": "Take the Quiz",
+        "card_button_badge": "60s"
       }
     },
     "reviews": {
@@ -342,22 +312,142 @@
         "f3",
         "f4"
       ],
-      "settings": {}
+      "settings": {
+        "heading": "Questions?",
+        "heading_accent": "We've Got You.",
+        "text": "<p>Can’t find your answer? Reply to any email or <a href=\"/pages/contact\">contact us</a>.</p>",
+        "open_first": true
+      }
     },
     "cta": {
       "type": "somna-adv-cta",
       "settings": {
-        "button_link": "shopify://pages/quiz"
+        "button_link": "shopify://pages/quiz",
+        "button": "Take the Quiz",
+        "button_badge": "60s"
+      }
+    },
+    "wave_hero_testers": {
+      "type": "somna-wave",
+      "settings": {
+        "top_color": "#0b0f1d",
+        "bottom_color": "#afbdf8",
+        "shape": "drip-1",
+        "overlap": false,
+        "flip": false,
+        "mobile_full": false,
+        "drops": true,
+        "animate": true,
+        "roll": 8,
+        "height": 140,
+        "height_mobile": 48,
+        "alt_products": [],
+        "alt_bottom_color": ""
+      }
+    },
+    "wave_testers_story": {
+      "type": "somna-wave",
+      "settings": {
+        "top_color": "#afbdf8",
+        "bottom_color": "#f3feee",
+        "shape": "drip-7",
+        "overlap": false,
+        "flip": false,
+        "mobile_full": false,
+        "drops": true,
+        "animate": true,
+        "roll": 8,
+        "height": 140,
+        "height_mobile": 48,
+        "alt_products": [],
+        "alt_bottom_color": ""
+      }
+    },
+    "wave_story_reviews": {
+      "type": "somna-wave",
+      "settings": {
+        "top_color": "#f3feee",
+        "bottom_color": "#0b0f1d",
+        "shape": "drip-10",
+        "overlap": false,
+        "flip": false,
+        "mobile_full": false,
+        "drops": true,
+        "animate": true,
+        "roll": 8,
+        "height": 140,
+        "height_mobile": 48,
+        "alt_products": [],
+        "alt_bottom_color": ""
+      }
+    },
+    "wave_reviews_faq": {
+      "type": "somna-wave",
+      "settings": {
+        "top_color": "#0b0f1d",
+        "bottom_color": "#f3feee",
+        "shape": "drip-4",
+        "overlap": false,
+        "flip": false,
+        "mobile_full": false,
+        "drops": true,
+        "animate": true,
+        "roll": 8,
+        "height": 140,
+        "height_mobile": 48,
+        "alt_products": [],
+        "alt_bottom_color": ""
+      }
+    },
+    "wave_faq_cta": {
+      "type": "somna-wave",
+      "settings": {
+        "top_color": "#f3feee",
+        "bottom_color": "#afbdf8",
+        "shape": "drip-7",
+        "overlap": false,
+        "flip": false,
+        "mobile_full": false,
+        "drops": true,
+        "animate": true,
+        "roll": 8,
+        "height": 140,
+        "height_mobile": 48,
+        "alt_products": [],
+        "alt_bottom_color": ""
+      }
+    },
+    "wave_cta_footer": {
+      "type": "somna-wave",
+      "settings": {
+        "top_color": "#afbdf8",
+        "bottom_color": "#f3feee",
+        "shape": "drip-11",
+        "overlap": false,
+        "flip": false,
+        "mobile_full": false,
+        "drops": true,
+        "animate": true,
+        "roll": 8,
+        "height": 140,
+        "height_mobile": 48,
+        "alt_products": [],
+        "alt_bottom_color": ""
       }
     }
   },
   "order": [
-    "header",
     "hero",
+    "wave_hero_testers",
     "testers",
+    "wave_testers_story",
     "story",
+    "wave_story_reviews",
     "reviews",
+    "wave_reviews_faq",
     "faq",
-    "cta"
+    "wave_faq_cta",
+    "cta",
+    "wave_cta_footer"
   ]
 }
