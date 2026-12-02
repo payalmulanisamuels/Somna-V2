@@ -83,7 +83,8 @@
     wv.units = vb.height;
     wv.below = d.indexOf('M-4,-2') !== 0; // the filled region is below the edge (else above it)
     wv.fill = path.getAttribute('fill');
-    wv.bg = rect ? rect.getAttribute('fill') : '';
+    var hostEl = svg.closest ? svg.closest('.somna-wave') : null, hostBg = hostEl ? getComputedStyle(hostEl).backgroundColor : '';
+    wv.bg = (hostBg === 'transparent' || hostBg === 'rgba(0, 0, 0, 0)') ? '' : (rect ? rect.getAttribute('fill') : '');
     wv.dropList = Array.prototype.map.call(svg.querySelectorAll('ellipse'), function (e) {
       var r = /rotate\(([-\d.]+)/.exec(e.getAttribute('transform') || '');
       return [+e.getAttribute('cx'), +e.getAttribute('cy'), +e.getAttribute('rx'), +e.getAttribute('ry'), r ? +r[1] : 0, e.getAttribute('fill')];
