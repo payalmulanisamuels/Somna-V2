@@ -203,9 +203,11 @@
     {%- endif %}
   }
   @media screen and (max-width: 989px) {
-    {%- if template.name == 'index' -%}
-    /* Figma mobile: headline on top, pouches in the middle, price/perks/button/reviews below */
-    #cmh-{{ section.id }}.cmh--stacked.cmh--mob-below .cmh__inner { padding-top: calc(max(var(--header-group-height, 0px), 100px) + 24px) !important; }
+    {%- if template.name == 'index' or s.title_style == 'two_line' -%}
+    /* Figma mobile: headline on top, pouches in the middle, price/perks/button/reviews below (homepage + Build your routine) */
+    {%- if template.name == 'index' -%}#cmh-{{ section.id }}.cmh--stacked.cmh--mob-below .cmh__inner { padding-top: calc(max(var(--header-group-height, 0px), 100px) + 24px) !important; }{%- else -%}#cmh-{{ section.id }}.cmh--stacked.cmh--mob-below .cmh__inner { padding-top: 28px !important; }{%- endif %}
+    #cmh-{{ section.id }}.cmh--stacked .cmh__tiles { order: 6; margin-top: 18px; }
+    #cmh-{{ section.id }}.cmh--stacked .cmh__tiles-small { order: 6; }
     #cmh-{{ section.id }}.cmh--stacked .cmh__badge { order: 1; margin-bottom: 6px; }
     #cmh-{{ section.id }}.cmh--stacked .cmh__title { order: 2; }
     #cmh-{{ section.id }}.cmh--stacked .cmh__sub { order: 3; }
