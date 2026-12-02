@@ -41,13 +41,20 @@
   .sadv-hero__smoke { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
   .sadv-hero__smoke span { position: absolute; inset: -4%; background: var(--sadv-smoke) 70% 100% / cover no-repeat; }
   .sadv-hero__smoke span + span { opacity: 0.22; mix-blend-mode: screen; transform: scaleX(-1); animation: sadv-smoke-drift 26s ease-in-out infinite alternate; }
-  .sadv-hero__smoke::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(11 15 29 / 0.85) 0%, rgb(11 15 29 / 0.55) 30%, rgb(11 15 29 / 0) 62%), linear-gradient(0deg, #0b0f1d 0%, rgb(11 15 29 / 0) 16%); }
+  .sadv-hero__smoke::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(11 15 29 / 0.85) 0%, rgb(11 15 29 / 0.55) 30%, rgb(11 15 29 / 0) 62%), linear-gradient(0deg, rgb(11 15 29 / 0.35) 0%, rgb(11 15 29 / 0) 16%); }
   @keyframes sadv-smoke-drift { from { transform: scaleX(-1) translate3d(0, 0, 0) scale(1.04); } to { transform: scaleX(-1) translate3d(3%, -2%, 0) scale(1.1); } }
   @media screen and (max-width: 749px) {
     .sadv-hero__smoke span { background-image: var(--sadv-smoke-m); background-position: 60% 100%; }
     .sadv-hero__smoke::after { background: linear-gradient(0deg, #0b0f1d 0%, rgb(11 15 29 / 0) 14%), linear-gradient(180deg, rgb(11 15 29 / 0.35), rgb(11 15 29 / 0.35)); }
   }
   @media (prefers-reduced-motion: reduce) { .sadv-hero__smoke span + span { animation: none; } }
+  /* wave after the smoky hero: curve sits straight on the image, like the homepage banner */
+  .shopify-section:has(.sadv-hero--smoke) + .shopify-section .somna-wave { --somna-wave-nobg: 1; background: transparent; margin-block-start: calc(var(--somna-wave-height) * -0.94); position: relative; z-index: 2; }
+  .shopify-section:has(.sadv-hero--smoke) + .shopify-section .somna-wave svg rect { fill: transparent; }
+  .shopify-section:has(.sadv-hero--smoke):has(+ .shopify-section .somna-wave) .sadv-hero { padding-bottom: calc(64px + clamp(30px, 6.4vw, 92px)); }
+  @media screen and (max-width: 749px) {
+    .shopify-section:has(.sadv-hero--smoke):has(+ .shopify-section .somna-wave) .sadv-hero { padding-bottom: calc(48px + 30px); }
+  }
   .sadv-hero__disclosure { margin: 0 0 18px !important; color: rgb(255 255 255 / 0.55); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
   .sadv-hero { padding: 72px 0 64px; background: #0b0f1d; color: #fff; }
   .sadv-hero__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.8fr); gap: 56px; align-items: center; }
