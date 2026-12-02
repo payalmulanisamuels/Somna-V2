@@ -209,12 +209,12 @@
     #cmh-{{ section.id }}.cmh--stacked .cmh__badge { order: 1; margin-bottom: 6px; }
     #cmh-{{ section.id }}.cmh--stacked .cmh__title { order: 2; }
     #cmh-{{ section.id }}.cmh--stacked .cmh__sub { order: 3; }
-    #cmh-{{ section.id }}.cmh--stacked .cmh__mob2 { order: 4; margin: 4px -20px -6px; }
+    #cmh-{{ section.id }}.cmh--stacked .cmh__btn { order: 4; margin-top: 22px; }
+    #cmh-{{ section.id }}.cmh--stacked .cmh__mob2 { order: 5; margin: 4px -20px -6px; }
     #cmh-{{ section.id }}.cmh--stacked .cmh__mob2 img { aspect-ratio: 398 / 420; object-position: 50% 72%; }
     #cmh-{{ section.id }}.cmh--stacked .cmh__price { order: 5; margin-top: 0; }
     #cmh-{{ section.id }}.cmh--stacked .cmh__price-note { order: 6; }
     #cmh-{{ section.id }}.cmh--stacked .cmh__perks { order: 7; }
-    #cmh-{{ section.id }}.cmh--stacked .cmh__btn { order: 8; }
     #cmh-{{ section.id }}.cmh--stacked .cmh__proof { order: 9; margin-top: 22px; }
     {%- endif -%}
     {%- if template.name == 'index' -%}#cmh-{{ section.id }}.cmh--stacked .cmh__mob img { width: 84%; margin: 0 auto; aspect-ratio: 398 / 400; object-position: 50% 72%; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%); }{%- endif %}
@@ -256,8 +256,8 @@
     .cmh__tile-price { font-size: clamp(1.375rem, 1.7vw, 1.625rem); }
     .cmh--twoline .cmh__title { font-size: clamp(3.75rem, 5vw, 5.75rem); }
     .cmh--twoline .cmh__title-main, .cmh--twoline .cmh__title-accent { white-space: nowrap; }
-    {%- if template.name == 'index' -%}#cmh-{{ section.id }}.cmh--twoline .cmh__title { font-size: clamp(3rem, 4.1vw, 4.5rem); }{%- endif %}
-    .cmh--twoline.cmh--bg .cmh__inner { min-height: 0; padding-top: {% if template.name == "index" %}calc(var(--header-group-height, 0px) + 56px){% else %}64px{% endif %}; padding-bottom: 64px; }
+    #cmh-{{ section.id }}.cmh--twoline .cmh__title { font-size: clamp(3rem, 4.1vw, 4.5rem); }
+    .cmh--twoline.cmh--bg .cmh__inner { min-height: 0; padding-top: {% if template.name == "index" %}calc(max(var(--header-group-height, 0px), 72px) + 48px){% else %}64px{% endif %}; padding-bottom: 64px; }
     .cmh--twoline .cmh__sub { font-size: clamp(1.0625rem, 1.35vw, 1.375rem); }
   }
   @media screen and (max-width: 360px) { .cmh__unit { min-width: 54px; } .cmh__card { gap: 10px; padding: 10px 12px; } .cmh__btn { min-width: 0; width: 100%; } }

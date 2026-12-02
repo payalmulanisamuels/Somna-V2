@@ -14,10 +14,38 @@
     "header_announcements_9jGBFp": {
       "type": "header-announcements",
       "blocks": {
-        "announcement_BxgCk9": {
+        "announcement_1": {
           "type": "_announcement",
           "settings": {
-            "text": "Subscribe & save 40% · from $23.95 a bag",
+            "text": "30-Night Money-Back Guarantee",
+            "link": "",
+            "font": "var(--font-body--family)",
+            "font_size": "0.875rem",
+            "weight": "700",
+            "letter_spacing": "normal",
+            "case": "uppercase",
+            "text_color": "#000000"
+          },
+          "blocks": {}
+        },
+        "announcement_2": {
+          "type": "_announcement",
+          "settings": {
+            "text": "Up to 40% off with Subscribe & Save",
+            "link": "",
+            "font": "var(--font-body--family)",
+            "font_size": "0.875rem",
+            "weight": "700",
+            "letter_spacing": "normal",
+            "case": "uppercase",
+            "text_color": "#000000"
+          },
+          "blocks": {}
+        },
+        "announcement_3": {
+          "type": "_announcement",
+          "settings": {
+            "text": "Free Gifts on 2+ bags",
             "link": "",
             "font": "var(--font-body--family)",
             "font_size": "0.875rem",
@@ -30,9 +58,11 @@
         }
       },
       "block_order": [
-        "announcement_BxgCk9"
+        "announcement_1",
+        "announcement_2",
+        "announcement_3"
       ],
-      "disabled": true,
+      "disabled": false,
       "name": "t:names.announcement_bar",
       "settings": {
         "display_style": "scroll",
