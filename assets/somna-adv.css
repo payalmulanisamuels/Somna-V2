@@ -33,3 +33,6 @@
 @media screen and (max-width: 749px) {
   .sadv__h1 { font-size: clamp(2rem, 9vw, 2.5rem); }
 }
+.sadv .sadv__h1, .sadv .sadv__h2, .sadv .sadv__h3 { color: inherit; -webkit-text-fill-color: currentColor; background: none; text-transform: none; }
+.sadv--dark, .sadv-card, .sadv-cta__box { color: #fff; }
+.sadv h1, .sadv h2 { color: inherit; }
