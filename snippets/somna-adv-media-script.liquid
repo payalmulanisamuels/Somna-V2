@@ -1,12 +1,26 @@
 <script>
   (function () {
     if (window.__sadvMedia) return; window.__sadvMedia = true;
+    function stopOthers(keep) {
+      document.querySelectorAll('[data-sadv-media].is-playing').forEach(function (c) {
+        if (c === keep) return;
+        var o = c.querySelector('video'); if (o) o.pause();
+        c.classList.remove('is-playing');
+      });
+    }
     document.addEventListener('click', function (e) {
       var btn = e.target.closest && e.target.closest('[data-sadv-media] .sadv-media__play');
       if (!btn) return;
       var card = btn.closest('[data-sadv-media]'); var v = card.querySelector('video');
       if (!v) return;
-      card.classList.add('is-playing'); v.controls = true; v.play();
+      stopOthers(card);
+      card.classList.add('is-playing');
+      v.controls = true; v.muted = false;
+      var p = v.play(); if (p && p.catch) p.catch(function () { v.muted = true; v.play(); });
     });
+    document.addEventListener('ended', function (e) {
+      var c = e.target.closest && e.target.closest('[data-sadv-media]');
+      if (c) { c.classList.remove('is-playing'); e.target.controls = false; }
+    }, true);
   })();
 </script>

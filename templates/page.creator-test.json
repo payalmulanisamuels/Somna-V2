@@ -39,7 +39,8 @@
       "settings": {
         "image": "shopify://shop_images/somna-v2-steps-model.png",
         "button_link": "shopify://pages/quiz",
-        "button2_link": "#watch"
+        "button2_link": "#watch",
+        "video": "shopify://files/videos/somna-how-to-use-tape-strip_890be868-ad48-4314-9f82-249d02539844.mp4"
       }
     },
     "testers": {
@@ -124,7 +125,8 @@
             "tag": "Gifted by SOMNA",
             "creator": "@creator",
             "caption": "Night 1: first time trying it",
-            "wide": false
+            "wide": false,
+            "video": "shopify://files/videos/SOMNA_Nasal_Testimonial_V5_4x5.mp4"
           }
         },
         "v2": {
@@ -133,7 +135,8 @@
             "tag": "Gifted by SOMNA",
             "creator": "@creator",
             "caption": "Night 3: \"Okay, I get it now\"",
-            "wide": false
+            "wide": false,
+            "video": "shopify://files/videos/SOMNA_Nasal_Testimonial_V6_4x5.mp4"
           }
         },
         "v3": {
@@ -142,7 +145,8 @@
             "tag": "Gifted by SOMNA",
             "creator": "@creator",
             "caption": "Night 7: the honest verdict",
-            "wide": false
+            "wide": false,
+            "video": "shopify://files/videos/SOMNA_Nasal_Testimonial_V7_4x5.mp4"
           }
         },
         "v4": {
@@ -151,7 +155,8 @@
             "tag": "Gifted by SOMNA",
             "creator": "@creator",
             "caption": "The couple test: one snores, one does not",
-            "wide": true
+            "wide": true,
+            "video": "shopify://files/videos/SOMNA_Nasal_Testimonial_V8_4x5.mp4"
           }
         },
         "v5": {
@@ -160,7 +165,8 @@
             "tag": "Gifted by SOMNA",
             "creator": "@creator",
             "caption": "How I put it on in under a minute",
-            "wide": true
+            "wide": true,
+            "video": "shopify://files/videos/0706(4)-1.mp4"
           }
         },
         "n1": {

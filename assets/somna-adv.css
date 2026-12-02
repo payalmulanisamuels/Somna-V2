@@ -36,3 +36,6 @@
 .sadv .sadv__h1, .sadv .sadv__h2, .sadv .sadv__h3 { color: inherit; -webkit-text-fill-color: currentColor; background: none; text-transform: none; }
 .sadv--dark, .sadv-card, .sadv-cta__box { color: #fff; }
 .sadv h1, .sadv h2 { color: inherit; }
+.sadv-media video { background: #0b0f1d; }
+.sadv-media.is-playing > video { z-index: 1; object-fit: contain; }
+.sadv-media.is-playing .sadv-media__tags { z-index: 2; pointer-events: none; }
