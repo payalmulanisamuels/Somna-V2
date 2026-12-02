@@ -18,6 +18,7 @@
         "bg_mobile": "shopify://shop_images/image_33.png",
         "mobile_layout": "below",
         "badge": "Cyber Monday Extended",
+        "kicker": "Missed it? *We've extended the sale.*",
         "heading": "Up to 50% off",
         "is_h1": true,
         "h1_seo_words": "Somna nasal strips and mouth tape",
@@ -26,7 +27,6 @@
         "title_suffix": "Off",
         "subheading_2": "A strip gently opens your nose, tape keeps your lips closed, so you breathe through your nose all night.",
         "badge_dot": true,
-        "kicker": "Missed it? *We've extended the sale.*",
         "subheading": "Small change, softer nights.",
         "small_line": "",
         "offer_1_tag": "",
@@ -44,7 +44,7 @@
         "end_at": "",
         "timer_label": "Time left in the Cyber Monday sale",
         "benefits": "Drug-free\n30-Night guarantee\n3 Free sleep guides",
-        "button_label": "Claim up to 65% off",
+        "button_label": "Shop the sale",
         "button_link": "shopify://products/nasal-strips",
         "trust_line": "",
         "show_proof": true,
@@ -99,9 +99,7 @@
         "animate": true,
         "roll": 8,
         "height": 140,
-        "height_mobile": 48,
-        "alt_products": [],
-        "alt_bottom_color": ""
+        "height_mobile": 48
       }
     },
     "steps": {
@@ -1848,9 +1846,7 @@
         "animate": true,
         "roll": 8,
         "height": 140,
-        "height_mobile": 48,
-        "alt_products": [],
-        "alt_bottom_color": ""
+        "height_mobile": 48
       }
     },
     "buy_box": {
@@ -2768,9 +2764,7 @@
         "animate": true,
         "roll": 8,
         "height": 140,
-        "height_mobile": 48,
-        "alt_products": [],
-        "alt_bottom_color": ""
+        "height_mobile": 48
       }
     },
     "reviews": {
@@ -2918,9 +2912,7 @@
         "animate": true,
         "roll": 8,
         "height": 140,
-        "height_mobile": 48,
-        "alt_products": [],
-        "alt_bottom_color": ""
+        "height_mobile": 48
       }
     },
     "guarantee": {
@@ -3087,9 +3079,7 @@
         "animate": true,
         "roll": 8,
         "height": 140,
-        "height_mobile": 48,
-        "alt_products": [],
-        "alt_bottom_color": ""
+        "height_mobile": 48
       }
     },
     "final_cta": {
@@ -3346,7 +3336,6 @@
         "strip",
         "button"
       ],
-      "disabled": true,
       "settings": {
         "content_direction": "column",
         "vertical_on_mobile": true,
@@ -3474,9 +3463,7 @@
         "animate": true,
         "roll": 8,
         "height": 140,
-        "height_mobile": 48,
-        "alt_products": [],
-        "alt_bottom_color": ""
+        "height_mobile": 48
       }
     }
   },
