@@ -197,7 +197,7 @@
   .cmh--stacked { background: var(--cmh-bg); }
   /* homepage (post-sale): smaller pouches photo on desktop, like the Figma banner */
   @media screen and (min-width: 990px) {
-    {%- if template.name == 'index' -%}
+    {%- if template.name == 'index' or s.title_style == 'two_line' -%}
     #cmh-{{ section.id }}.cmh--stacked .cmh__bg img { position: absolute; top: 50%; right: max(0px, calc((100% - 1760px) / 2 + clamp(32px, 5vw, 80px) - 24px)); width: auto; height: 80%; max-width: min(64%, 1060px); object-fit: cover; object-position: 70% 50%; transform: translateY(-46%); -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 24%, #000 94%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 20%, #000 84%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0%, #000 24%, #000 94%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 20%, #000 84%, transparent 100%); mask-composite: intersect; }
     #cmh-{{ section.id }}.cmh--stacked .cmh__bg::after { display: none; }
     {%- endif %}
