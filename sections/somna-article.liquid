@@ -1,0 +1,213 @@
+{%- doc -%}
+  Somna V2 — blog article ("Field Guide" design, Dec 2026).
+  Lavender hero (title, summary, author / read time / date, featured image) → wave → black "In 30 seconds"
+  card (article metafield custom.key_takeaways) → article body with a sticky shop card (article metafield
+  custom.featured_product, or the section's fallback product) → wave → "Keep reading" band with other
+  articles from the same blog → wave into the footer. Keeps the Article structured data.
+{%- enddoc -%}
+{%- render 'somna-shared-styles' -%}
+{%- liquid
+  assign s = section.settings
+  assign p = article.metafields.custom.featured_product.value | default: s.fallback_product
+  assign points = article.metafields.custom.key_takeaways.value
+  assign words = article.content | strip_html | split: ' ' | size
+  assign minutes = words | plus: 199 | divided_by: 200 | at_least: 1
+  assign lede = article.excerpt | strip_html | strip
+  assign others = 0
+  for a in blog.articles limit: 4
+    if a.id != article.id
+      assign others = others | plus: 1
+    endif
+  endfor
+  if p != blank
+    assign rating = p.metafields.reviews.rating.value.rating | round: 1
+    assign rcount = p.metafields.reviews.rating_count.value | default: p.metafields.reviews.rating_count
+  endif
+-%}
+<div class="sart" style="--sart-hero: {{ s.hero_color }}; --sart-body: {{ s.body_color }}; --sart-band: {{ s.band_color }}; --sart-accent: {{ s.accent_color }};">
+  <header class="sart-hero">
+    <div class="sart-hero__in{% if article.image == blank %} sart-hero__in--solo{% endif %}">
+      <div>
+        <nav class="sart-crumbs" aria-label="{{ 'accessibility.breadcrumbs' | t | default: 'Breadcrumb' }}">
+          <a href="{{ blog.url }}">{{ blog.title | escape }}</a>
+          {%- if article.tags.size > 0 -%}<span aria-hidden="true"> · </span><span>{{ article.tags.first | escape }}</span>{%- endif -%}
+        </nav>
+        <h1 class="sart-title">{{ article.title | escape }}</h1>
+        {%- if lede != blank -%}<p class="sart-lede">{{ lede }}</p>{%- endif -%}
+        <p class="sart-meta">
+          {%- if s.show_author and article.author != blank -%}<span>{{ article.author | escape }}</span>{%- endif -%}
+          <span>{{ s.read_time_label | replace: '[minutes]', minutes }}</span>
+          <span>{{ s.updated_label }} {{ article.published_at | default: article.created_at | date: '%b %Y' }}</span>
+        </p>
+      </div>
+      {%- if article.image != blank -%}
+        <div class="sart-hero__img">
+          {{ article.image | image_url: width: 1100 | image_tag: widths: '500, 800, 1100', sizes: '(min-width: 990px) 45vw, 100vw', loading: 'eager', fetchpriority: 'high', alt: article.image.alt | default: article.title }}
+        </div>
+      {%- endif -%}
+    </div>
+  </header>
+  {%- render 'somna-wave', top: s.hero_color, bottom: s.body_color, shape: s.wave_top -%}
+
+  <div class="sart-main">
+    {%- if points != blank -%}
+      <section class="sart-tldr" aria-label="{{ s.tldr_heading | escape }}">
+        <h2>{{ s.tldr_heading | escape }}</h2>
+        {%- for pt in points limit: 3 -%}
+          <p><b>{{ forloop.index | prepend: '0' }}</b>{{ pt | escape }}</p>
+        {%- endfor -%}
+      </section>
+    {%- endif -%}
+
+    <div class="sart-grid{% if p == blank %} sart-grid--solo{% endif %}">
+      <article class="sart-body">{{ article.content }}</article>
+      {%- if p != blank -%}
+        <aside class="sart-side" aria-label="{{ s.shop_eyebrow | escape }}">
+          <div class="sart-shop">
+            <a href="{{ p.url }}" tabindex="-1" aria-hidden="true">{{ p.featured_image | image_url: width: 640 | image_tag: loading: 'lazy', class: 'sart-shop__img', alt: '' }}</a>
+            <div class="sart-shop__in">
+              <p class="sart-shop__eyebrow">{{ s.shop_eyebrow | escape }}</p>
+              <p class="sart-shop__name"><a href="{{ p.url }}">{{ p.title | escape }}</a></p>
+              {%- if rating > 0 -%}
+                <p class="sart-shop__stars"><span aria-hidden="true">★★★★★</span> {{ rating }} ({{ rcount }} {{ s.reviews_label | escape }})</p>
+              {%- endif -%}
+              <p class="sart-shop__price">{% if p.price_varies %}{{ s.from_label | escape }} {% endif %}{{ p.price_min | money }}</p>
+              <a class="sart-btn" href="{{ p.url }}">{{ s.button_label | escape }}</a>
+              {%- if s.quiz_label != blank -%}<a class="sart-link" href="{{ s.quiz_link | default: '/pages/quiz' }}">{{ s.quiz_label | escape }}</a>{%- endif -%}
+            </div>
+          </div>
+        </aside>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- render 'somna-wave', top: s.body_color, bottom: s.band_color, shape: s.wave_band -%}
+  <section class="sart-next">
+    <p class="sart-next__eyebrow">{{ s.next_eyebrow | escape }}</p>
+    <h2 class="sart-next__title somna-accent">{{ s.next_heading }}</h2>
+    {%- if others > 0 -%}
+      <ul class="sart-next__list" role="list">
+        {%- assign shown = 0 -%}
+        {%- for a in blog.articles limit: 4 -%}
+          {%- if a.id != article.id and shown < 3 -%}
+            {%- assign shown = shown | plus: 1 -%}
+            <li><a href="{{ a.url }}">
+              {%- if a.image -%}{{ a.image | image_url: width: 600 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}
+              <span>{{ a.title | escape }}</span>
+            </a></li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    {%- else -%}
+      <a class="sart-btn sart-btn--light" href="{{ s.quiz_link | default: '/pages/quiz' }}">{{ s.next_empty_label | escape }}</a>
+    {%- endif -%}
+  </section>
+  {%- render 'somna-wave', top: s.band_color, bottom: s.footer_color, shape: s.wave_footer -%}
+</div>
+
+<script type="application/ld+json">
+  {{ article | structured_data }}
+</script>
+
+{% stylesheet %}
+  .sart{--sart-ink:#0b0b0f;color:var(--sart-ink);font-family:var(--font-body--family);background:var(--sart-body)}
+  .sart *{box-sizing:border-box}
+  .sart :is(h1,h2){font-family:var(--font-accent--family);font-weight:var(--font-accent--weight);text-transform:uppercase;letter-spacing:0;text-wrap:balance}
+  .sart-hero{background:var(--sart-hero);padding:64px 0 40px}
+  .sart-hero__in{max-width:1200px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+  .sart-hero__in--solo{grid-template-columns:minmax(0,820px)}
+  .sart-crumbs{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin:0 0 18px}
+  .sart-crumbs a{color:inherit;text-decoration:none}
+  .sart-crumbs a:hover{text-decoration:underline}
+  .sart-title{font-size:clamp(34px,4.4vw,64px);line-height:1.22;margin:0 0 22px}
+  .sart-lede{font-size:19px;line-height:1.55;margin:0 0 24px;max-width:48ch;text-wrap:pretty}
+  .sart-meta{display:flex;flex-wrap:wrap;gap:10px;font-size:14px;margin:0}
+  .sart-meta span{padding:6px 12px;border-radius:999px;border:1px solid currentColor}
+  .sart-hero__img img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:44px 44px 44px 160px;display:block}
+  .sart-tldr{max-width:1136px;margin:-30px auto 0;position:relative;z-index:1;background:var(--sart-ink);color:#f3feee;border-radius:32px;padding:30px 36px;display:grid;grid-template-columns:200px repeat(3,1fr);gap:28px;align-items:start}
+  .sart-tldr h2{font-size:20px;line-height:1.4;margin:0;color:var(--sart-accent)}
+  .sart-tldr p{margin:0;font-size:15px;line-height:1.5}
+  .sart-tldr b{display:block;font-family:var(--font-accent--family);font-weight:400;color:var(--sart-accent);font-size:28px;margin-bottom:6px}
+  .sart-grid{max-width:1200px;margin:0 auto;padding:40px 32px 100px;display:grid;grid-template-columns:minmax(0,700px) 320px;gap:72px;justify-content:center}
+  .sart-grid--solo{grid-template-columns:minmax(0,720px)}
+  .sart-body{font-size:18px;line-height:1.72}
+  .sart-body p{margin:0 0 20px;text-wrap:pretty}
+  .sart-body h2{font-size:clamp(22px,2.2vw,30px);line-height:1.38;margin:64px 0 18px}
+  .sart-body h2::before{content:"";display:block;width:56px;height:8px;border-radius:8px;background:var(--sart-hero);margin-bottom:16px}
+  .sart-body h3{font-size:20px;font-weight:700;margin:28px 0 8px;line-height:1.35;border-top:2px solid var(--sart-ink);padding-top:18px}
+  .sart-body ul{margin:0 0 24px;padding-left:22px}
+  .sart-body li p{margin:0 0 8px}
+  .sart-body ol{list-style:none;padding:0;margin:0 0 24px;counter-reset:sart-step;display:grid;gap:12px}
+  .sart-body ol li{counter-increment:sart-step;background:rgb(170 183 245/.22);border-radius:20px;padding:16px 18px 16px 72px;position:relative;min-height:72px}
+  .sart-body ol li::before{content:counter(sart-step);position:absolute;left:16px;top:14px;width:40px;height:40px;border-radius:50%;background:var(--sart-ink);color:var(--sart-accent);display:grid;place-items:center;font-family:var(--font-accent--family);font-size:18px}
+  .sart-body ol li p{margin:0;padding-top:7px}
+  .sart-body img{width:100%;height:auto;border-radius:28px;display:block;margin:12px 0}
+  .sart-body a{color:#2b4cc2;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+  .sart-body em{font-size:14px;opacity:.8}
+  .sart-side{position:sticky;top:110px;align-self:start}
+  .sart-shop{background:#fff;border:2px solid var(--sart-ink);box-shadow:8px 8px 0 var(--sart-ink);border-radius:28px;overflow:hidden}
+  .sart-shop__img{width:100%;height:auto;display:block;aspect-ratio:1;object-fit:cover}
+  .sart-shop__in{padding:22px 24px 26px}
+  .sart-shop__eyebrow{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin:0 0 6px;opacity:.8}
+  .sart-shop__name{font-family:var(--font-accent--family);font-size:22px;line-height:1.3;text-transform:uppercase;margin:0 0 6px}
+  .sart-shop__name a{color:inherit;text-decoration:none}
+  .sart-shop__stars{margin:0 0 4px;font-size:14px}
+  .sart-shop__stars span{color:#c98a00;letter-spacing:2px}
+  .sart-shop__price{margin:0 0 16px;font-weight:700}
+  .sart-btn{display:inline-flex;justify-content:center;align-items:center;min-height:50px;padding:0 26px;border-radius:999px;background:var(--sart-ink);color:#f3feee;font-weight:700;text-decoration:none;font-size:16px}
+  .sart-btn:hover{opacity:.88}
+  .sart-btn:focus-visible,.sart-link:focus-visible,.sart-next__list a:focus-visible{outline:2px solid #2b4cc2;outline-offset:3px}
+  .sart-btn--light{background:var(--sart-accent);color:var(--sart-ink)}
+  .sart-link{display:block;margin-top:12px;font-size:14px;font-weight:600;color:inherit}
+  .sart-next{background:var(--sart-band);color:#f3feee;text-align:center;padding:40px 24px 30px}
+  .sart-next__eyebrow{margin:0 0 10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--sart-accent)}
+  .sart-next__title{font-size:clamp(26px,3.2vw,44px);line-height:1.3;margin:0 0 24px;--somna-accent:var(--sart-accent)}
+  .sart-next__list{list-style:none;margin:0 auto;padding:0;max-width:1100px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;text-align:left}
+  .sart-next__list a{display:block;color:inherit;text-decoration:none;background:rgb(255 255 255/.06);border-radius:24px;overflow:hidden;height:100%}
+  .sart-next__list img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;display:block}
+  .sart-next__list span{display:block;padding:16px 18px 20px;font-weight:700;line-height:1.4}
+  @media (max-width:989px){
+    .sart-hero{padding:40px 0 24px}
+    .sart-hero__in{grid-template-columns:1fr;gap:28px;padding:0 20px}
+    .sart-tldr{grid-template-columns:1fr;margin:-20px 16px 0;padding:24px;gap:16px}
+    .sart-grid{grid-template-columns:1fr;gap:32px;padding:32px 20px 72px}
+    .sart-side{position:static}
+    .sart-body{font-size:17px}
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Somna article",
+  "settings": [
+    { "type": "header", "content": "Colours" },
+    { "type": "color", "id": "hero_color", "label": "Hero background", "default": "#aab7f5" },
+    { "type": "color", "id": "body_color", "label": "Article background", "default": "#f3feee" },
+    { "type": "color", "id": "band_color", "label": "Keep reading band", "default": "#0b0b0f" },
+    { "type": "color", "id": "footer_color", "label": "Colour below the last wave (footer)", "default": "#f3feee" },
+    { "type": "color", "id": "accent_color", "label": "Accent", "default": "#aab7f5" },
+    { "type": "header", "content": "Waves" },
+    { "type": "select", "id": "wave_top", "label": "Under the hero", "default": "soft-1", "options": [{"value":"soft-1","label":"Soft 1"},{"value":"soft-2","label":"Soft 2"},{"value":"drip-6","label":"Drip 6"},{"value":"drip-8","label":"Drip 8"},{"value":"drip-10","label":"Drip 10"},{"value":"drip-11","label":"Drip 11"}] },
+    { "type": "select", "id": "wave_band", "label": "Above Keep reading", "default": "drip-10", "options": [{"value":"soft-1","label":"Soft 1"},{"value":"soft-2","label":"Soft 2"},{"value":"drip-6","label":"Drip 6"},{"value":"drip-8","label":"Drip 8"},{"value":"drip-10","label":"Drip 10"},{"value":"drip-11","label":"Drip 11"}] },
+    { "type": "select", "id": "wave_footer", "label": "Into the footer", "default": "drip-11", "options": [{"value":"soft-1","label":"Soft 1"},{"value":"soft-2","label":"Soft 2"},{"value":"drip-6","label":"Drip 6"},{"value":"drip-8","label":"Drip 8"},{"value":"drip-10","label":"Drip 10"},{"value":"drip-11","label":"Drip 11"}] },
+    { "type": "header", "content": "Hero" },
+    { "type": "checkbox", "id": "show_author", "label": "Show author", "default": true },
+    { "type": "text", "id": "read_time_label", "label": "Read time", "default": "[minutes] min read", "info": "[minutes] is replaced automatically" },
+    { "type": "text", "id": "updated_label", "label": "Date label", "default": "Updated" },
+    { "type": "header", "content": "In 30 seconds card", "info": "Shows the article's 'In 30 seconds (key points)' field. Hidden when empty." },
+    { "type": "text", "id": "tldr_heading", "label": "Heading", "default": "In 30 seconds" },
+    { "type": "header", "content": "Shop card", "info": "Shows the article's 'Featured product' field, or the fallback below." },
+    { "type": "product", "id": "fallback_product", "label": "Fallback product" },
+    { "type": "text", "id": "shop_eyebrow", "label": "Eyebrow", "default": "Featured in this guide" },
+    { "type": "text", "id": "reviews_label", "label": "Reviews word", "default": "reviews" },
+    { "type": "text", "id": "from_label", "label": "Price prefix", "default": "From" },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Shop now" },
+    { "type": "text", "id": "quiz_label", "label": "Quiz link text", "default": "Not sure? Take the 60-sec quiz →" },
+    { "type": "url", "id": "quiz_link", "label": "Quiz link" },
+    { "type": "header", "content": "Keep reading" },
+    { "type": "text", "id": "next_eyebrow", "label": "Eyebrow", "default": "Keep reading" },
+    { "type": "inline_richtext", "id": "next_heading", "label": "Heading", "default": "More from the <em>Sleep Guide</em>", "info": "Italic words show in the accent colour." },
+    { "type": "text", "id": "next_empty_label", "label": "Button when there are no other articles yet", "default": "Take the 60-second sleep quiz" }
+  ]
+}
+{% endschema %}
