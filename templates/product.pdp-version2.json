@@ -724,6 +724,10 @@
         "sample_note": "Sample reviews (theme preview only — not shown on the live store)",
         "chip_active_color": "#aab8f5"
       }
+    },
+    "cart": {
+      "type": "pdpv2-cart",
+      "settings": {}
     }
   },
   "order": [
@@ -738,6 +742,7 @@
     "videos",
     "reviews",
     "ratings",
-    "faq"
+    "faq",
+    "cart"
   ]
 }

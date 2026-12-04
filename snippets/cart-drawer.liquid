@@ -62,7 +62,7 @@
       cart-summary-sticky="true"
     >
       <cart-drawer-component
-        {% if settings.auto_open_cart_drawer and template.name != 'cart' %}
+        {% if settings.auto_open_cart_drawer and template.name != 'cart' and template.suffix != 'pdp-version2' %}
           auto-open
         {% endif %}
       >

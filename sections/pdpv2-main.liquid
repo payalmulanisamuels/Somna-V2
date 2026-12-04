@@ -393,7 +393,11 @@
     async function add(btn) {
       const p = D.packs[S.pack]; const pl = planOf(p);
       btn.classList.add('is-loading'); btn.disabled = true; err.hidden = true;
-      try { await somnaAddToCart(btn, { id: p.id, quantity: 1, selling_plan: pl ? pl.id : null }); }
+      try {
+        await somnaAddToCart(btn, { id: p.id, quantity: 1, selling_plan: pl ? pl.id : null });
+        /* this page's own cart drawer (sections/pdpv2-cart.liquid) */
+        window.dispatchEvent(new CustomEvent('pv2:cart-open', { detail: { name: {{ product.title | json }} + ' · ' + p.name } }));
+      }
       catch (e) { err.textContent = e.message || L.error; err.hidden = false; }
       finally { btn.classList.remove('is-loading'); btn.disabled = !p.available; }
     }

@@ -1,0 +1,327 @@
+{%- comment -%}
+  Product page v2 — its own cart drawer (design: SOMNA PDP handoff, 06_cart-drawer). Used only on templates/product.pdp-version2.json;
+  the theme's cart drawer stays closed there (snippets/cart-drawer.liquid skips auto-open on this template) and the header
+  cart icon opens this one instead. Everything is read from the real cart (/cart.js) and changed through the Cart API.
+  - "added" bar, free-guides progress (same bag rule as the theme's cart progress bar: 2+ bags unlock the guides)
+  - lines: image, SOMNA + title, pack · nights (or delivery plan), quantity, price with the regular price struck through, Remove
+  - upsell: the product's "PDP – Pair it with" product (1st pack, one time), hidden once it is in the cart;
+    text from its PDP v2 – Upsell text, else the section's text
+  - subtotal, you save, Checkout, the store's express checkout buttons (Shop Pay), trust line
+{%- endcomment -%}
+{%- render 'pdpv2-head' -%}
+{%- liquid
+  assign s = section.settings
+  if product == blank
+    assign product = all_products[s.preview_product.handle]
+  endif
+  assign pair = product.metafields.custom.pdp_pair_product.value
+  assign once_factor = 100 | minus: settings.somna_once_discount
+-%}
+{%- capture vmap -%}
+  {%- comment -%} regular prices and v2 images for the products this page sells (cart.js has no compare-at price) {%- endcomment -%}
+  {
+  {%- assign first = true -%}
+  {%- for n in (1..2) -%}
+    {%- if forloop.index == 1 -%}{%- assign pp = product -%}{%- else -%}{%- assign pp = pair -%}{%- endif -%}
+    {%- if pp == blank -%}{%- continue -%}{%- endif -%}
+    {%- assign img = pp.metafields.custom.pdpv2_gallery.value | first | default: pp.featured_image -%}
+    {%- for v in pp.variants -%}
+      {%- assign was = v.compare_at_price | default: 0 -%}{%- if v.price > was -%}{%- assign was = v.price -%}{%- endif -%}
+      {%- unless first -%},{%- endunless -%}{%- assign first = false -%}
+      "{{ v.id }}": { "was": {{ was }}, "img": {% if img %}{{ img | image_url: width: 200 | json }}{% else %}null{% endif %} }
+    {%- endfor -%}
+  {%- endfor -%}
+  }
+{%- endcapture -%}
+{%- liquid
+  if pair != blank
+    assign up_v = pair.selected_or_first_available_variant
+    assign up_once = up_v.price | times: once_factor | divided_by: 100
+    if up_v.metafields.custom.pdpv2_once_price.value != blank
+      assign up_once = up_v.metafields.custom.pdpv2_once_price.value | times: 100 | round
+    endif
+    assign up_was = up_v.compare_at_price | default: 0
+    if up_v.price > up_was
+      assign up_was = up_v.price
+    endif
+    assign up_img = pair.metafields.custom.pdpv2_gallery.value | first | default: pair.featured_image
+    assign up_text = product.metafields.custom.pdpv2_upsell_text.value | default: s.upsell_text
+  endif
+-%}
+<div class="pv2 pv2c" id="pv2-cart" data-pv2-cart hidden>
+  <div class="pv2c__dim" data-close></div>
+  <aside class="pv2c__drawer" role="dialog" aria-modal="true" aria-labelledby="pv2c-title" tabindex="-1">
+    <div class="pv2c__hd">
+      <h2 id="pv2c-title">{{ s.title }}<span data-count></span></h2>
+      <button type="button" class="pv2c__x" data-close aria-label="{{ s.close_label | escape }}">×</button>
+    </div>
+    <div class="pv2c__added" data-added hidden>✓ <span data-added-text></span></div>
+    <div class="pv2c__body" data-body>
+      <div class="pv2c__gift" data-gift><b data-gift-text></b><div class="pv2c__bar"><i data-gift-bar></i></div></div>
+      <div class="pv2c__items" data-items></div>
+      {%- if pair != blank and up_v.available -%}
+        <div class="pv2c__up" data-upsell data-upsell-product="{{ pair.id }}" hidden>
+          {%- if s.upsell_label != blank -%}<span class="pv2c__lbl">{{ s.upsell_label }}</span>{%- endif -%}
+          {%- if up_img -%}{{ up_img | image_url: width: 200 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}
+          <div>
+            <h4>{{ s.upsell_heading | replace: '[title]', pair.title }}</h4>
+            {%- if up_text != blank -%}<p>{{ up_text }}</p>{%- endif -%}
+            <div class="pv2c__row"><div><span>{{ up_once | money }}</span>{% if up_was > up_once %}<s>{{ up_was | money }}</s>{% endif %}</div><button type="button" class="pv2c__add" data-upsell-add="{{ up_v.id }}">{{ s.upsell_button }}</button></div>
+          </div>
+        </div>
+      {%- endif -%}
+      <div class="pv2c__free" data-free hidden><span aria-hidden="true">📘</span><div>{{ s.free_title }}<small>{{ s.free_note }}</small></div><b>{{ s.free_label }}</b></div>
+      <p class="pv2c__empty" data-empty hidden>{{ s.empty_text }}</p>
+    </div>
+    <div class="pv2c__ft" data-ft>
+      <div class="pv2c__sum"><span>{{ s.subtotal_label }}</span><span data-subtotal></span></div>
+      <div class="pv2c__save" data-save-row hidden><span>{{ s.save_label }}</span><span data-save></span></div>
+      <form action="{{ routes.cart_url }}" method="post" class="pv2c__form" data-cart-form>
+        <button type="submit" name="checkout" class="pv2__btn pv2__btn--atc pv2c__co">{{ s.checkout_label }}</button>
+        {%- if s.show_express and additional_checkout_buttons -%}<div class="pv2c__express">{{ content_for_additional_checkout_buttons }}</div>{%- endif -%}
+      </form>
+      {%- if s.trust != blank -%}<div class="pv2c__trust">{{ s.trust | escape | replace: '|', '</span><span>' | prepend: '<span>' | append: '</span>' }}</div>{%- endif -%}
+    </div>
+  </aside>
+  <script type="application/json" data-pv2c-data>
+    {
+      "currency": {{ cart.currency.iso_code | json }},
+      "variants": {{ vmap | strip }},
+      "brand": {{ s.brand_prefix | json }},
+      "labels": {
+        "added": {{ s.added_text | json }}, "giftOn": {{ s.gift_on | json }}, "giftOff": {{ s.gift_off | json }},
+        "remove": {{ s.remove_label | json }}, "less": "Less", "more": "More", "nights": {{ s.nights_word | json }},
+        "error": {{ s.error_text | json }}
+      }
+    }
+  </script>
+</div>
+
+<script type="module">
+  import { somnaAddToCart, somnaMoney } from '{{ 'somna-cart.js' | asset_url }}';
+  import { CartLinesUpdateEvent } from '@shopify/events';
+  const root = document.getElementById('pv2-cart');
+  if (root && !root.dataset.ready) {
+    root.dataset.ready = '1';
+    document.body.appendChild(root); /* out of any section stacking context */
+    const D = JSON.parse(root.querySelector('[data-pv2c-data]').textContent);
+    const L = D.labels;
+    const $ = (s) => root.querySelector(s);
+    const money = (c) => somnaMoney(c, D.currency);
+    const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const rootUrl = (window.Shopify && Shopify.routes && Shopify.routes.root) || '/';
+    let lastFocus = null;
+
+    /* bag count per line, the same rule as snippets/cart-progressbar.liquid */
+    const bagsOf = (it) => {
+      const t = (it.product_title || '').toLowerCase();
+      if (/colou?r set|season bundle/.test(t)) return 99;
+      let n = 0;
+      for (const o of it.options_with_values || []) {
+        if (!/size|quantity|set|supply/i.test(o.name)) continue;
+        const v = o.value.toLowerCase(); const tok = v.split(' ')[0];
+        if (tok.includes('+')) n = tok.split('+').reduce((a, b) => a + (parseInt(b, 10) || 0), 0);
+        else if (/bag|set/.test(v)) n = parseInt(tok, 10) || 0;
+        else if (/night/.test(v)) n = Math.floor((parseInt(tok, 10) || 0) / 30);
+        break;
+      }
+      return n * it.quantity;
+    };
+    const variantLabel = (it) => {
+      const parts = [];
+      const v = it.variant_title && it.variant_title !== 'Default Title' ? it.variant_title : '';
+      if (v) parts.push(v);
+      const m = /^(\d+)\s*bags?$/i.exec(v);
+      if (m) parts.push(`${m[1] * 30} ${L.nights}`);
+      if (it.selling_plan_allocation) parts.push(it.selling_plan_allocation.selling_plan.name.split(',')[0]);
+      return parts.join(' · ');
+    };
+
+    function render(cart) {
+      const lines = cart.items.filter((it) => it.original_price > 0);
+      const count = lines.reduce((a, it) => a + it.quantity, 0);
+      $('[data-count]').textContent = `(${count})`;
+      const bags = lines.reduce((a, it) => a + bagsOf(it), 0);
+      const on = bags >= 2;
+      $('[data-gift-text]').innerHTML = on ? L.giftOn : L.giftOff;
+      $('[data-gift-bar]').style.width = on ? '100%' : bags === 1 ? '50%' : '8%';
+      $('[data-gift]').hidden = !count;
+      $('[data-free]').hidden = !on;
+      let was = 0;
+      $('[data-items]').innerHTML = lines.map((it) => {
+        const vm = D.variants[it.variant_id] || {};
+        const reg = (vm.was || it.original_price) * it.quantity;
+        was += Math.max(reg, it.final_line_price);
+        const img = vm.img || (it.image ? it.image.replace(/(\.[a-z]+)(\?|$)/i, '_200x$1$2') : '');
+        const name = (D.brand ? D.brand + ' ' : '') + it.product_title;
+        return `<div class="pv2c__item" data-key="${esc(it.key)}">
+          ${img ? `<img src="${esc(img)}" alt="" width="76" height="76" loading="lazy">` : '<span class="pv2c__noimg"></span>'}
+          <div><h3>${esc(name)}</h3><small>${esc(variantLabel(it))}</small>
+            <div class="pv2c__qty"><button type="button" data-q="-1" aria-label="${L.less}">−</button><span>${it.quantity}</span><button type="button" data-q="1" aria-label="${L.more}">+</button></div></div>
+          <div class="pv2c__pr">${money(it.final_line_price)}${reg > it.final_line_price ? `<s>${money(reg)}</s>` : ''}<button type="button" class="pv2c__rm" data-rm>${esc(L.remove)}</button></div>
+        </div>`;
+      }).join('');
+      const up = $('[data-upsell]');
+      if (up) up.hidden = !count || lines.some((it) => String(it.product_id) === up.dataset.upsellProduct);
+      $('[data-empty]').hidden = !!count;
+      $('[data-ft]').hidden = !count;
+      $('[data-subtotal]').textContent = money(cart.total_price);
+      const save = was - cart.total_price;
+      $('[data-save-row]').hidden = save <= 0;
+      $('[data-save]').textContent = money(save);
+    }
+
+    /* tell the theme (header cart count) the cart changed */
+    function notify(cart, action) {
+      const d = CartLinesUpdateEvent.createPromise();
+      root.dispatchEvent(new CartLinesUpdateEvent({ action, context: 'cart', lines: [], promise: d.promise }));
+      d.resolve({ cart: CartLinesUpdateEvent.createCartFromAjaxResponse(cart), detail: { items: cart.items, source: 'pv2-cart', sourceId: 'pv2-cart', itemCount: cart.item_count, didError: false } });
+    }
+    const getCart = () => fetch(`${rootUrl}cart.js`, { headers: { Accept: 'application/json' } }).then((r) => r.json());
+    async function change(key, quantity) {
+      root.classList.add('is-busy');
+      try {
+        const r = await fetch(`${rootUrl}cart/change.js`, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ id: key, quantity }) });
+        const cart = await r.json();
+        if (!r.ok || cart.status) throw new Error(cart.description || L.error);
+        $('[data-added]').hidden = true;
+        render(cart); notify(cart, 'update');
+      } catch (e) { alertMsg(e.message); }
+      finally { root.classList.remove('is-busy'); }
+    }
+    function alertMsg(m) { const a = $('[data-added]'); a.hidden = false; a.classList.add('is-error'); $('[data-added-text]').textContent = m || L.error; }
+
+    async function open(addedText) {
+      lastFocus = document.activeElement;
+      const cart = await getCart();
+      render(cart);
+      const a = $('[data-added]'); a.classList.remove('is-error');
+      a.hidden = !addedText; if (addedText) $('[data-added-text]').textContent = addedText;
+      root.hidden = false;
+      document.documentElement.classList.add('pv2c-open');
+      requestAnimationFrame(() => root.classList.add('is-open'));
+      $('.pv2c__drawer').focus();
+    }
+    function close() {
+      root.classList.remove('is-open');
+      document.documentElement.classList.remove('pv2c-open');
+      setTimeout(() => { root.hidden = true; }, 250);
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    root.addEventListener('click', (e) => {
+      const t = e.target;
+      if (t.closest('[data-close]')) return close();
+      const item = t.closest('[data-key]');
+      if (item && t.closest('[data-q]')) { const q = parseInt(item.querySelector('.pv2c__qty span').textContent, 10) + parseInt(t.closest('[data-q]').dataset.q, 10); return change(item.dataset.key, Math.max(0, q)); }
+      if (item && t.closest('[data-rm]')) return change(item.dataset.key, 0);
+      const add = t.closest('[data-upsell-add]');
+      if (add) {
+        add.disabled = true;
+        somnaAddToCart(add, { id: add.dataset.upsellAdd, quantity: 1 })
+          .then(async () => { await open(L.added.replace('[name]', {{ pair.title | default: '' | json }})); })
+          .catch((err) => alertMsg(err.message))
+          .finally(() => { add.disabled = false; });
+      }
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !root.hidden) close(); });
+
+    /* the product section asks to open it after adding; the header cart icon opens it too */
+    window.addEventListener('pv2:cart-open', (e) => open(e.detail && e.detail.name ? L.added.replace('[name]', e.detail.name) : ''));
+    document.addEventListener('click', (e) => {
+      const trig = e.target.closest('[data-testid="cart-drawer-trigger"], .header-actions__cart-icon, a[href$="/cart"]');
+      if (!trig || root.contains(trig)) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      open();
+    }, true);
+  }
+</script>
+
+{% stylesheet %}
+  html.pv2c-open, html.pv2c-open body, html.pv2c-open .page-wrapper { overflow: hidden; }
+  .pv2c { position: fixed; inset: 0; z-index: 2147483000; }
+  .pv2c__dim { position: absolute; inset: 0; background: rgb(12 16 51 / 0.55); opacity: 0; transition: opacity 0.25s; }
+  .pv2c__drawer { position: absolute; top: 0; right: 0; bottom: 0; width: min(420px, 92vw); background: #fff; display: flex; flex-direction: column; box-shadow: -12px 0 40px rgb(12 16 51 / 0.25); transform: translateX(100%); transition: transform 0.25s ease; outline: none; }
+  .pv2c.is-open .pv2c__dim { opacity: 1; }
+  .pv2c.is-open .pv2c__drawer { transform: none; }
+  .pv2c.is-busy .pv2c__body { opacity: 0.6; pointer-events: none; }
+  .pv2c__hd { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px; border-bottom: 1px solid var(--pv2-line); }
+  .pv2 .pv2c__hd h2 { font-size: 24px; letter-spacing: 0.01em; }
+  .pv2c__hd h2 span { font-family: var(--pv2-sans); font-size: 14px; font-weight: 700; color: var(--pv2-muted); margin-left: 6px; text-transform: none; }
+  .pv2c__x { width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--pv2-lav); font-size: 20px; line-height: 1; color: var(--pv2-navy); }
+  .pv2c__added { display: flex; align-items: center; gap: 8px; background: #e8f7ef; color: #11743f; font-size: 13.5px; font-weight: 700; padding: 10px 18px; }
+  .pv2c__added.is-error { background: #fdecea; color: #a1281a; }
+  .pv2c__body { flex: 1; overflow: auto; padding: 14px 18px 8px; display: flex; flex-direction: column; gap: 16px; transition: opacity 0.15s; }
+  .pv2c__gift { background: var(--pv2-lav2); border-radius: 12px; padding: 12px 14px; font-size: 13.5px; }
+  .pv2c__gift b { display: block; margin-bottom: 8px; font-weight: 700; }
+  .pv2c__bar { height: 8px; border-radius: 9px; background: #d9def5; overflow: hidden; }
+  .pv2c__bar i { display: block; height: 100%; width: 0; background: var(--pv2-blue); border-radius: 9px; transition: width 0.3s; }
+  .pv2c__items { display: flex; flex-direction: column; gap: 16px; }
+  .pv2c__item { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: 12px; align-items: start; }
+  .pv2c__item img, .pv2c__noimg { display: block; width: 76px; height: 76px; border-radius: 12px; object-fit: cover; background: var(--pv2-lav); }
+  .pv2 .pv2c__item h3 { font-family: var(--pv2-sans); text-transform: none; margin: 0; font-size: 15px; font-weight: 800; line-height: 1.25; letter-spacing: 0; }
+  .pv2c__item small { display: block; color: var(--pv2-muted); font-size: 12.5px; margin-top: 3px; }
+  .pv2c__qty { display: inline-flex; align-items: center; border: 1px solid var(--pv2-line); border-radius: 10px; margin-top: 8px; height: 32px; }
+  .pv2c__qty button { width: 30px; height: 30px; border: 0; background: none; font-size: 16px; color: var(--pv2-navy); }
+  .pv2c__qty span { width: 24px; text-align: center; font-size: 14px; font-weight: 700; }
+  .pv2c__pr { text-align: right; font-weight: 800; font-size: 15px; }
+  .pv2c__pr s { display: block; color: var(--pv2-muted); font-weight: 500; font-size: 12.5px; }
+  .pv2c__rm { display: block; margin: 10px 0 0 auto; padding: 0; border: 0; background: none; font-size: 12px; color: var(--pv2-muted); text-decoration: underline; }
+  .pv2c__free { display: flex; align-items: center; gap: 12px; font-size: 13.5px; padding: 10px 12px; border: 1px dashed #c9d1f5; border-radius: 12px; }
+  .pv2c__free > span { font-size: 22px; }
+  .pv2c__free div { flex: 1; }
+  .pv2c__free small { display: block; color: var(--pv2-muted); font-size: 12px; }
+  .pv2c__free b { color: var(--pv2-green); font-size: 13px; }
+  .pv2c__up { border: 2px solid var(--pv2-peri); border-radius: 14px; padding: 12px; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; position: relative; margin-top: 6px; }
+  .pv2c__lbl { position: absolute; top: -11px; left: 12px; background: var(--pv2-navy); color: #fff; font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; padding: 4px 9px; border-radius: 99px; }
+  .pv2c__up img { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; }
+  .pv2c__up h4 { margin: 2px 0 0; font-size: 14.5px; font-weight: 800; }
+  .pv2c__up p { margin: 3px 0 8px !important; font-size: 12.5px; color: var(--pv2-body); line-height: 1.4; }
+  .pv2c__row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .pv2c__row span { font-weight: 800; font-size: 14.5px; }
+  .pv2c__row s { color: var(--pv2-muted); font-weight: 500; font-size: 12px; margin-left: 4px; }
+  .pv2c__add { height: 34px; padding: 0 16px; border-radius: 10px; border: 0; background: var(--pv2-blue); color: #fff; font-weight: 800; font-size: 13px; }
+  .pv2c__add[disabled] { opacity: 0.6; }
+  .pv2c__empty { text-align: center; color: var(--pv2-muted); padding: 40px 0; }
+  .pv2c__ft { border-top: 1px solid var(--pv2-line); padding: 14px 18px 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 -6px 18px rgb(12 16 51 / 0.05); }
+  .pv2c__sum { display: flex; justify-content: space-between; font-size: 15px; font-weight: 800; }
+  .pv2c__save { display: flex; justify-content: space-between; font-size: 13px; color: var(--pv2-green); font-weight: 700; margin-top: -4px; }
+  .pv2c__form { display: flex; flex-direction: column; gap: 10px; margin: 0; }
+  .pv2c__co { height: 54px; font-size: 15.5px; }
+  .pv2c__express .additional-checkout-buttons, .pv2c__express [data-shopify-buttoncontainer] { display: flex; flex-direction: column; gap: 8px; }
+  .pv2c__express shopify-accelerated-checkout-cart { --shopify-accelerated-checkout-button-block-size: 48px; --shopify-accelerated-checkout-button-border-radius: 14px; }
+  .pv2c__trust { display: flex; justify-content: center; gap: 14px; font-size: 11.5px; color: var(--pv2-muted); font-weight: 600; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "PDP v2 cart drawer",
+  "settings": [
+    { "type": "paragraph", "content": "This page's own cart drawer. It opens after Add to cart and from the header cart icon. Upsell product: the product's PDP – Pair it with." },
+    { "type": "product", "id": "preview_product", "label": "Product (outside product pages)" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Your cart" },
+    { "type": "text", "id": "close_label", "label": "Close button (screen readers)", "default": "Close cart" },
+    { "type": "text", "id": "added_text", "label": "Added message", "default": "[name] added", "info": "[name] = product and pack" },
+    { "type": "text", "id": "gift_on", "label": "Gift bar when unlocked", "default": "🎁 You unlocked 3 free sleep guides" },
+    { "type": "text", "id": "gift_off", "label": "Gift bar before", "default": "🎁 Add 1 more bag to unlock 3 free sleep guides" },
+    { "type": "text", "id": "brand_prefix", "label": "Before product names", "default": "SOMNA" },
+    { "type": "text", "id": "nights_word", "label": "Nights word", "default": "nights" },
+    { "type": "text", "id": "remove_label", "label": "Remove", "default": "Remove" },
+    { "type": "text", "id": "upsell_label", "label": "Upsell badge", "default": "COMPLETE YOUR NIGHT" },
+    { "type": "text", "id": "upsell_heading", "label": "Upsell heading", "default": "Add SOMNA [title]" },
+    { "type": "text", "id": "upsell_text", "label": "Upsell text (fallback)", "default": "The strip opens your nose. The tape keeps your lips gently closed.", "info": "Used when the product has no PDP v2 – Upsell text." },
+    { "type": "text", "id": "upsell_button", "label": "Upsell button", "default": "+ Add" },
+    { "type": "text", "id": "free_title", "label": "Free gift row", "default": "3 free sleep guides" },
+    { "type": "text", "id": "free_note", "label": "Free gift note", "default": "Emailed on delivery" },
+    { "type": "text", "id": "free_label", "label": "Free label", "default": "FREE" },
+    { "type": "text", "id": "subtotal_label", "label": "Subtotal", "default": "Subtotal" },
+    { "type": "text", "id": "save_label", "label": "You save", "default": "You save" },
+    { "type": "text", "id": "checkout_label", "label": "Checkout button", "default": "Checkout" },
+    { "type": "checkbox", "id": "show_express", "label": "Show Shop Pay / express checkout", "default": true },
+    { "type": "text", "id": "trust", "label": "Trust line", "default": "🛡️ 30-night guarantee|🔒 Secure checkout", "info": "Use | between items." },
+    { "type": "text", "id": "empty_text", "label": "Empty cart", "default": "Your cart is empty." },
+    { "type": "text", "id": "error_text", "label": "Error", "default": "Something went wrong. Please try again." }
+  ],
+  "presets": [{ "name": "PDP v2 cart drawer" }]
+}
+{% endschema %}
