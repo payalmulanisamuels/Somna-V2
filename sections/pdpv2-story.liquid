@@ -127,7 +127,30 @@
       {%- if src == 'settings' and icons.size > 0 -%}
         <div class="pv2-icons">{%- for block in icons -%}<div {{ block.shopify_attributes }}><span aria-hidden="true">{{ block.settings.icon }}</span>{{ block.settings.text }}</div>{%- endfor -%}</div>
       {%- endif -%}
-      {%- if stats.size > 0 -%}
+      {%- if src == 'v2' and s.list_style == 'none' and pills.size > 0 -%}
+        <div class="pv2-stats">
+          {%- for t in pills -%}
+            {%- liquid
+              assign parts = t | split: '|'
+              assign val = parts.first | strip
+              assign lbl = parts.last | strip
+              if parts.size < 2
+                assign lbl = ''
+              endif
+              if rd[0] != blank
+                assign rstar = rd[0] | append: '★'
+                assign val = val | replace: '[rating]', rstar
+              endif
+              assign val = val | replace: '[count]', rd[1]
+              if rd[2] != blank
+                assign rpos = rd[2] | append: '%'
+                assign val = val | replace: '[positive]', rpos
+              endif
+            -%}
+            {%- unless val contains '[' -%}<div class="pv2-stat"><b>{{ val }}</b><small>{{ lbl }}</small></div>{%- endunless -%}
+          {%- endfor -%}
+        </div>
+      {%- elsif stats.size > 0 -%}
         <div class="pv2-stats">
           {%- for block in stats -%}
             {%- liquid
@@ -169,7 +192,7 @@
   "name": "PDP v2 story",
   "settings": [
     { "type": "select", "id": "source", "label": "Content from the product", "options": [{ "value": "problem", "label": "Sound familiar" }, { "value": "fix", "label": "The fix" }, { "value": "hope", "label": "Imagine tomorrow" }, { "value": "none", "label": "None (use the fields below)" }], "default": "none", "info": "Sound familiar: PDP v2 – Sound familiar, else PDP – Problem section. The fix: PDP v2 – The fix, else the fix half of PDP – Problem section. Imagine tomorrow: PDP v2 – Imagine tomorrow. The fields below are the fallback." },
-    { "type": "select", "id": "list_style", "label": "Product list shows as", "options": [{ "value": "chips", "label": "Chips" }, { "value": "tiles", "label": "Icon tiles" }, { "value": "none", "label": "Hidden" }], "default": "chips" },
+    { "type": "select", "id": "list_style", "label": "Product list shows as", "options": [{ "value": "chips", "label": "Chips" }, { "value": "tiles", "label": "Icon tiles" }, { "value": "none", "label": "Hidden (pills = stats)" }], "default": "chips", "info": "With Hidden, the PDP v2 section's pills become the stats: value | label, e.g. [rating] | average rating. [rating], [count], [positive] = real Judge.me numbers." },
     { "type": "select", "id": "bg", "label": "Background", "options": [{ "value": "white", "label": "White" }, { "value": "lav", "label": "Lavender" }, { "value": "navy", "label": "Navy" }], "default": "white" },
     { "type": "select", "id": "image_side", "label": "Image on desktop", "options": [{ "value": "right", "label": "Right" }, { "value": "left", "label": "Left" }], "default": "right" },
     { "type": "checkbox", "id": "mobile_media_first", "label": "Image first on mobile", "default": false },

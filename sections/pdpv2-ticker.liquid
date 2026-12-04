@@ -17,12 +17,33 @@
   assign rating = rd[0]
   assign count = rd[1]
 -%}
+{%- liquid
+  # items: the product's PDP v2 – Top bar items / Marquee items, else this section's item blocks
+  case s.product_list
+    when 'ticker'
+      assign plist = product.metafields.custom.pdpv2_ticker.value
+    when 'marquee'
+      assign plist = product.metafields.custom.pdpv2_marquee.value
+    else
+      assign plist = nil
+  endcase
+-%}
 {%- capture items -%}
+  {%- if plist.size > 0 -%}
+  {%- for t0 in plist -%}
+    {%- assign t = t0 | replace: '[rating]', rating | replace: '[count]', count -%}
+    {%- assign stars = false -%}
+    {%- if t contains '[stars]' -%}{%- assign stars = true -%}{%- assign t = t | remove: '[stars]' | strip -%}{%- endif -%}
+    {%- if t contains '[rating]' or t contains '[count]' or t == blank -%}{%- continue -%}{%- endif -%}
+    <span class="pv2-track__item">{% if stars %}<span class="pv2__stars" aria-hidden="true">★★★★★</span>{% endif %}{{ t }}</span>
+  {%- endfor -%}
+  {%- else -%}
   {%- for block in section.blocks -%}
     {%- assign t = block.settings.text | replace: '[rating]', rating | replace: '[count]', count -%}
     {%- if t contains '[rating]' or t contains '[count]' or t == blank -%}{%- continue -%}{%- endif -%}
     <span class="pv2-track__item" {{ block.shopify_attributes }}>{% if block.settings.stars %}<span class="pv2__stars" aria-hidden="true">★★★★★</span>{% endif %}{{ t }}</span>
   {%- endfor -%}
+  {%- endif -%}
 {%- endcapture -%}
 <div class="pv2 {% if s.style == 'marquee' %}pv2-marquee{% else %}pv2-ticker{% endif %}{% if s.style == 'ticker' and s.top %} pv2-ticker--top{% endif %}" id="pv2-ticker-{{ section.id }}" style="--pv2-speed: {{ s.speed }}s;">
   <div class="pv2-track">{{ items }}{{ items | replace: 'class="pv2-track__item"', 'class="pv2-track__item" aria-hidden="true"' }}</div>
@@ -52,6 +73,7 @@
 {
   "name": "PDP v2 ticker / marquee",
   "settings": [
+    { "type": "select", "id": "product_list", "label": "Items from the product", "options": [{ "value": "ticker", "label": "PDP v2 – Top bar items" }, { "value": "marquee", "label": "PDP v2 – Marquee items" }, { "value": "none", "label": "None (use the item blocks)" }], "default": "none", "info": "The item blocks are used when the product has no items." },
     { "type": "select", "id": "style", "label": "Style", "options": [{ "value": "ticker", "label": "Ticker (navy, small)" }, { "value": "marquee", "label": "Marquee (periwinkle, big)" }], "default": "ticker" },
     { "type": "checkbox", "id": "top", "label": "Show at the very top, instead of the store announcement bar", "default": false, "info": "Ticker style only. Hides the store announcement bar on pages using this template." },
     { "type": "color", "id": "top_bg", "label": "Top bar background", "default": "#afbdf8" },

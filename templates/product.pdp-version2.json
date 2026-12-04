@@ -53,7 +53,8 @@
         "preview_product": "",
         "top": true,
         "top_bg": "#afbdf8",
-        "top_color": "#000000"
+        "top_color": "#000000",
+        "product_list": "ticker"
       }
     },
     "main": {
@@ -238,7 +239,8 @@
       "settings": {
         "style": "marquee",
         "speed": 30,
-        "preview_product": ""
+        "preview_product": "",
+        "product_list": "marquee"
       }
     },
     "problem": {

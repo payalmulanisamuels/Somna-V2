@@ -20,7 +20,11 @@
   assign rd = rd | strip | split: '|'
   assign rating = rd[0]
   assign rcount = rd[1]
-  assign images = product.media | where: 'media_type', 'image'
+  # gallery: PDP v2 – Gallery (Files), else the product's own photos
+  assign images = product.metafields.custom.pdpv2_gallery.value
+  if images == blank or images.size == 0
+    assign images = product.media | where: 'media_type', 'image'
+  endif
   assign default_index = s.default_position | minus: 1
   assign current = product.variants[default_index] | default: product.selected_or_first_available_variant
   if product.selected_variant
@@ -262,7 +266,7 @@
             "id": {{ v.id }}, "available": {{ v.available }}, "price": {{ v_once }}, "compare": {{ v_was }},
             "name": {{ s[k_name] | default: v.title | json }}, "note": {{ s[k_note] | json }}, "nights": {{ s[k_nights] | default: 0 }},
             "both": {{ s[k_both] | default: false }}, "gift": {{ s[k_gift] | json }},
-            "media": {{ v.featured_media.id | default: 0 }},
+            "media": {{ v.metafields.custom.pdpv2_image.value.id | default: v.featured_media.id | default: 0 }},
             "plans": [
               {%- for a in v.selling_plan_allocations -%}
                 {%- assign first_price = a.price | minus: fb | at_least: 0 -%}
