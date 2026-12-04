@@ -31,9 +31,10 @@
   <style>
     /* this strip takes the place of the store announcement bar on this page */
     body:has(.pv2-ticker--top) [id*="__header_announcements"] { display: none !important; }
-    .pv2-ticker.pv2-ticker--top { height: auto; padding: 8px 0; background: {{ s.top_bg }}; color: {{ s.top_color }}; }
-    .pv2-ticker--top .pv2-track__item { padding: 0 32px; font-size: 0.875rem; font-weight: 700; letter-spacing: normal; text-transform: uppercase; }
-    .pv2-ticker--top .pv2__stars { color: inherit; }
+    /* higher specificity: pdpv2.css is linked again by later sections */
+    .pv2.pv2-ticker.pv2-ticker--top { height: auto; min-height: 0; padding: {{ s.top_padding }}px 0; background: {{ s.top_bg }}; color: {{ s.top_color }}; }
+    .pv2.pv2-ticker--top .pv2-track__item { padding: 0 32px; font-size: 0.875rem; font-weight: 700; line-height: 1.4; letter-spacing: normal; text-transform: uppercase; }
+    .pv2.pv2-ticker--top .pv2__stars { color: inherit; }
   </style>
   <script>
     (function () {
@@ -55,6 +56,7 @@
     { "type": "checkbox", "id": "top", "label": "Show at the very top, instead of the store announcement bar", "default": false, "info": "Ticker style only. Hides the store announcement bar on pages using this template." },
     { "type": "color", "id": "top_bg", "label": "Top bar background", "default": "#afbdf8" },
     { "type": "color", "id": "top_color", "label": "Top bar text", "default": "#000000" },
+    { "type": "range", "id": "top_padding", "label": "Top bar space above and below", "min": 4, "max": 20, "step": 1, "unit": "px", "default": 10 },
     { "type": "range", "id": "speed", "label": "Loop time", "min": 10, "max": 80, "step": 5, "unit": "s", "default": 30 },
     { "type": "product", "id": "preview_product", "label": "Product for review numbers (outside product pages)" },
     { "type": "paragraph", "content": "Use [rating] and [count] in a text to show the product's real Judge.me numbers. Items with no reviews to show are hidden." }
