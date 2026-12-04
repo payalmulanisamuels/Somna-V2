@@ -15,6 +15,10 @@
     assign product = all_products[s.preview_product.handle]
   endif
   assign pair = product.metafields.custom.pdp_pair_product.value
+  # PDP v2 – No cart upsell: hide the pair product in the drawer for this product
+  if product.metafields.custom.pdpv2_no_upsell.value == true
+    assign pair = blank
+  endif
   assign once_factor = 100 | minus: settings.somna_once_discount
 -%}
 {%- capture vmap -%}

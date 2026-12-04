@@ -26,9 +26,42 @@
     assign images = product.media | where: 'media_type', 'image'
   endif
   assign default_index = s.default_position | minus: 1
-  assign current = product.variants[default_index] | default: product.selected_or_first_available_variant
+  # packs: PDP v2 – Packs (variant + lines for each pack), else the product's first 3 variants and the section's pack lines
+  assign packs_mf = product.metafields.custom.pdpv2_packs.value
+  assign use_mf = false
+  if packs_mf != blank and packs_mf.size > 0
+    assign use_mf = true
+  endif
+  assign pack_ids = ''
+  if use_mf
+    for pk in packs_mf
+      assign pack_ids = pack_ids | append: pk.variant | append: ','
+    endfor
+    if product.metafields.custom.pdpv2_default_pack.value != blank
+      assign default_index = product.metafields.custom.pdpv2_default_pack.value | minus: 1
+    endif
+  else
+    for v in product.variants limit: 3
+      assign pack_ids = pack_ids | append: v.id | append: ','
+    endfor
+  endif
+  assign pack_ids = pack_ids | split: ','
+  if default_index >= pack_ids.size
+    assign default_index = pack_ids.size | minus: 1
+  endif
+  assign start_id = pack_ids[default_index]
+  assign current = product.selected_or_first_available_variant
+  for v in product.variants
+    assign vid = v.id | append: ''
+    if vid == start_id
+      assign current = v
+    endif
+  endfor
   if product.selected_variant
-    assign current = product.selected_variant
+    assign sel_id = product.selected_variant.id | append: ''
+    if pack_ids contains sel_id
+      assign current = product.selected_variant
+    endif
   endif
   assign perk_blocks = section.blocks | where: 'type', 'perk'
   assign trust_blocks = section.blocks | where: 'type', 'trust'
@@ -132,21 +165,37 @@
 
         <div class="pv2-buy__packs" role="radiogroup" aria-label="{{ s.pack_label | escape }}">
           {%- if s.pack_label != blank -%}<div class="pv2-buy__packs-label">{{ s.pack_label }}</div>{%- endif -%}
-          {%- for v in product.variants limit: 3 -%}
+          {%- for pid in pack_ids -%}
             {%- liquid
               assign n = forloop.index
+              assign v = nil
+              for vv in product.variants
+                assign vid = vv.id | append: ''
+                if vid == pid
+                  assign v = vv
+                endif
+              endfor
               assign k_name = 'pack_name_' | append: n
               assign k_sub = 'pack_sub_' | append: n
               assign k_tag = 'pack_tag_' | append: n
+              assign p_name = s[k_name]
+              assign p_sub = s[k_sub]
+              assign p_tag = s[k_tag]
+              if use_mf
+                assign pk = packs_mf[forloop.index0]
+                assign p_name = pk.name
+                assign p_sub = pk.sub
+                assign p_tag = pk.tag
+              endif
               assign on = false
               if v.id == current.id
                 assign on = true
               endif
             -%}
             <button type="button" class="pv2-pack{% if on %} is-on{% endif %}" role="radio" aria-checked="{{ on }}" data-pack="{{ forloop.index0 }}"{% unless v.available %} disabled{% endunless %}>
-              {%- if s[k_tag] != blank -%}<span class="pv2-pack__tag">{{ s[k_tag] }}</span>{%- endif -%}
+              {%- if p_tag != blank -%}<span class="pv2-pack__tag">{{ p_tag }}</span>{%- endif -%}
               <span class="pv2-pack__radio"></span>
-              <span class="pv2-pack__body"><span class="pv2-pack__name">{{ s[k_name] | default: v.title }}</span>{% if s[k_sub] != blank %}<span class="pv2-pack__sub">{{ s[k_sub] }}</span>{% endif %}{% unless v.available %}<span class="pv2-pack__sub">Sold out</span>{% endunless %}</span>
+              <span class="pv2-pack__body"><span class="pv2-pack__name">{{ p_name | default: v.title }}</span>{% if p_sub != blank %}<span class="pv2-pack__sub">{{ p_sub }}</span>{% endif %}{% unless v.available %}<span class="pv2-pack__sub">Sold out</span>{% endunless %}</span>
               {%- liquid
                 assign v_once = v.price | times: once_factor | divided_by: 100
                 if v.metafields.custom.pdpv2_once_price.value != blank
@@ -233,14 +282,34 @@
     {
       "currency": {{ cart.currency.iso_code | json }},
       "packs": [
-        {%- for v in product.variants limit: 3 -%}
+        {%- for pid in pack_ids -%}
           {%- liquid
             assign n = forloop.index
+            assign v = nil
+            for vv in product.variants
+              assign vid = vv.id | append: ''
+              if vid == pid
+                assign v = vv
+              endif
+            endfor
             assign k_name = 'pack_name_' | append: n
             assign k_note = 'pack_note_' | append: n
             assign k_nights = 'pack_nights_' | append: n
             assign k_both = 'pack_both_' | append: n
             assign k_gift = 'pack_gift_' | append: n
+            assign p_name = s[k_name]
+            assign p_note = s[k_note]
+            assign p_nights = s[k_nights] | default: 0
+            assign p_both = s[k_both] | default: false
+            assign p_gift = s[k_gift]
+            if use_mf
+              assign pk = packs_mf[forloop.index0]
+              assign p_name = pk.name
+              assign p_note = pk.note
+              assign p_nights = pk.nights | default: 0
+              assign p_both = pk.both | default: false
+              assign p_gift = pk.gift
+            endif
           -%}
           {%- liquid
             assign v_once = v.price | times: once_factor | divided_by: 100
@@ -264,8 +333,8 @@
           -%}
           {
             "id": {{ v.id }}, "available": {{ v.available }}, "price": {{ v_once }}, "compare": {{ v_was }},
-            "name": {{ s[k_name] | default: v.title | json }}, "note": {{ s[k_note] | json }}, "nights": {{ s[k_nights] | default: 0 }},
-            "both": {{ s[k_both] | default: false }}, "gift": {{ s[k_gift] | json }},
+            "name": {{ p_name | default: v.title | json }}, "note": {{ p_note | json }}, "nights": {{ p_nights }},
+            "both": {{ p_both }}, "gift": {{ p_gift | json }},
             "media": {{ v.metafields.custom.pdpv2_image.value.id | default: v.featured_media.id | default: 0 }},
             "plans": [
               {%- for a in v.selling_plan_allocations -%}
@@ -276,7 +345,7 @@
           }{% unless forloop.last %},{% endunless %}
         {%- endfor -%}
       ],
-      "start": {{ default_index | at_least: 0 }},
+      "start": {{ default_index | at_least: 0 }}, "startId": {{ current.id }},
       "labels": {
         "save": {{ s.save_label | json }}, "perNight": {{ s.per_night_label | json }}, "perNightBoth": {{ s.per_night_both_label | json }},
         "ships": {{ s.ships_label | json }}, "subTitle": {{ s.sub_title | json }}, "subText": {{ s.sub_text | json }},
