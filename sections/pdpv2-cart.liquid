@@ -32,7 +32,21 @@
     {%- for v in pp.variants -%}
       {%- assign was = v.compare_at_price | default: 0 -%}{%- if v.price > was -%}{%- assign was = v.price -%}{%- endif -%}
       {%- unless first -%},{%- endunless -%}{%- assign first = false -%}
-      "{{ v.id }}": { "was": {{ was }}, "img": {% if img %}{{ img | image_url: width: 200 | json }}{% else %}null{% endif %} }
+      {%- liquid
+        # pack line from PDP v2 – Packs, e.g. "2 Sets · 60 nights"
+        assign lbl = ''
+        assign vid = v.id | append: ''
+        for pk in pp.metafields.custom.pdpv2_packs.value
+          assign pkv = pk.variant | append: ''
+          if pkv == vid
+            assign lbl = pk.name
+            if pk.nights > 0
+              assign lbl = lbl | append: ' · ' | append: pk.nights | append: ' ' | append: s.nights_word
+            endif
+          endif
+        endfor
+      -%}
+      "{{ v.id }}": { "was": {{ was }}, "img": {% if img %}{{ img | image_url: width: 200 | json }}{% else %}null{% endif %}, "label": {{ lbl | json }} }
     {%- endfor -%}
   {%- endfor -%}
   }
@@ -133,6 +147,12 @@
     };
     const variantLabel = (it) => {
       const parts = [];
+      const pk = (D.variants[it.variant_id] || {}).label;
+      if (pk) {
+        parts.push(pk);
+        if (it.selling_plan_allocation) parts.push(it.selling_plan_allocation.selling_plan.name.split(',')[0]);
+        return parts.join(' · ');
+      }
       const v = it.variant_title && it.variant_title !== 'Default Title' ? it.variant_title : '';
       if (v) parts.push(v);
       const m = /^(\d+)\s*bags?$/i.exec(v);
