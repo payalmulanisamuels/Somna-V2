@@ -1,0 +1,61 @@
+{%- comment -%} Product page v2: social proof — review collage + heading with accent + photo + button (sits under "Imagine tomorrow"). {%- endcomment -%}
+{%- render 'pdpv2-head' -%}
+{%- assign s = section.settings -%}
+<section class="pv2 pv2-social pv2-story--{{ s.bg }}">
+  <div class="pv2__wrap pv2-social__grid">
+    <div class="pv2-social__collage">
+      {%- if s.collage != blank -%}
+        {{ s.collage | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 900px) 620px, 100vw', widths: '600, 900, 1200, 1400', alt: s.collage.alt | default: s.collage_alt | escape }}
+      {%- elsif s.collage_asset != blank -%}
+        <img src="{{ s.collage_asset | asset_url }}" alt="{{ s.collage_alt | escape }}" loading="lazy" width="1400" height="1400">
+      {%- endif -%}
+    </div>
+    <div class="pv2-social__text">
+      <h2>{{ s.heading }}{% if s.heading_accent != blank %} <span>{{ s.heading_accent }}</span>{% endif %}</h2>
+      <div class="pv2-social__photo">
+        {%- if s.photo != blank -%}
+          {{ s.photo | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 900px) 520px, 100vw', widths: '450, 700, 900', alt: s.photo.alt | default: s.photo_alt | escape }}
+        {%- elsif s.photo_asset != blank -%}
+          <img src="{{ s.photo_asset | asset_url }}" alt="{{ s.photo_alt | escape }}" loading="lazy" width="734" height="994">
+        {%- endif -%}
+      </div>
+      {%- if s.button_label != blank -%}<a class="pv2__btn pv2__btn--atc" href="{{ s.button_link | default: '#buy' }}">{{ s.button_label }}</a>{%- endif -%}
+    </div>
+  </div>
+</section>
+{% stylesheet %}
+  .pv2-social { padding: 0 0 48px; }
+  .pv2-social__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: center; }
+  .pv2-social__grid > * { min-width: 0; }
+  .pv2-social__collage img { width: 100%; height: auto; border-radius: 20px; }
+  .pv2-social__text { display: flex; flex-direction: column; gap: 16px; }
+  .pv2 .pv2-social__text h2 { font-family: var(--pv2-sans); font-weight: 800; text-transform: none; font-size: 30px; line-height: 1.15; letter-spacing: -0.01em; }
+  .pv2-social__text h2 span { color: var(--pv2-blue); -webkit-text-fill-color: var(--pv2-blue); }
+  .pv2-social__photo { border-radius: 20px; overflow: hidden; aspect-ratio: 1 / 1; }
+  .pv2-social__photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
+  .pv2-social__text .pv2__btn { max-width: 360px; }
+  @media (min-width: 900px) {
+    .pv2-social { padding: 0 0 80px; }
+    .pv2-social__grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 56px; }
+    .pv2 .pv2-social__text h2 { font-size: 40px; }
+  }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "PDP v2 social proof",
+  "settings": [
+    { "type": "select", "id": "bg", "label": "Background", "options": [{ "value": "white", "label": "White" }, { "value": "lav", "label": "Lavender" }], "default": "white" },
+    { "type": "image_picker", "id": "collage", "label": "Review collage" },
+    { "type": "text", "id": "collage_asset", "label": "Theme collage file (used when no image is chosen)" },
+    { "type": "text", "id": "collage_alt", "label": "Collage description", "default": "Collage of SOMNA customer reviews" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Everybody’s sleeping better with" },
+    { "type": "text", "id": "heading_accent", "label": "Heading accent", "default": "SOMNA Nasal Strips" },
+    { "type": "image_picker", "id": "photo", "label": "Photo" },
+    { "type": "text", "id": "photo_asset", "label": "Theme photo file (used when no image is chosen)" },
+    { "type": "text", "id": "photo_alt", "label": "Photo description", "default": "Man waking up rested with a SOMNA nasal strip" },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Shop now" },
+    { "type": "url", "id": "button_link", "label": "Button link", "info": "Empty = scroll up to the buy box." }
+  ],
+  "presets": [{ "name": "PDP v2 social proof" }]
+}
+{% endschema %}

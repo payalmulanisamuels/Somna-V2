@@ -1,0 +1,27 @@
+{%- comment -%}
+  Real review numbers for the product page v2: Judge.me first, then Shopify's reviews.rating / rating_count.
+  Sets nothing; prints "rating|count|positive%" (positive = 4 and 5 star share from the Judge.me histogram, blank if unknown).
+{%- endcomment -%}
+{%- liquid
+  assign jm = product.metafields.judgeme.review_widget_data.value
+  assign r = 0
+  assign c = 0
+  assign pos = ''
+  if jm and jm.number_of_reviews > 0
+    assign c = jm.number_of_reviews | plus: 0
+    assign r = jm.average_rating | times: 1.0
+    assign good = 0
+    for h in jm.histogram
+      if h.rating >= 4
+        assign good = good | plus: h.frequency
+      endif
+    endfor
+    if c > 0
+      assign pos = good | times: 100.0 | divided_by: c | round
+    endif
+  elsif product.metafields.reviews.rating_count != blank
+    assign c = product.metafields.reviews.rating_count.value | plus: 0
+    assign r = product.metafields.reviews.rating.value.rating | times: 1.0
+  endif
+-%}
+{%- if c > 0 -%}{{ r | round: 1 }}|{{ c }}|{{ pos }}{%- endif -%}

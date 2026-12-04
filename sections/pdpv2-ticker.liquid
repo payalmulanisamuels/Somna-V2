@@ -1,0 +1,47 @@
+{%- comment -%}
+  Product page v2: scrolling strip. Style "ticker" (navy, small) or "marquee" (periwinkle, big display type).
+  In the text, [rating] and [count] become the product's real review numbers (Judge.me).
+{%- endcomment -%}
+{%- render 'pdpv2-head' -%}
+{%- liquid
+  assign s = section.settings
+  if product == blank
+    assign product = all_products[s.preview_product.handle]
+  endif
+  capture rd
+    if product != blank
+      render 'pdpv2-reviews-data', product: product
+    endif
+  endcapture
+  assign rd = rd | strip | split: '|'
+  assign rating = rd[0]
+  assign count = rd[1]
+-%}
+{%- capture items -%}
+  {%- for block in section.blocks -%}
+    {%- assign t = block.settings.text | replace: '[rating]', rating | replace: '[count]', count -%}
+    {%- if t contains '[rating]' or t contains '[count]' or t == blank -%}{%- continue -%}{%- endif -%}
+    <span class="pv2-track__item" {{ block.shopify_attributes }}>{% if block.settings.stars %}<span class="pv2__stars" aria-hidden="true">★★★★★</span>{% endif %}{{ t }}</span>
+  {%- endfor -%}
+{%- endcapture -%}
+<div class="pv2 {% if s.style == 'marquee' %}pv2-marquee{% else %}pv2-ticker{% endif %}" style="--pv2-speed: {{ s.speed }}s;">
+  <div class="pv2-track">{{ items }}{{ items | replace: 'class="pv2-track__item"', 'class="pv2-track__item" aria-hidden="true"' }}</div>
+</div>
+{% schema %}
+{
+  "name": "PDP v2 ticker / marquee",
+  "settings": [
+    { "type": "select", "id": "style", "label": "Style", "options": [{ "value": "ticker", "label": "Ticker (navy, small)" }, { "value": "marquee", "label": "Marquee (periwinkle, big)" }], "default": "ticker" },
+    { "type": "range", "id": "speed", "label": "Loop time", "min": 10, "max": 80, "step": 5, "unit": "s", "default": 30 },
+    { "type": "product", "id": "preview_product", "label": "Product for review numbers (outside product pages)" },
+    { "type": "paragraph", "content": "Use [rating] and [count] in a text to show the product's real Judge.me numbers. Items with no reviews to show are hidden." }
+  ],
+  "blocks": [
+    { "type": "item", "name": "Item", "settings": [
+      { "type": "text", "id": "text", "label": "Text", "default": "30-night money-back guarantee" },
+      { "type": "checkbox", "id": "stars", "label": "Stars before the text", "default": false }
+    ] }
+  ],
+  "presets": [{ "name": "PDP v2 ticker" }]
+}
+{% endschema %}

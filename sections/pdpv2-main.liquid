@@ -1,0 +1,470 @@
+{%- comment -%}
+  Product page v2 — gallery + buy box + mobile sticky add to cart (design handoff v9, Nasal Strips).
+  Everything that sells comes from the product: photos (product media, admin order), packs (variants),
+  prices and compare-at prices, Subscribe & save (the variant's selling plans) and the review numbers (Judge.me).
+  Copy (hook, perks, pack lines, trust tiles, accordions) is editable in the section and its blocks.
+  Adds to cart through assets/somna-cart.js so the theme's cart drawer opens.
+{%- endcomment -%}
+{%- render 'pdpv2-head' -%}
+{%- liquid
+  assign s = section.settings
+  if product == blank
+    assign product = all_products[s.preview_product.handle]
+  endif
+-%}
+{%- if product != blank -%}
+{%- liquid
+  capture rd
+    render 'pdpv2-reviews-data', product: product
+  endcapture
+  assign rd = rd | strip | split: '|'
+  assign rating = rd[0]
+  assign rcount = rd[1]
+  assign images = product.media | where: 'media_type', 'image'
+  assign default_index = s.default_position | minus: 1
+  assign current = product.variants[default_index] | default: product.selected_or_first_available_variant
+  if product.selected_variant
+    assign current = product.selected_variant
+  endif
+  assign perk_blocks = section.blocks | where: 'type', 'perk'
+  assign trust_blocks = section.blocks | where: 'type', 'trust'
+  assign acc_blocks = section.blocks | where: 'type', 'accordion'
+  assign title = s.title | default: product.title
+  assign sid = section.id
+-%}
+<section class="pv2 pv2-main" id="buy" data-section="{{ sid }}">
+  <div class="pv2__wrap pv2-main__wrap">
+    <div class="pv2-main__grid">
+      {%- comment -%} gallery {%- endcomment -%}
+      <div class="pv2-gal" data-gal>
+        <div class="pv2-gal__main">
+          {%- for img in images -%}
+            <div class="pv2-gal__slide{% if forloop.first %} is-on{% endif %}" data-slide="{{ forloop.index0 }}" data-media-id="{{ img.id }}"{% unless forloop.first %} hidden{% endunless %}>
+              {%- liquid
+                if forloop.first
+                  assign ld = 'eager'
+                else
+                  assign ld = 'lazy'
+                endif
+              -%}
+              {{ img | image_url: width: 1400 | image_tag: loading: ld, sizes: '(min-width: 900px) 600px, 100vw', widths: '600, 900, 1200, 1400', alt: img.alt | escape }}
+            </div>
+          {%- endfor -%}
+          {%- if images.size > 1 -%}
+            <button type="button" class="pv2-gal__arrow pv2-gal__arrow--l" data-step="-1" aria-label="Previous image"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0c1033" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <button type="button" class="pv2-gal__arrow pv2-gal__arrow--r" data-step="1" aria-label="Next image"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0c1033" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+            <div class="pv2-gal__dots" aria-hidden="true">{%- for img in images -%}<span{% if forloop.first %} class="is-on"{% endif %}></span>{%- endfor -%}</div>
+          {%- endif -%}
+        </div>
+        {%- if images.size > 1 -%}
+          <div class="pv2-gal__thumbs pv2__no-sb">
+            {%- for img in images -%}
+              <button type="button" class="pv2-gal__thumb{% if forloop.first %} is-on{% endif %}" data-go="{{ forloop.index0 }}" aria-label="{{ img.alt | default: product.title | escape }}">{{ img | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}</button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- comment -%} buy box {%- endcomment -%}
+      <div class="pv2-buy">
+        {%- if rating != blank -%}
+          <div class="pv2-buy__rating"><span class="pv2__stars" aria-hidden="true">★★★★★</span><b>{{ rating }}/5</b><span>{{ s.rating_suffix | replace: '[count]', rcount }}</span></div>
+        {%- endif -%}
+        <div>
+          <h1 class="pv2-buy__title">{{ title }}</h1>
+          {%- if s.hook != blank -%}<p class="pv2-buy__hook">{{ s.hook }}</p>{%- endif -%}
+        </div>
+        {%- if perk_blocks.size > 0 -%}
+          <div class="pv2-buy__perks">
+            {%- for block in perk_blocks -%}
+              <div class="pv2-buy__perk" {{ block.shopify_attributes }}><i aria-hidden="true">{{ block.settings.icon }}</i>{{ block.settings.text }}</div>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        <div class="pv2-buy__price"><b data-now>{{ current.price | money }}</b><s data-was{% if current.compare_at_price <= current.price %} hidden{% endif %}>{{ current.compare_at_price | money }}</s><em data-save{% if current.compare_at_price <= current.price %} hidden{% endif %}></em></div>
+        <div class="pv2-buy__note" data-note></div>
+
+        <div class="pv2-buy__packs" role="radiogroup" aria-label="{{ s.pack_label | escape }}">
+          {%- if s.pack_label != blank -%}<div class="pv2-buy__packs-label">{{ s.pack_label }}</div>{%- endif -%}
+          {%- for v in product.variants limit: 3 -%}
+            {%- liquid
+              assign n = forloop.index
+              assign k_name = 'pack_name_' | append: n
+              assign k_sub = 'pack_sub_' | append: n
+              assign k_tag = 'pack_tag_' | append: n
+              assign on = false
+              if v.id == current.id
+                assign on = true
+              endif
+            -%}
+            <button type="button" class="pv2-pack{% if on %} is-on{% endif %}" role="radio" aria-checked="{{ on }}" data-pack="{{ forloop.index0 }}"{% unless v.available %} disabled{% endunless %}>
+              {%- if s[k_tag] != blank -%}<span class="pv2-pack__tag">{{ s[k_tag] }}</span>{%- endif -%}
+              <span class="pv2-pack__radio"></span>
+              <span class="pv2-pack__body"><span class="pv2-pack__name">{{ s[k_name] | default: v.title }}</span>{% if s[k_sub] != blank %}<span class="pv2-pack__sub">{{ s[k_sub] }}</span>{% endif %}{% unless v.available %}<span class="pv2-pack__sub">{{ s.sold_out_label }}</span>{% endunless %}</span>
+              <span class="pv2-pack__price"><span data-pp>{{ v.price | money }}</span>{% if v.compare_at_price > v.price %}<s>{{ v.compare_at_price | money }}</s>{% endif %}</span>
+            </button>
+          {%- endfor -%}
+        </div>
+
+        {%- if product.selling_plan_groups.size > 0 -%}
+          <div class="pv2-sub" data-subbox>
+            <button type="button" class="pv2-sub__toggle" role="switch" aria-checked="false" data-subtoggle>
+              <span class="pv2-sub__sw"><span></span></span>
+              <span class="pv2-sub__txt"><b data-subtitle>{{ s.sub_title }}</b><small data-subtext>{{ s.sub_text }}</small></span>
+            </button>
+            <label class="pv2-sub__freq" data-freq hidden><span>{{ s.freq_label }}</span><select data-freqsel aria-label="{{ s.freq_label | escape }}"></select></label>
+          </div>
+        {%- endif -%}
+
+        {%- form 'product', product, class: 'pv2-buy__form', data-form: '', novalidate: 'novalidate' -%}
+          <input type="hidden" name="id" value="{{ current.id }}" data-idinput>
+          <input type="hidden" name="selling_plan" value="" data-planinput disabled>
+          <button type="submit" class="pv2__btn pv2__btn--atc" data-atc{% unless current.available %} disabled{% endunless %}>{{ s.atc_label }}</button>
+          {%- if s.show_dynamic_checkout -%}<div class="pv2-buy__dyn">{{ form | payment_button }}</div>{%- endif -%}
+          <p class="pv2-buy__error" data-error role="alert" hidden></p>
+        {%- endform -%}
+
+        {%- if trust_blocks.size > 0 -%}
+          <div class="pv2-buy__trust">
+            {%- for block in trust_blocks -%}
+              <div {{ block.shopify_attributes }}><span aria-hidden="true">{{ block.settings.icon }}</span>{{ block.settings.text | escape | replace: '|', '<br>' }}</div>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        {%- if acc_blocks.size > 0 -%}
+          <div class="pv2-buy__accs">
+            {%- for block in acc_blocks -%}
+              {%- assign b = block.settings -%}
+              <div class="pv2__acc" {{ block.shopify_attributes }}>
+                <button type="button" class="pv2__acc-btn" aria-expanded="{{ b.open }}" data-acc><span>{{ b.title }}</span><b aria-hidden="true">{% if b.open %}−{% else %}+{% endif %}</b></button>
+                <div class="pv2__acc-body"{% unless b.open %} hidden{% endunless %}>
+                  {%- if b.video != blank -%}
+                    <div class="pv2-buy__acc-media">{{ b.video | video_tag: autoplay: true, muted: true, loop: true, playsinline: true, controls: false, image_size: '900x' }}</div>
+                  {%- elsif b.video_asset != blank -%}
+                    {%- assign poster = '' -%}
+                    {%- if b.poster_asset != blank -%}{%- assign poster = b.poster_asset | asset_url -%}{%- endif -%}
+                    <div class="pv2-buy__acc-media"><video src="{{ b.video_asset | asset_url }}"{% if poster != '' %} poster="{{ poster }}"{% endif %} autoplay muted loop playsinline preload="metadata" aria-label="{{ b.title | escape }}"></video></div>
+                  {%- endif -%}
+                  {{ b.content }}
+                </div>
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  {%- if s.show_sticky -%}
+    <div class="pv2-sticky" data-sticky aria-hidden="true">
+      {%- assign sticky_img = images | first -%}
+      {%- if sticky_img -%}{{ sticky_img | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}
+      <div class="pv2-sticky__info"><div data-sname>{{ title }}</div><div><span class="pv2__stars" aria-hidden="true">★★★★★</span> <b data-sprice>{{ current.price | money }}</b></div></div>
+      <button type="button" class="pv2__btn pv2__btn--atc" data-sticky-atc tabindex="-1">{{ s.atc_label }}</button>
+    </div>
+  {%- endif -%}
+
+  {%- comment -%} per-pack data for the script: prices, selling plans and the editable lines {%- endcomment -%}
+  <script type="application/json" data-pv2-data>
+    {
+      "currency": {{ cart.currency.iso_code | json }},
+      "packs": [
+        {%- for v in product.variants limit: 3 -%}
+          {%- liquid
+            assign n = forloop.index
+            assign k_name = 'pack_name_' | append: n
+            assign k_note = 'pack_note_' | append: n
+            assign k_nights = 'pack_nights_' | append: n
+            assign k_both = 'pack_both_' | append: n
+            assign k_gift = 'pack_gift_' | append: n
+          -%}
+          {
+            "id": {{ v.id }}, "available": {{ v.available }}, "price": {{ v.price }}, "compare": {{ v.compare_at_price | default: 0 }},
+            "name": {{ s[k_name] | default: v.title | json }}, "note": {{ s[k_note] | json }}, "nights": {{ s[k_nights] | default: 0 }},
+            "both": {{ s[k_both] | default: false }}, "gift": {{ s[k_gift] | json }},
+            "media": {{ v.featured_media.id | default: 0 }},
+            "plans": [
+              {%- for a in v.selling_plan_allocations -%}
+                { "id": {{ a.selling_plan.id }}, "label": {{ a.selling_plan.options.first.value | default: a.selling_plan.name | json }}, "price": {{ a.price }} }{% unless forloop.last %},{% endunless %}
+              {%- endfor -%}
+            ]
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ],
+      "start": {{ default_index | at_least: 0 }},
+      "labels": {
+        "save": {{ s.save_label | json }}, "perNight": {{ s.per_night_label | json }}, "perNightBoth": {{ s.per_night_both_label | json }},
+        "ships": {{ s.ships_label | json }}, "subTitle": {{ s.sub_title | json }}, "subText": {{ s.sub_text | json }},
+        "subscribe": {{ s.sticky_sub_label | json }}, "added": {{ s.added_label | json }}, "error": {{ s.error_label | json }}
+      }
+    }
+  </script>
+</section>
+
+<script type="module">
+  import { somnaAddToCart, somnaMoney } from '{{ 'somna-cart.js' | asset_url }}';
+  const root = document.querySelector('[data-section="{{ sid }}"]');
+  if (root && !root.dataset.ready) {
+    root.dataset.ready = '1';
+    const D = JSON.parse(root.querySelector('[data-pv2-data]').textContent);
+    const $ = (sel) => root.querySelector(sel);
+    const money = (c) => somnaMoney(c, D.currency);
+    const L = D.labels;
+    const S = { pack: Math.min(D.start, D.packs.length - 1), sub: false, plan: 0 };
+    const packBtns = [...root.querySelectorAll('[data-pack]')];
+    const startBtn = root.querySelector('.pv2-pack.is-on');
+    if (startBtn) S.pack = +startBtn.dataset.pack;
+
+    /* gallery */
+    const slides = [...root.querySelectorAll('[data-slide]')];
+    const thumbs = [...root.querySelectorAll('[data-go]')];
+    const dots = [...root.querySelectorAll('.pv2-gal__dots span')];
+    let cur = 0;
+    const show = (i) => {
+      if (!slides.length) return;
+      cur = (i + slides.length) % slides.length;
+      slides.forEach((el, j) => { el.hidden = j !== cur; el.classList.toggle('is-on', j === cur); });
+      thumbs.forEach((el, j) => el.classList.toggle('is-on', j === cur));
+      dots.forEach((el, j) => el.classList.toggle('is-on', j === cur));
+      const t = thumbs[cur]; if (t) t.parentNode.scrollTo({ left: t.offsetLeft - 18, behavior: 'smooth' });
+    };
+    root.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => show(cur + +b.dataset.step)));
+    thumbs.forEach((b) => b.addEventListener('click', () => show(+b.dataset.go)));
+    const gm = $('.pv2-gal__main'); let x0 = null;
+    if (gm) {
+      gm.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+      gm.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); x0 = null; });
+    }
+
+    /* buy box */
+    const sel = $('[data-freqsel]');
+    const fill = (str, map) => (str || '').replace(/\[(\w+)\]/g, (m, k) => (k in map ? map[k] : m));
+    const planOf = (p) => (S.sub && p.plans.length ? p.plans[Math.min(S.plan, p.plans.length - 1)] : null);
+    const priceOf = (p) => { const pl = planOf(p); return pl ? pl.price : p.price; };
+    const pct = (now, was) => (was > now ? Math.round((1 - now / was) * 100) : 0);
+    function render() {
+      const p = D.packs[S.pack]; const pl = planOf(p); const price = priceOf(p);
+      $('[data-now]').textContent = money(price);
+      const was = $('[data-was]'); const save = $('[data-save]'); const off = pct(price, p.compare);
+      was.textContent = money(p.compare); was.hidden = !off; save.hidden = !off; save.textContent = fill(L.save, { pct: off });
+      const parts = [];
+      if (p.note) parts.push(p.note);
+      if (p.nights > 0) parts.push(money(Math.round(price / p.nights)) + ' ' + (p.both ? L.perNightBoth : L.perNight));
+      let note = parts.join(' · ');
+      if (p.gift) note += (note ? ' · ' : '') + p.gift;
+      if (pl) note += ' · ' + fill(L.ships, { every: pl.label });
+      $('[data-note]').textContent = note;
+      packBtns.forEach((b, i) => {
+        const on = i === S.pack; b.classList.toggle('is-on', on); b.setAttribute('aria-checked', on);
+        const q = D.packs[i]; const pp = b.querySelector('[data-pp]'); if (pp) pp.textContent = money(priceOf(q));
+      });
+      const box = $('[data-subbox]');
+      if (box) {
+        box.hidden = !p.plans.length;
+        const subP = p.plans.length ? p.plans[Math.min(S.plan, p.plans.length - 1)].price : p.price;
+        $('[data-subtoggle]').setAttribute('aria-checked', S.sub);
+        box.classList.toggle('is-on', S.sub);
+        $('[data-subtitle]').textContent = fill(L.subTitle, { pct: pct(subP, p.compare) });
+        $('[data-subtext]').textContent = fill(L.subText, { sub: money(subP), one: money(p.price) });
+        $('[data-freq]').hidden = !S.sub;
+        const opts = p.plans.map((x, i) => `<option value="${i}">${x.label.replace(/</g, '&lt;')}</option>`).join('');
+        if (sel.dataset.for !== String(p.id)) { sel.innerHTML = opts; sel.dataset.for = p.id; }
+        sel.value = String(Math.min(S.plan, Math.max(p.plans.length - 1, 0)));
+      }
+      $('[data-idinput]').value = p.id;
+      const pi = $('[data-planinput]'); pi.disabled = !pl; pi.value = pl ? pl.id : '';
+      const atc = $('[data-atc]'); atc.disabled = !p.available;
+      const sn = $('[data-sname]'); if (sn) sn.textContent = {{ title | json }} + ' · ' + p.name + (pl ? ' · ' + L.subscribe : '');
+      const sp = $('[data-sprice]'); if (sp) sp.textContent = money(price);
+      if (p.media) { const i = slides.findIndex((el) => el.dataset.mediaId === String(p.media)); if (i > -1) show(i); }
+    }
+    packBtns.forEach((b) => b.addEventListener('click', () => { S.pack = +b.dataset.pack; render(); }));
+    const tg = $('[data-subtoggle]'); if (tg) tg.addEventListener('click', () => { S.sub = !S.sub; render(); });
+    if (sel) sel.addEventListener('change', () => { S.plan = +sel.value; render(); });
+    root.querySelectorAll('[data-acc]').forEach((b) => b.addEventListener('click', () => {
+      const o = b.getAttribute('aria-expanded') === 'true'; b.setAttribute('aria-expanded', !o);
+      b.nextElementSibling.hidden = o; b.lastElementChild.textContent = o ? '+' : '−';
+    }));
+
+    /* add to cart */
+    const form = $('[data-form]'); const err = $('[data-error]');
+    async function add(btn) {
+      const p = D.packs[S.pack]; const pl = planOf(p);
+      btn.classList.add('is-loading'); btn.disabled = true; err.hidden = true;
+      try { await somnaAddToCart(btn, { id: p.id, quantity: 1, selling_plan: pl ? pl.id : null }); }
+      catch (e) { err.textContent = e.message || L.error; err.hidden = false; }
+      finally { btn.classList.remove('is-loading'); btn.disabled = !p.available; }
+    }
+    form.addEventListener('submit', (e) => { e.preventDefault(); add($('[data-atc]')); });
+    const st = $('[data-sticky]'); const sb = $('[data-sticky-atc]');
+    if (sb) sb.addEventListener('click', () => add(sb));
+    if (st && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => {
+        const showIt = !e.isIntersecting && e.boundingClientRect.top < 0;
+        st.classList.toggle('is-show', showIt); st.setAttribute('aria-hidden', !showIt); sb.tabIndex = showIt ? 0 : -1;
+      }).observe($('[data-atc]'));
+    }
+    render();
+  }
+</script>
+{%- else -%}
+  <div class="pv2"><div class="pv2__wrap" style="padding: 40px 18px;">Choose a product in the section settings to preview this section.</div></div>
+{%- endif -%}
+
+{% stylesheet %}
+  .pv2-main { padding: 0 0 28px; background: #fff; }
+  .pv2-main__wrap { padding: 0; }
+  .pv2-main__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .pv2-main__grid > * { min-width: 0; }
+  .pv2-gal__main { position: relative; background: var(--pv2-lav); }
+  .pv2-gal__slide img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+  .pv2-gal__arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgb(255 255 255 / 0.94); box-shadow: 0 2px 10px rgb(12 16 51 / 0.15); display: flex; align-items: center; justify-content: center; z-index: 2; }
+  .pv2-gal__arrow--l { left: 10px; }
+  .pv2-gal__arrow--r { right: 10px; }
+  .pv2-gal__dots { position: absolute; bottom: 12px; left: 0; right: 0; display: flex; justify-content: center; gap: 6px; }
+  .pv2-gal__dots span { width: 7px; height: 7px; border-radius: 99px; background: rgb(12 16 51 / 0.25); transition: width 0.2s; }
+  .pv2-gal__dots span.is-on { width: 18px; background: var(--pv2-navy); }
+  .pv2-gal__thumbs { display: flex; gap: 8px; overflow-x: auto; padding: 10px 18px 0; }
+  .pv2-gal__thumb { flex: 0 0 62px; height: 62px; padding: 2px; border-radius: 10px; border: 2px solid var(--pv2-line); background: #fff; }
+  .pv2-gal__thumb.is-on { border-color: var(--pv2-navy); }
+  .pv2-gal__thumb img { width: 100%; height: 100%; object-fit: cover; border-radius: 7px; }
+  .pv2-buy { padding: 16px 18px 0; display: flex; flex-direction: column; gap: 14px; }
+  .pv2-buy__rating { display: flex; align-items: center; gap: 8px; font-size: 14px; flex-wrap: wrap; }
+  .pv2-buy__rating .pv2__stars { font-size: 17px; }
+  .pv2-buy__rating span:last-child { color: var(--pv2-muted); }
+  .pv2 .pv2-buy__title { font-size: 40px; }
+  .pv2-buy__hook { font-size: 17px; font-weight: 700; color: var(--pv2-blue); margin-top: 6px !important; }
+  .pv2-buy__perks { display: flex; flex-direction: column; gap: 10px; margin: 2px 0; }
+  .pv2-buy__perk { display: flex; align-items: center; gap: 12px; font-size: 15.5px; font-weight: 600; line-height: 1.35; }
+  .pv2-buy__perk i { font-style: normal; flex: 0 0 38px; height: 38px; border-radius: 11px; background: var(--pv2-lav2); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  .pv2-buy__price { display: flex; align-items: center; gap: 10px; }
+  .pv2-buy__price b { font-size: 32px; }
+  .pv2-buy__price s { font-size: 18px; color: #8a90b0; }
+  .pv2-buy__price em { font-style: normal; font-size: 12px; font-weight: 800; color: #fff; background: var(--pv2-sale); padding: 5px 10px; border-radius: 99px; letter-spacing: 0.04em; }
+  .pv2-buy__note { font-size: 13px; color: var(--pv2-muted); margin-top: -8px; }
+  .pv2-buy__packs { display: flex; flex-direction: column; gap: 9px; }
+  .pv2-buy__packs-label { font-size: 13px; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; }
+  .pv2-pack { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px; border-radius: var(--pv2-r); border: 2px solid #dde1f2; background: #fff; text-align: left; color: var(--pv2-navy); }
+  .pv2-pack.is-on { border-color: var(--pv2-navy); background: var(--pv2-lav2); }
+  .pv2-pack[disabled] { opacity: 0.55; cursor: not-allowed; }
+  .pv2-pack__radio { flex: 0 0 20px; height: 20px; border-radius: 50%; border: 2px solid #b7bdd8; background: #fff; }
+  .pv2-pack.is-on .pv2-pack__radio { border: 6px solid var(--pv2-navy); }
+  .pv2-pack__body { flex: 1; min-width: 0; }
+  .pv2-pack__name { font-size: 15.5px; font-weight: 800; display: block; }
+  .pv2-pack__sub { font-size: 12.5px; color: var(--pv2-muted); display: block; margin-top: 2px; }
+  .pv2-pack__price { text-align: right; font-weight: 800; }
+  .pv2-pack__price s { display: block; font-weight: 500; font-size: 12px; color: #8a90b0; }
+  .pv2-pack__tag { position: absolute; top: -10px; right: 14px; font-size: 10px; font-weight: 800; letter-spacing: 0.07em; background: var(--pv2-navy); color: #fff; padding: 4px 8px; border-radius: 99px; }
+  .pv2-sub { border: 2px dashed #c9d1f5; border-radius: var(--pv2-r); padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+  .pv2-sub.is-on { border-style: solid; border-color: var(--pv2-navy); background: var(--pv2-lav2); }
+  .pv2-sub__toggle { display: flex; align-items: center; gap: 12px; border: 0; background: transparent; padding: 0; text-align: left; color: var(--pv2-navy); width: 100%; }
+  .pv2-sub__sw { flex: 0 0 46px; height: 26px; border-radius: 99px; background: #c9cfe6; position: relative; transition: background 0.2s; }
+  .pv2-sub__sw span { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / 0.2); transition: left 0.2s; }
+  .pv2-sub__toggle[aria-checked="true"] .pv2-sub__sw { background: var(--pv2-navy); }
+  .pv2-sub__toggle[aria-checked="true"] .pv2-sub__sw span { left: 23px; }
+  .pv2-sub__txt b { display: block; font-size: 15px; }
+  .pv2-sub__txt small { display: block; font-size: 12.5px; color: var(--pv2-muted); margin-top: 2px; }
+  .pv2-sub__freq { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--pv2-lav); border-radius: 12px; padding: 10px 12px; font-size: 13.5px; font-weight: 700; }
+  .pv2-sub__freq select { border: 1.5px solid #cfd5ef; border-radius: 10px; padding: 8px 10px; font: inherit; font-size: 13.5px; font-weight: 700; color: var(--pv2-navy); background: #fff; }
+  .pv2-buy__form { display: flex; flex-direction: column; gap: 10px; margin: 0; }
+  .pv2-buy__dyn .shopify-payment-button__button { min-height: 52px; border-radius: var(--pv2-r) !important; overflow: hidden; }
+  .pv2-buy__dyn .shopify-payment-button__more-options { display: none; }
+  .pv2-buy__error { color: var(--pv2-sale); font-size: 13px; font-weight: 600; }
+  .pv2-buy__trust { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+  .pv2-buy__trust > div { background: var(--pv2-lav); border-radius: 12px; padding: 10px 6px; font-size: 11.5px; line-height: 1.3; color: var(--pv2-body); }
+  .pv2-buy__trust span { display: block; font-size: 18px; margin-bottom: 2px; }
+  .pv2-buy__acc-media { border-radius: 12px; overflow: hidden; margin: 0 0 12px; aspect-ratio: 6 / 5; background: var(--pv2-lav); }
+  .pv2-buy__acc-media video { width: 100%; height: 100%; object-fit: cover; }
+  .pv2-sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: #fff; border-top: 1px solid var(--pv2-line); box-shadow: 0 -6px 18px rgb(12 16 51 / 0.08); padding: 10px 12px; display: flex; align-items: center; gap: 10px; transform: translateY(110%); transition: transform 0.25s; }
+  .pv2-sticky.is-show { transform: none; }
+  .pv2-sticky img { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; }
+  .pv2-sticky__info { flex: 1; min-width: 0; font-size: 13px; }
+  .pv2-sticky__info div:first-child { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pv2-sticky .pv2__btn { width: auto; height: 46px; padding: 0 18px; font-size: 14px; }
+  @media (min-width: 900px) {
+    .pv2-main { padding: 28px 0 56px; }
+    .pv2-main__wrap { padding: 0 18px; }
+    .pv2-main__grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+    .pv2-gal { position: sticky; top: calc(var(--header-height, 0px) + 20px); }
+    .pv2-gal__main { border-radius: 20px; overflow: hidden; }
+    .pv2-gal__thumbs { padding: 12px 0 0; }
+    .pv2-buy { padding: 0; }
+    .pv2 .pv2-buy__title { font-size: 52px; }
+    .pv2-sticky { display: none; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "PDP v2 product",
+  "class": "pv2-main-section",
+  "settings": [
+    { "type": "product", "id": "preview_product", "label": "Product (only outside product pages)" },
+    { "type": "header", "content": "Title" },
+    { "type": "text", "id": "rating_suffix", "label": "After the rating", "default": "from [count] happy sleepers", "info": "Shows the product's real Judge.me rating. [count] = number of reviews." },
+    { "type": "text", "id": "title", "label": "Title", "info": "Empty = the product title." },
+    { "type": "text", "id": "hook", "label": "Hook line", "default": "Quiet nights for both of you." },
+    { "type": "header", "content": "Packs (the product's first 3 variants)" },
+    { "type": "text", "id": "pack_label", "label": "Label above the packs", "default": "1. Choose your pack" },
+    { "type": "range", "id": "default_position", "label": "Pack selected first", "min": 1, "max": 3, "step": 1, "default": 2 },
+    { "type": "text", "id": "pack_name_1", "label": "Pack 1 name", "info": "Empty = variant name." },
+    { "type": "text", "id": "pack_sub_1", "label": "Pack 1 line under the name", "default": "30 nights" },
+    { "type": "text", "id": "pack_tag_1", "label": "Pack 1 badge" },
+    { "type": "text", "id": "pack_note_1", "label": "Pack 1 note under the price", "default": "30 nights" },
+    { "type": "number", "id": "pack_nights_1", "label": "Pack 1 nights (for the price a night)", "default": 30 },
+    { "type": "checkbox", "id": "pack_both_1", "label": "Pack 1 is for both (price a night for both)", "default": false },
+    { "type": "text", "id": "pack_gift_1", "label": "Pack 1 gift line" },
+    { "type": "text", "id": "pack_name_2", "label": "Pack 2 name" },
+    { "type": "text", "id": "pack_sub_2", "label": "Pack 2 line under the name", "default": "60 nights · + 3 free sleep guides" },
+    { "type": "text", "id": "pack_tag_2", "label": "Pack 2 badge", "default": "MOST POPULAR" },
+    { "type": "text", "id": "pack_note_2", "label": "Pack 2 note under the price", "default": "60 nights" },
+    { "type": "number", "id": "pack_nights_2", "label": "Pack 2 nights", "default": 60 },
+    { "type": "checkbox", "id": "pack_both_2", "label": "Pack 2 is for both", "default": false },
+    { "type": "text", "id": "pack_gift_2", "label": "Pack 2 gift line", "default": "+ 3 free sleep guides" },
+    { "type": "text", "id": "pack_name_3", "label": "Pack 3 name" },
+    { "type": "text", "id": "pack_sub_3", "label": "Pack 3 line under the name", "default": "30 nights of each" },
+    { "type": "text", "id": "pack_tag_3", "label": "Pack 3 badge", "default": "COMPLETE" },
+    { "type": "text", "id": "pack_note_3", "label": "Pack 3 note under the price", "default": "30 nights of each" },
+    { "type": "number", "id": "pack_nights_3", "label": "Pack 3 nights", "default": 30 },
+    { "type": "checkbox", "id": "pack_both_3", "label": "Pack 3 is for both", "default": true },
+    { "type": "text", "id": "pack_gift_3", "label": "Pack 3 gift line" },
+    { "type": "text", "id": "sold_out_label", "label": "Sold out label", "default": "Sold out" },
+    { "type": "header", "content": "Price and Subscribe & save" },
+    { "type": "text", "id": "save_label", "label": "Save badge", "default": "SAVE [pct]%", "info": "[pct] = % off the compare-at price." },
+    { "type": "text", "id": "per_night_label", "label": "Price a night", "default": "a night" },
+    { "type": "text", "id": "per_night_both_label", "label": "Price a night (packs for both)", "default": "a night for both" },
+    { "type": "text", "id": "sub_title", "label": "Subscribe title", "default": "Subscribe & save [pct]%" },
+    { "type": "text", "id": "sub_text", "label": "Subscribe text", "default": "Pay [sub] instead of [one]. Skip, pause or cancel anytime." },
+    { "type": "text", "id": "freq_label", "label": "Frequency label", "default": "Deliver every" },
+    { "type": "text", "id": "ships_label", "label": "Note when subscribed", "default": "[every]", "info": "[every] = the chosen plan, e.g. \"Deliver every 30 days\"." },
+    { "type": "header", "content": "Buttons" },
+    { "type": "text", "id": "atc_label", "label": "Add to cart", "default": "Add to cart" },
+    { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Shop Pay / dynamic checkout button", "default": true },
+    { "type": "checkbox", "id": "show_sticky", "label": "Sticky add to cart on mobile", "default": true },
+    { "type": "text", "id": "sticky_sub_label", "label": "Sticky bar: subscribe word", "default": "Subscribe" },
+    { "type": "text", "id": "added_label", "label": "Added message", "default": "Added to cart" },
+    { "type": "text", "id": "error_label", "label": "Error message", "default": "Couldn't add to cart. Please try again." }
+  ],
+  "blocks": [
+    { "type": "perk", "name": "Benefit", "settings": [
+      { "type": "text", "id": "icon", "label": "Emoji", "default": "🤫" },
+      { "type": "text", "id": "text", "label": "Text", "default": "Quieter nights, happier partner beside you" }
+    ] },
+    { "type": "trust", "name": "Trust tile", "settings": [
+      { "type": "text", "id": "icon", "label": "Emoji", "default": "🛡️" },
+      { "type": "text", "id": "text", "label": "Text", "default": "30-night|money-back", "info": "Use | for a line break." }
+    ] },
+    { "type": "accordion", "name": "Accordion", "settings": [
+      { "type": "text", "id": "title", "label": "Title", "default": "🚚 Shipping & Delivery" },
+      { "type": "checkbox", "id": "open", "label": "Open at first", "default": false },
+      { "type": "video", "id": "video", "label": "Video (optional)" },
+      { "type": "text", "id": "video_asset", "label": "Theme video file (used when no video is chosen)", "info": "File name in the theme's assets, e.g. pdpv2-how-loop.mp4" },
+      { "type": "text", "id": "poster_asset", "label": "Theme poster image file" },
+      { "type": "richtext", "id": "content", "label": "Text", "default": "<p>Answer</p>" }
+    ] }
+  ],
+  "presets": [{ "name": "PDP v2 product" }]
+}
+{% endschema %}

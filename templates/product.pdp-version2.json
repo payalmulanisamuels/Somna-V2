@@ -1,0 +1,530 @@
+{
+  "sections": {
+    "ticker": {
+      "type": "pdpv2-ticker",
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "text": "Rated [rating]/5 by [count] sleepers",
+            "stars": true
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "text": "30-night money-back guarantee"
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "text": "3 free sleep guides with 2 bags"
+          }
+        },
+        "item_4": {
+          "type": "item",
+          "settings": {
+            "text": "Drug-free & latex-free"
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4"
+      ],
+      "settings": {
+        "style": "ticker",
+        "speed": 30
+      }
+    },
+    "main": {
+      "type": "pdpv2-main",
+      "blocks": {
+        "perk_1": {
+          "type": "perk",
+          "settings": {
+            "icon": "🤫",
+            "text": "Quieter nights, happier partner beside you"
+          }
+        },
+        "perk_2": {
+          "type": "perk",
+          "settings": {
+            "icon": "🌬️",
+            "text": "Breathe through your nose all night"
+          }
+        },
+        "perk_3": {
+          "type": "perk",
+          "settings": {
+            "icon": "🐑",
+            "text": "Fall asleep before counting sheep"
+          }
+        },
+        "trust_4": {
+          "type": "trust",
+          "settings": {
+            "icon": "🛡️",
+            "text": "30-night|money-back"
+          }
+        },
+        "trust_5": {
+          "type": "trust",
+          "settings": {
+            "icon": "🚚",
+            "text": "Arrives in|7–9 business days"
+          }
+        },
+        "trust_6": {
+          "type": "trust",
+          "settings": {
+            "icon": "🔒",
+            "text": "Secure|checkout"
+          }
+        },
+        "accordion_7": {
+          "type": "accordion",
+          "settings": {
+            "title": "💡 How It Works",
+            "open": true,
+            "video_asset": "pdpv2-how-loop.mp4",
+            "poster_asset": "pdpv2-how-poster.webp",
+            "content": "<p>Wash and dry your nose, peel off the backing, and press the strip across the bridge of your nose. Its flexible bands gently lift your nostrils open, so air flows easily all night. Peel it off in the morning.</p>"
+          }
+        },
+        "accordion_8": {
+          "type": "accordion",
+          "settings": {
+            "title": "🚚 Shipping & Delivery",
+            "open": false,
+            "content": "<p>We ship within the US. Orders arrive in 7–9 business days, and you get a tracking link by email as soon as your order ships.</p>"
+          }
+        },
+        "accordion_9": {
+          "type": "accordion",
+          "settings": {
+            "title": "🛡️ 30-Night Guarantee",
+            "open": false,
+            "content": "<p>Try SOMNA for 30 nights. Not for you? Full refund within 30 nights of delivery, no need to send anything back.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "perk_1",
+        "perk_2",
+        "perk_3",
+        "trust_4",
+        "trust_5",
+        "trust_6",
+        "accordion_7",
+        "accordion_8",
+        "accordion_9"
+      ],
+      "settings": {
+        "title": "SOMNA Nasal Strips",
+        "hook": "Quiet nights for both of you.",
+        "default_position": 2,
+        "pack_name_1": "1 Bag",
+        "pack_sub_1": "30 nights",
+        "pack_tag_1": "",
+        "pack_note_1": "30 nights",
+        "pack_nights_1": 30,
+        "pack_both_1": false,
+        "pack_gift_1": "",
+        "pack_name_2": "2 Bags",
+        "pack_sub_2": "60 nights · + 3 free sleep guides",
+        "pack_tag_2": "MOST POPULAR",
+        "pack_note_2": "60 nights",
+        "pack_nights_2": 60,
+        "pack_both_2": false,
+        "pack_gift_2": "+ 3 free sleep guides",
+        "pack_name_3": "Strips + Mouth Tape",
+        "pack_sub_3": "30 nights of each",
+        "pack_tag_3": "COMPLETE",
+        "pack_note_3": "30 nights of each",
+        "pack_nights_3": 30,
+        "pack_both_3": true,
+        "pack_gift_3": ""
+      }
+    },
+    "marquee": {
+      "type": "pdpv2-ticker",
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "text": "Quiet nights ✦"
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "text": "30-night guarantee ✦"
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "text": "Drug-free ✦"
+          }
+        },
+        "item_4": {
+          "type": "item",
+          "settings": {
+            "text": "On in 10 seconds ✦"
+          }
+        },
+        "item_5": {
+          "type": "item",
+          "settings": {
+            "text": "Fresher mornings ✦"
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4",
+        "item_5"
+      ],
+      "settings": {
+        "style": "marquee",
+        "speed": 30
+      }
+    },
+    "problem": {
+      "type": "pdpv2-story",
+      "blocks": {
+        "chip_1": {
+          "type": "chip",
+          "settings": {
+            "icon": "😮‍💨",
+            "text": "Snoring"
+          }
+        },
+        "chip_2": {
+          "type": "chip",
+          "settings": {
+            "icon": "🏜️",
+            "text": "Dry mouth"
+          }
+        },
+        "chip_3": {
+          "type": "chip",
+          "settings": {
+            "icon": "🥱",
+            "text": "Waking up tired"
+          }
+        },
+        "chip_4": {
+          "type": "chip",
+          "settings": {
+            "icon": "😤",
+            "text": "A partner who can’t sleep"
+          }
+        }
+      },
+      "block_order": [
+        "chip_1",
+        "chip_2",
+        "chip_3",
+        "chip_4"
+      ],
+      "settings": {
+        "bg": "white",
+        "image_side": "right",
+        "mobile_media_first": false,
+        "eyebrow": "Sound familiar?",
+        "heading": "Mouth breathing is ruining your sleep",
+        "text": "<p>A blocked nose makes you breathe through your mouth. The snoring starts, your mouth dries out, and the person next to you hears every breath.</p>",
+        "alt": "Before: blocked nose, mouth open. After: SOMNA strip on, nose open, breathing easy",
+        "ratio": "1200 / 1508",
+        "placeholder_text": "Before / after image: choose it in this section (Image)."
+      }
+    },
+    "how": {
+      "type": "pdpv2-how",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "image_asset": "pdpv2-step-1.webp",
+            "title": "Clean",
+            "text": "Wash and dry your nose"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "image_asset": "pdpv2-step-2.webp",
+            "title": "Peel",
+            "text": "Peel off the backing"
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "image_asset": "pdpv2-step-3.webp",
+            "title": "Press",
+            "text": "Press across your nose"
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ],
+      "settings": {
+        "bg": "lav",
+        "eyebrow": "How to use",
+        "heading": "On in 10 seconds.\nOff in the morning.",
+        "text": "No charging, no app, no mouthpiece.",
+        "pill": "☀️ Peel it off in the morning. No residue.",
+        "button_label": "Try it tonight"
+      }
+    },
+    "fix": {
+      "type": "pdpv2-story",
+      "blocks": {
+        "icon_1": {
+          "type": "icon",
+          "settings": {
+            "icon": "👃",
+            "text": "Lifts your nostrils"
+          }
+        },
+        "icon_2": {
+          "type": "icon",
+          "settings": {
+            "icon": "🌬️",
+            "text": "More room for air"
+          }
+        },
+        "icon_3": {
+          "type": "icon",
+          "settings": {
+            "icon": "🌙",
+            "text": "Stays on all night"
+          }
+        }
+      },
+      "block_order": [
+        "icon_1",
+        "icon_2",
+        "icon_3"
+      ],
+      "settings": {
+        "bg": "navy",
+        "image_side": "right",
+        "mobile_media_first": true,
+        "eyebrow": "The fix",
+        "heading": "One strip.\nInstant airflow.",
+        "text": "<p>SOMNA gently lifts your nostrils from the outside, so you breathe through your nose and the room stays quiet.</p>",
+        "image_asset": "pdpv2-fix.webp",
+        "alt": "Man holding a SOMNA nasal strip, pouches on the table",
+        "ratio": "1 / 1"
+      }
+    },
+    "hope": {
+      "type": "pdpv2-story",
+      "blocks": {
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "source": "rating",
+            "value": "4.6★",
+            "label": "average rating"
+          }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {
+            "source": "count",
+            "value": "246",
+            "label": "reviews"
+          }
+        },
+        "stat_3": {
+          "type": "stat",
+          "settings": {
+            "source": "positive",
+            "value": "98%",
+            "label": "rate it 4 or 5 stars"
+          }
+        }
+      },
+      "block_order": [
+        "stat_1",
+        "stat_2",
+        "stat_3"
+      ],
+      "settings": {
+        "bg": "white",
+        "image_side": "right",
+        "mobile_media_first": true,
+        "eyebrow": "Imagine tomorrow",
+        "heading": "Wake up rested.\nWake up ready.",
+        "text": "<p>Easier breathing, quieter nights, and mornings that start with energy instead of coffee.</p>",
+        "image_asset": "pdpv2-wake-up.webp",
+        "alt": "Woman smiling and holding a SOMNA Strips pouch",
+        "ratio": "4 / 5"
+      }
+    },
+    "social": {
+      "type": "pdpv2-social",
+      "settings": {
+        "bg": "white",
+        "collage_asset": "pdpv2-review-collage.webp",
+        "collage_alt": "Collage of SOMNA customer reviews",
+        "heading": "Everybody’s sleeping better with",
+        "heading_accent": "SOMNA Nasal Strips",
+        "photo_asset": "pdpv2-sleeping-better.webp",
+        "photo_alt": "Man waking up rested with a SOMNA nasal strip",
+        "button_label": "Shop now"
+      }
+    },
+    "videos": {
+      "type": "pdpv2-videos",
+      "blocks": {
+        "video_1": {
+          "type": "video",
+          "settings": {
+            "video_asset": "pdpv2-video-1.mp4",
+            "poster_asset": "pdpv2-video-1-poster.webp",
+            "caption": "“Five seconds to put on”"
+          }
+        },
+        "video_2": {
+          "type": "video",
+          "settings": {
+            "video_asset": "pdpv2-video-2.mp4",
+            "poster_asset": "pdpv2-video-2-poster.webp",
+            "caption": "“Literally my bedtime routine”"
+          }
+        },
+        "video_3": {
+          "type": "video",
+          "settings": {
+            "video_asset": "pdpv2-video-3.mp4",
+            "poster_asset": "pdpv2-video-3-poster.webp",
+            "caption": "“It lifts your nasal passages”"
+          }
+        },
+        "video_4": {
+          "type": "video",
+          "settings": {
+            "video_asset": "pdpv2-video-4.mp4",
+            "poster_asset": "pdpv2-video-4-poster.webp",
+            "caption": "“The difference wasn’t subtle”"
+          }
+        },
+        "video_5": {
+          "type": "video",
+          "settings": {
+            "video_asset": "pdpv2-video-5.mp4",
+            "poster_asset": "pdpv2-video-5-poster.webp",
+            "caption": "“I woke up with more energy”"
+          }
+        }
+      },
+      "block_order": [
+        "video_1",
+        "video_2",
+        "video_3",
+        "video_4",
+        "video_5"
+      ],
+      "settings": {
+        "eyebrow": "Watch",
+        "heading": "Why people switch to SOMNA",
+        "note": "Some videos are created with AI."
+      }
+    },
+    "ratings": {
+      "type": "pdpv2-ratings",
+      "settings": {
+        "heading": "Customer Ratings",
+        "based": "Based on [count] reviews · [rating] average",
+        "min_stars": 4,
+        "verified_label": "Verified buyer",
+        "more_label": "See more reviews"
+      }
+    },
+    "faq": {
+      "type": "pdpv2-faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Will it stop my snoring?",
+            "answer": "<p>SOMNA helps most when snoring comes from a blocked or narrow nose, because it opens your nasal passages so you breathe through your nose instead of your mouth. If your snoring has another cause, or you have trouble breathing at night, check with a doctor.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Will it stay on all night?",
+            "answer": "<p>Yes. The flexible strip holds through tossing and turning and peels off clean in the morning. For the best hold, wash and fully dry your nose before applying.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Is it safe for sensitive skin?",
+            "answer": "<p>SOMNA strips are drug-free and latex-free, with a gentle adhesive. If you have very sensitive skin, try one strip for a short time first.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Can I use it with mouth tape?",
+            "answer": "<p>Yes, they work best together. The strip opens your nose and the tape keeps your lips gently closed. Grab both in the Strips + Mouth Tape pack.</p>"
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "How long does delivery take?",
+            "answer": "<p>We ship within the US, and orders arrive in 7–9 business days. You get a tracking link by email as soon as your order ships.</p>"
+          }
+        },
+        "question_6": {
+          "type": "question",
+          "settings": {
+            "question": "Can I reuse a strip?",
+            "answer": "<p>No, each strip is made for one night. A fresh strip gives you the best hold, and one bag covers 30 nights.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5",
+        "question_6"
+      ],
+      "settings": {
+        "heading": "Questions? We’ve got you"
+      }
+    }
+  },
+  "order": [
+    "ticker",
+    "main",
+    "marquee",
+    "problem",
+    "how",
+    "fix",
+    "hope",
+    "social",
+    "videos",
+    "ratings",
+    "faq"
+  ]
+}

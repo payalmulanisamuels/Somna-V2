@@ -1,0 +1,101 @@
+{%- comment -%}
+  Product page v2: image + text story (Sound familiar / The fix / Imagine tomorrow).
+  Blocks: chips, icon tiles, stats (stats can show the product's real Judge.me rating, count and 4–5 star share).
+{%- endcomment -%}
+{%- render 'pdpv2-head' -%}
+{%- liquid
+  assign s = section.settings
+  if product == blank
+    assign product = all_products[s.preview_product.handle]
+  endif
+  capture rd
+    if product != blank
+      render 'pdpv2-reviews-data', product: product
+    endif
+  endcapture
+  assign rd = rd | strip | split: '|'
+  assign chips = section.blocks | where: 'type', 'chip'
+  assign icons = section.blocks | where: 'type', 'icon'
+  assign stats = section.blocks | where: 'type', 'stat'
+  if s.image != blank
+    assign img_ratio = s.image.aspect_ratio
+  else
+    assign img_ratio = s.ratio
+  endif
+-%}
+<section class="pv2 pv2-story pv2-story--{{ s.bg }}{% if s.image_side == 'left' %} pv2-story--img-left{% endif %}{% if s.mobile_media_first %} pv2-story--mfirst{% endif %}">
+  <div class="pv2__wrap pv2-story__grid">
+    <div class="pv2-story__text">
+      {%- if s.eyebrow != blank -%}<div class="pv2__eyebrow">{{ s.eyebrow }}</div>{%- endif -%}
+      {%- if s.heading != blank -%}<h2>{{ s.heading | newline_to_br }}</h2>{%- endif -%}
+      {%- if s.text != blank -%}<div class="pv2__lead">{{ s.text }}</div>{%- endif -%}
+      {%- if chips.size > 0 -%}
+        <div class="pv2-chips">{%- for block in chips -%}<span class="pv2-chip" {{ block.shopify_attributes }}>{{ block.settings.icon }} {{ block.settings.text }}</span>{%- endfor -%}</div>
+      {%- endif -%}
+      {%- if icons.size > 0 -%}
+        <div class="pv2-icons">{%- for block in icons -%}<div {{ block.shopify_attributes }}><span aria-hidden="true">{{ block.settings.icon }}</span>{{ block.settings.text }}</div>{%- endfor -%}</div>
+      {%- endif -%}
+      {%- if stats.size > 0 -%}
+        <div class="pv2-stats">
+          {%- for block in stats -%}
+            {%- liquid
+              assign b = block.settings
+              assign val = b.value
+              case b.source
+                when 'rating'
+                  if rd[0] != blank
+                    assign val = rd[0] | append: '★'
+                  endif
+                when 'count'
+                  assign val = rd[1] | default: b.value
+                when 'positive'
+                  if rd[2] != blank
+                    assign val = rd[2] | append: '%'
+                  endif
+              endcase
+            -%}
+            {%- if val != blank -%}<div class="pv2-stat" {{ block.shopify_attributes }}><b>{{ val }}</b><small>{{ b.label }}</small></div>{%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+    <div class="pv2-story__media" style="aspect-ratio: {{ img_ratio }};">
+      {%- if s.image != blank -%}
+        {{ s.image | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 900px) 560px, 100vw', widths: '600, 900, 1200, 1400', alt: s.image.alt | default: s.alt | escape }}
+      {%- elsif s.image_asset != blank -%}
+        <img src="{{ s.image_asset | asset_url }}" alt="{{ s.alt | escape }}" loading="lazy" width="1200" height="1200">
+      {%- else -%}
+        <div class="pv2-story__ph">{{ s.placeholder_text }}</div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "PDP v2 story",
+  "settings": [
+    { "type": "select", "id": "bg", "label": "Background", "options": [{ "value": "white", "label": "White" }, { "value": "lav", "label": "Lavender" }, { "value": "navy", "label": "Navy" }], "default": "white" },
+    { "type": "select", "id": "image_side", "label": "Image on desktop", "options": [{ "value": "right", "label": "Right" }, { "value": "left", "label": "Left" }], "default": "right" },
+    { "type": "checkbox", "id": "mobile_media_first", "label": "Image first on mobile", "default": false },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Sound familiar?" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Mouth breathing is ruining your sleep" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_asset", "label": "Theme image file (used when no image is chosen)" },
+    { "type": "text", "id": "alt", "label": "Image description (alt text)" },
+    { "type": "text", "id": "ratio", "label": "Image shape when no image is chosen", "default": "1 / 1" },
+    { "type": "text", "id": "placeholder_text", "label": "Text in the empty image box", "default": "Choose an image" },
+    { "type": "product", "id": "preview_product", "label": "Product for review numbers (outside product pages)" }
+  ],
+  "blocks": [
+    { "type": "chip", "name": "Chip", "settings": [ { "type": "text", "id": "icon", "label": "Emoji", "default": "😮‍💨" }, { "type": "text", "id": "text", "label": "Text", "default": "Snoring" } ] },
+    { "type": "icon", "name": "Icon tile", "settings": [ { "type": "text", "id": "icon", "label": "Emoji", "default": "👃" }, { "type": "text", "id": "text", "label": "Text", "default": "Lifts your nostrils" } ] },
+    { "type": "stat", "name": "Stat", "settings": [
+      { "type": "select", "id": "source", "label": "Number", "options": [{ "value": "rating", "label": "Real average rating (Judge.me)" }, { "value": "count", "label": "Real number of reviews" }, { "value": "positive", "label": "Real share of 4 and 5 star reviews" }, { "value": "custom", "label": "Typed below" }], "default": "custom" },
+      { "type": "text", "id": "value", "label": "Number (when typed)" },
+      { "type": "text", "id": "label", "label": "Label", "default": "average rating" }
+    ] }
+  ],
+  "presets": [{ "name": "PDP v2 story" }]
+}
+{% endschema %}

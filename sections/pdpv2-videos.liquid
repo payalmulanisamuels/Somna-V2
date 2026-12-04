@@ -1,0 +1,68 @@
+{%- comment -%} Product page v2: "Why people switch" video row (navy). Videos play with controls; nothing loads until played. {%- endcomment -%}
+{%- render 'pdpv2-head' -%}
+{%- assign s = section.settings -%}
+<section class="pv2 pv2-videos">
+  <div class="pv2__wrap">
+    {%- if s.eyebrow != blank -%}<div class="pv2__eyebrow">{{ s.eyebrow }}</div>{%- endif -%}
+    {%- if s.heading != blank -%}<h2>{{ s.heading }}</h2>{%- endif -%}
+  </div>
+  <div class="pv2-videos__row pv2__no-sb">
+    {%- for block in section.blocks -%}
+      {%- assign b = block.settings -%}
+      <div class="pv2-videos__card" {{ block.shopify_attributes }}>
+        {%- if b.video != blank -%}
+          {{ b.video | video_tag: controls: true, playsinline: true, preload: 'none', image_size: '420x' }}
+        {%- elsif b.video_asset != blank -%}
+          {%- assign poster = '' -%}
+          {%- if b.poster != blank -%}{%- assign poster = b.poster | image_url: width: 420 -%}{%- elsif b.poster_asset != blank -%}{%- assign poster = b.poster_asset | asset_url -%}{%- endif -%}
+          <video src="{{ b.video_asset | asset_url }}"{% if poster != '' %} poster="{{ poster }}"{% endif %} controls playsinline preload="none" aria-label="{{ b.caption | escape }}"></video>
+        {%- endif -%}
+        {%- if b.caption != blank -%}<p>{{ b.caption }}</p>{%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+  {%- if s.note != blank -%}<div class="pv2-videos__note">{{ s.note }}</div>{%- endif -%}
+</section>
+<script>
+  /* one video at a time */
+  document.addEventListener('play', (e) => {
+    if (!e.target.closest || !e.target.closest('.pv2-videos')) return;
+    document.querySelectorAll('.pv2-videos video').forEach((v) => { if (v !== e.target) v.pause(); });
+  }, true);
+</script>
+{% stylesheet %}
+  .pv2-videos { padding: 44px 0; background: var(--pv2-navy); color: #fff; }
+  .pv2-videos .pv2__eyebrow { color: var(--pv2-peri); }
+  .pv2 .pv2-videos h2 { font-size: 38px; margin-top: 6px; }
+  .pv2-videos__row { display: flex; gap: 12px; overflow-x: auto; padding: 18px 18px 4px; max-width: var(--pv2-wrap); margin: 0 auto; }
+  .pv2-videos__card { flex: 0 0 200px; }
+  .pv2-videos__card video { width: 200px; height: 250px; object-fit: cover; border-radius: 16px; background: #1b2150; }
+  .pv2-videos__card p { margin: 8px 0 0; font-size: 13px; color: #cfd6f7; }
+  .pv2-videos__note { max-width: var(--pv2-wrap); margin: 10px auto 0; padding: 0 18px; font-size: 11px; color: #9aa3d6; }
+  @media (min-width: 900px) {
+    .pv2-videos { padding: 72px 0; }
+    .pv2-videos__row { justify-content: center; padding: 24px 18px 4px; }
+    .pv2-videos__card { flex-basis: 210px; }
+    .pv2-videos__card video { width: 210px; height: 262px; }
+  }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "PDP v2 videos",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Watch" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Why people switch to SOMNA" },
+    { "type": "text", "id": "note", "label": "Note under the videos", "default": "Some videos are created with AI." }
+  ],
+  "blocks": [
+    { "type": "video", "name": "Video", "settings": [
+      { "type": "video", "id": "video", "label": "Video" },
+      { "type": "text", "id": "video_asset", "label": "Theme video file (used when no video is chosen)" },
+      { "type": "image_picker", "id": "poster", "label": "Cover image" },
+      { "type": "text", "id": "poster_asset", "label": "Theme cover file" },
+      { "type": "text", "id": "caption", "label": "Caption", "default": "“Five seconds to put on”" }
+    ] }
+  ],
+  "presets": [{ "name": "PDP v2 videos" }]
+}
+{% endschema %}
