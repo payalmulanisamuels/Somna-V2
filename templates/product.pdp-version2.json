@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "ticker": {
@@ -13,19 +22,22 @@
         "item_2": {
           "type": "item",
           "settings": {
-            "text": "30-night money-back guarantee"
+            "text": "30-night money-back guarantee",
+            "stars": false
           }
         },
         "item_3": {
           "type": "item",
           "settings": {
-            "text": "3 free sleep guides with 2 bags"
+            "text": "3 free sleep guides with 2 bags",
+            "stars": false
           }
         },
         "item_4": {
           "type": "item",
           "settings": {
-            "text": "Drug-free & latex-free"
+            "text": "Drug-free & latex-free",
+            "stars": false
           }
         }
       },
@@ -37,7 +49,8 @@
       ],
       "settings": {
         "style": "ticker",
-        "speed": 30
+        "speed": 30,
+        "preview_product": ""
       }
     },
     "main": {
@@ -100,6 +113,8 @@
           "settings": {
             "title": "🚚 Shipping & Delivery",
             "open": false,
+            "video_asset": "",
+            "poster_asset": "",
             "content": "<p>We ship within the US. Orders arrive in 7–9 business days, and you get a tracking link by email as soon as your order ships.</p>"
           }
         },
@@ -108,6 +123,8 @@
           "settings": {
             "title": "🛡️ 30-Night Guarantee",
             "open": false,
+            "video_asset": "",
+            "poster_asset": "",
             "content": "<p>Try SOMNA for 30 nights. Not for you? Full refund within 30 nights of delivery, no need to send anything back.</p>"
           }
         }
@@ -124,8 +141,11 @@
         "accordion_9"
       ],
       "settings": {
+        "preview_product": "",
+        "rating_suffix": "from [count] happy sleepers",
         "title": "SOMNA Nasal Strips",
         "hook": "Quiet nights for both of you.",
+        "pack_label": "1. Choose your pack",
         "default_position": 2,
         "pack_name_1": "1 Bag",
         "pack_sub_1": "30 nights",
@@ -147,7 +167,19 @@
         "pack_note_3": "30 nights of each",
         "pack_nights_3": 30,
         "pack_both_3": true,
-        "pack_gift_3": ""
+        "pack_gift_3": "",
+        "save_label": "SAVE [pct]%",
+        "per_night_label": "a night",
+        "per_night_both_label": "a night for both",
+        "sub_title": "Subscribe & save [pct]%",
+        "sub_text": "Pay [sub] instead of [one]. Skip, pause or cancel anytime.",
+        "freq_label": "Deliver every",
+        "ships_label": "[every]",
+        "atc_label": "Add to cart",
+        "show_dynamic_checkout": true,
+        "show_sticky": true,
+        "sticky_sub_label": "Subscribe",
+        "error_label": "Couldn't add to cart. Please try again."
       }
     },
     "marquee": {
@@ -156,31 +188,36 @@
         "item_1": {
           "type": "item",
           "settings": {
-            "text": "Quiet nights ✦"
+            "text": "Quiet nights ✦",
+            "stars": false
           }
         },
         "item_2": {
           "type": "item",
           "settings": {
-            "text": "30-night guarantee ✦"
+            "text": "30-night guarantee ✦",
+            "stars": false
           }
         },
         "item_3": {
           "type": "item",
           "settings": {
-            "text": "Drug-free ✦"
+            "text": "Drug-free ✦",
+            "stars": false
           }
         },
         "item_4": {
           "type": "item",
           "settings": {
-            "text": "On in 10 seconds ✦"
+            "text": "On in 10 seconds ✦",
+            "stars": false
           }
         },
         "item_5": {
           "type": "item",
           "settings": {
-            "text": "Fresher mornings ✦"
+            "text": "Fresher mornings ✦",
+            "stars": false
           }
         }
       },
@@ -193,7 +230,8 @@
       ],
       "settings": {
         "style": "marquee",
-        "speed": 30
+        "speed": 30,
+        "preview_product": ""
       }
     },
     "problem": {
@@ -241,9 +279,11 @@
         "eyebrow": "Sound familiar?",
         "heading": "Mouth breathing is ruining your sleep",
         "text": "<p>A blocked nose makes you breathe through your mouth. The snoring starts, your mouth dries out, and the person next to you hears every breath.</p>",
+        "image_asset": "",
         "alt": "Before: blocked nose, mouth open. After: SOMNA strip on, nose open, breathing easy",
         "ratio": "1200 / 1508",
-        "placeholder_text": "Before / after image: choose it in this section (Image)."
+        "placeholder_text": "Before / after image: choose it in this section (Image).",
+        "preview_product": ""
       }
     },
     "how": {
@@ -285,7 +325,8 @@
         "heading": "On in 10 seconds.\nOff in the morning.",
         "text": "No charging, no app, no mouthpiece.",
         "pill": "☀️ Peel it off in the morning. No residue.",
-        "button_label": "Try it tonight"
+        "button_label": "Try it tonight",
+        "button_link": ""
       }
     },
     "fix": {
@@ -327,7 +368,9 @@
         "text": "<p>SOMNA gently lifts your nostrils from the outside, so you breathe through your nose and the room stays quiet.</p>",
         "image_asset": "pdpv2-fix.webp",
         "alt": "Man holding a SOMNA nasal strip, pouches on the table",
-        "ratio": "1 / 1"
+        "ratio": "1 / 1",
+        "placeholder_text": "Choose an image",
+        "preview_product": ""
       }
     },
     "hope": {
@@ -372,7 +415,9 @@
         "text": "<p>Easier breathing, quieter nights, and mornings that start with energy instead of coffee.</p>",
         "image_asset": "pdpv2-wake-up.webp",
         "alt": "Woman smiling and holding a SOMNA Strips pouch",
-        "ratio": "4 / 5"
+        "ratio": "4 / 5",
+        "placeholder_text": "Choose an image",
+        "preview_product": ""
       }
     },
     "social": {
@@ -385,7 +430,8 @@
         "heading_accent": "SOMNA Nasal Strips",
         "photo_asset": "pdpv2-sleeping-better.webp",
         "photo_alt": "Man waking up rested with a SOMNA nasal strip",
-        "button_label": "Shop now"
+        "button_label": "Shop now",
+        "button_link": ""
       }
     },
     "videos": {
@@ -452,7 +498,8 @@
         "based": "Based on [count] reviews · [rating] average",
         "min_stars": 4,
         "verified_label": "Verified buyer",
-        "more_label": "See more reviews"
+        "more_label": "See more reviews",
+        "preview_product": ""
       }
     },
     "faq": {
@@ -510,7 +557,11 @@
         "question_6"
       ],
       "settings": {
-        "heading": "Questions? We’ve got you"
+        "heading": "Questions? We’ve got you",
+        "seal_number": "30",
+        "seal_word": "NIGHTS",
+        "guar_title": "30-Night Money-Back Guarantee",
+        "guar_text": "Try SOMNA for 30 nights. Not for you? Full refund, no need to send anything back."
       }
     }
   },
