@@ -92,6 +92,10 @@
   if image == blank and src != 'settings'
     assign has_media = false
   endif
+  # a section tied to product content shows no empty image box for products without an image
+  if image == blank and s.source != 'none' and s.image_asset == blank
+    assign has_media = false
+  endif
   if image == blank and s.image_asset == blank and s.placeholder_text == blank
     assign has_media = false
   endif

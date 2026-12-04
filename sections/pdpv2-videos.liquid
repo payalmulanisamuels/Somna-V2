@@ -31,7 +31,7 @@
           {%- else -%}
             {%- assign pst = nil -%}
             {%- for pm in posters -%}{%- if forloop.index0 == i -%}{%- assign pst = pm -%}{%- endif -%}{%- endfor -%}
-            <video src="{{ f.url }}"{% if pst != blank %} poster="{{ pst | image_url: width: 420 }}"{% endif %} controls playsinline preload="none" aria-label="{{ caps[i] | default: f.alt | escape }}" data-posters="{{ posters.size }}"></video>
+            <video src="{{ f.url }}"{% if pst != blank %} poster="{{ pst | image_url: width: 420 }}"{% endif %} controls playsinline preload="none" aria-label="{{ caps[i] | default: f.alt | escape }}"></video>
           {%- endif -%}
           {%- if caps[i] != blank -%}<p>{{ caps[i] }}</p>{%- endif -%}
         </div>
