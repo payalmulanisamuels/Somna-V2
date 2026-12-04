@@ -100,7 +100,7 @@
       {%- comment -%} buy box {%- endcomment -%}
       <div class="pv2-buy">
         {%- if rating != blank -%}
-          <div class="pv2-buy__rating"><span class="pv2__stars" aria-hidden="true">★★★★★</span><b>{{ rating }}/5</b><span>{{ s.rating_suffix | replace: '[count]', rcount }}</span></div>
+          <a class="pv2-buy__rating" href="#reviews" data-to-reviews aria-label="{{ rating }} out of 5, {{ rcount }} reviews. Go to reviews"><span class="pv2__stars" aria-hidden="true">★★★★★</span><b>{{ rating }}/5</b><span>{{ s.rating_suffix | replace: '[count]', rcount }}</span></a>
         {%- endif -%}
         <div>
           <h1 class="pv2-buy__title">{{ title }}</h1>
@@ -379,6 +379,15 @@
       el.textContent = `${f(add(Number(el.dataset.etaMin) || 7))} – ${f(add(Number(el.dataset.etaMax) || 9))}`;
     });
 
+    /* rating line: smooth scroll to the reviews section on this page (the live theme's reviews, else Customer Ratings) */
+    const toRev = $('[data-to-reviews]');
+    if (toRev) toRev.addEventListener('click', (e) => {
+      const target = document.querySelector('[id^="shopify-section-"][id$="__reviews"]:not([hidden])') || document.getElementById('reviews') || document.querySelector('.jdgm-widget, #judgeme_product_reviews');
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
     /* add to cart */
     const form = $('[data-form]'); const err = $('[data-error]');
     async function add(btn) {
@@ -422,7 +431,9 @@
   .pv2-gal__thumb.is-on { border-color: var(--pv2-navy); }
   .pv2-gal__thumb img { width: 100%; height: 100%; object-fit: cover; border-radius: 7px; }
   .pv2-buy { padding: 16px 18px 0; display: flex; flex-direction: column; gap: 14px; }
-  .pv2-buy__rating { display: flex; align-items: center; gap: 8px; font-size: 14px; flex-wrap: wrap; }
+  .pv2-buy__rating { display: flex; align-items: center; gap: 8px; font-size: 14px; flex-wrap: wrap; width: fit-content; color: inherit; text-decoration: none; cursor: pointer; }
+  .pv2-buy__rating:hover span:last-child { text-decoration: underline; }
+  [id^="shopify-section-"][id$="__reviews"] { scroll-margin-top: calc(var(--header-height, 64px) + 12px); }
   .pv2-buy__rating .pv2__stars { font-size: 17px; }
   .pv2-buy__rating span:last-child { color: var(--pv2-muted); }
   .pv2 .pv2-buy__title { font-size: 40px; }
