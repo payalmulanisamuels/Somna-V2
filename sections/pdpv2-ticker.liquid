@@ -31,6 +31,7 @@
 {%- capture items -%}
   {%- if plist.size > 0 -%}
   {%- for t0 in plist -%}
+    {%- if t0 contains '[rating]' and rating == blank or t0 contains '[count]' and count == blank -%}{%- continue -%}{%- endif -%}
     {%- assign t = t0 | replace: '[rating]', rating | replace: '[count]', count -%}
     {%- assign stars = false -%}
     {%- if t contains '[stars]' -%}{%- assign stars = true -%}{%- assign t = t | remove: '[stars]' | strip -%}{%- endif -%}
@@ -42,7 +43,9 @@
   {%- endfor -%}
   {%- else -%}
   {%- for block in section.blocks -%}
-    {%- assign t = block.settings.text | replace: '[rating]', rating | replace: '[count]', count -%}
+    {%- assign t0 = block.settings.text -%}
+    {%- if t0 contains '[rating]' and rating == blank or t0 contains '[count]' and count == blank -%}{%- continue -%}{%- endif -%}
+    {%- assign t = t0 | replace: '[rating]', rating | replace: '[count]', count -%}
     {%- if t contains '[rating]' or t contains '[count]' or t == blank -%}{%- continue -%}{%- endif -%}
     {%- assign sep = false -%}
     {%- assign t_last = t | strip | slice: -1 -%}
