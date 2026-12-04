@@ -101,7 +101,7 @@
             <button type="button" class="pv2-pack{% if on %} is-on{% endif %}" role="radio" aria-checked="{{ on }}" data-pack="{{ forloop.index0 }}"{% unless v.available %} disabled{% endunless %}>
               {%- if s[k_tag] != blank -%}<span class="pv2-pack__tag">{{ s[k_tag] }}</span>{%- endif -%}
               <span class="pv2-pack__radio"></span>
-              <span class="pv2-pack__body"><span class="pv2-pack__name">{{ s[k_name] | default: v.title }}</span>{% if s[k_sub] != blank %}<span class="pv2-pack__sub">{{ s[k_sub] }}</span>{% endif %}{% unless v.available %}<span class="pv2-pack__sub">{{ s.sold_out_label }}</span>{% endunless %}</span>
+              <span class="pv2-pack__body"><span class="pv2-pack__name">{{ s[k_name] | default: v.title }}</span>{% if s[k_sub] != blank %}<span class="pv2-pack__sub">{{ s[k_sub] }}</span>{% endif %}{% unless v.available %}<span class="pv2-pack__sub">Sold out</span>{% endunless %}</span>
               <span class="pv2-pack__price"><span data-pp>{{ v.price | money }}</span>{% if v.compare_at_price > v.price %}<s>{{ v.compare_at_price | money }}</s>{% endif %}</span>
             </button>
           {%- endfor -%}
@@ -197,7 +197,7 @@
       "labels": {
         "save": {{ s.save_label | json }}, "perNight": {{ s.per_night_label | json }}, "perNightBoth": {{ s.per_night_both_label | json }},
         "ships": {{ s.ships_label | json }}, "subTitle": {{ s.sub_title | json }}, "subText": {{ s.sub_text | json }},
-        "subscribe": {{ s.sticky_sub_label | json }}, "added": {{ s.added_label | json }}, "error": {{ s.error_label | json }}
+        "subscribe": {{ s.sticky_sub_label | json }}, "error": {{ s.error_label | json }}
       }
     }
   </script>
@@ -430,7 +430,6 @@
     { "type": "number", "id": "pack_nights_3", "label": "Pack 3 nights", "default": 30 },
     { "type": "checkbox", "id": "pack_both_3", "label": "Pack 3 is for both", "default": true },
     { "type": "text", "id": "pack_gift_3", "label": "Pack 3 gift line" },
-    { "type": "text", "id": "sold_out_label", "label": "Sold out label", "default": "Sold out" },
     { "type": "header", "content": "Price and Subscribe & save" },
     { "type": "text", "id": "save_label", "label": "Save badge", "default": "SAVE [pct]%", "info": "[pct] = % off the compare-at price." },
     { "type": "text", "id": "per_night_label", "label": "Price a night", "default": "a night" },
@@ -444,7 +443,6 @@
     { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Shop Pay / dynamic checkout button", "default": true },
     { "type": "checkbox", "id": "show_sticky", "label": "Sticky add to cart on mobile", "default": true },
     { "type": "text", "id": "sticky_sub_label", "label": "Sticky bar: subscribe word", "default": "Subscribe" },
-    { "type": "text", "id": "added_label", "label": "Added message", "default": "Added to cart" },
     { "type": "text", "id": "error_label", "label": "Error message", "default": "Couldn't add to cart. Please try again." }
   ],
   "blocks": [
