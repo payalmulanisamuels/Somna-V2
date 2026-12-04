@@ -51,6 +51,10 @@
   endfor
   assign fb_rules = settings.somna_first_box_off | newline_to_br | split: '<br />'
   assign cur_once = current.price | times: once_factor | divided_by: 100
+  # a variant's "PDP v2 – One-time price" (e.g. 14.95) replaces the sale % maths
+  if current.metafields.custom.pdpv2_once_price.value != blank
+    assign cur_once = current.metafields.custom.pdpv2_once_price.value | times: 100 | round
+  endif
   assign cur_was = current.compare_at_price | default: 0
   if current.price > cur_was
     assign cur_was = current.price
@@ -141,6 +145,9 @@
               <span class="pv2-pack__body"><span class="pv2-pack__name">{{ s[k_name] | default: v.title }}</span>{% if s[k_sub] != blank %}<span class="pv2-pack__sub">{{ s[k_sub] }}</span>{% endif %}{% unless v.available %}<span class="pv2-pack__sub">Sold out</span>{% endunless %}</span>
               {%- liquid
                 assign v_once = v.price | times: once_factor | divided_by: 100
+                if v.metafields.custom.pdpv2_once_price.value != blank
+                  assign v_once = v.metafields.custom.pdpv2_once_price.value | times: 100 | round
+                endif
                 assign v_was = v.compare_at_price | default: 0
                 if v.price > v_was
                   assign v_was = v.price
@@ -233,6 +240,9 @@
           -%}
           {%- liquid
             assign v_once = v.price | times: once_factor | divided_by: 100
+            if v.metafields.custom.pdpv2_once_price.value != blank
+              assign v_once = v.metafields.custom.pdpv2_once_price.value | times: 100 | round
+            endif
             assign v_was = v.compare_at_price | default: 0
             if v.price > v_was
               assign v_was = v.price
