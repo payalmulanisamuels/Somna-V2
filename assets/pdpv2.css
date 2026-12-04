@@ -75,3 +75,12 @@
   .pv2-marquee .pv2-track__item { font-size: 26px; }
 }
 @media (prefers-reduced-motion: reduce) { .pv2-track { animation: none; } }
+
+/* link buttons (Try it tonight, Shop now): keep the white text in every state — the theme's link colours must not win */
+.pv2 a.pv2__btn--atc,
+.pv2 a.pv2__btn--atc:link,
+.pv2 a.pv2__btn--atc:visited,
+.pv2 a.pv2__btn--atc:hover,
+.pv2 a.pv2__btn--atc:focus,
+.pv2 a.pv2__btn--atc:active { color: #fff !important; -webkit-text-fill-color: #fff; text-decoration: none; }
+.pv2 a.pv2__btn--atc:hover { opacity: 0.92; }
