@@ -36,12 +36,50 @@
         # pack line from PDP v2 – Packs, e.g. "2 Sets · 60 nights"
         assign lbl = ''
         assign vid = v.id | append: ''
+        assign c_pos = 0
+        for o in pp.options_with_values
+          assign oname = o.name | downcase
+          if oname contains 'colo'
+            assign c_pos = forloop.index
+          endif
+        endfor
+        assign v_key = ''
+        assign v_col = ''
+        for ov in v.options
+          if forloop.index == c_pos
+            assign v_col = ov
+          else
+            assign v_key = v_key | append: ov | append: '|'
+          endif
+        endfor
         for pk in pp.metafields.custom.pdpv2_packs.value
           assign pkv = pk.variant | append: ''
+          assign hit = false
           if pkv == vid
+            assign hit = true
+          elsif c_pos > 0
+            for pv in pp.variants
+              assign pvid = pv.id | append: ''
+              if pvid == pkv
+                assign p_key = ''
+                for ov in pv.options
+                  unless forloop.index == c_pos
+                    assign p_key = p_key | append: ov | append: '|'
+                  endunless
+                endfor
+                if p_key == v_key
+                  assign hit = true
+                endif
+              endif
+            endfor
+          endif
+          if hit
             assign lbl = pk.name
             if pk.nights > 0
               assign lbl = lbl | append: ' · ' | append: pk.nights | append: ' ' | append: s.nights_word
+            endif
+            if v_col != ''
+              assign lbl = v_col | append: ' · ' | append: lbl
             endif
           endif
         endfor
