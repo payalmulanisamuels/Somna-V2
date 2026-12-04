@@ -371,7 +371,7 @@
               for r in fb_rules
                 assign r_parts = r | split: '='
                 assign r_title = r_parts.first | strip
-                if r_parts.size > 1 and r_title == v.title
+                if r_parts.size > 1 and r_title == v.title or r_parts.size > 1 and v.options contains r_title
                   assign fb = r_parts.last | strip | times: 100 | round
                 endif
               endfor

@@ -90,9 +90,10 @@
     "somna_once_discount": 60,
     "somna_first_box_products": [
       "nasal-strips",
-      "mouth-tape"
+      "mouth-tape",
+      "sleep-bundle"
     ],
-    "somna_first_box_off": "1 Bag = 10\n2 Bags = 20\nStrips + Mouth Tape = 0",
+    "somna_first_box_off": "1 Bag = 10\n2 Bags = 20\nStrips + Mouth Tape = 0\n1 Set = 2.01\n2 Sets = 9.01\n3 Sets = 20.01",
     "quick_add_background": "{{ settings.color_palette.background }}",
     "quick_add_text": "{{ settings.color_palette.foreground }}",
     "product_corner_radius": 0,

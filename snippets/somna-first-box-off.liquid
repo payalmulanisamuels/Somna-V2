@@ -24,7 +24,8 @@
       assign fb_parts = fb_ln | split: '='
       if fb_parts.size == 2
         assign fb_name = fb_parts[0] | strip
-        if fb_name == variant.title
+        # matches the whole variant title (1 Bag) or one option value (Blue / 2 Sets → 2 Sets)
+        if fb_name == variant.title or variant.options contains fb_name
           assign fb_cents = fb_parts[1] | strip | times: 100 | round
         endif
       endif
