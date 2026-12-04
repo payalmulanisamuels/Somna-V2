@@ -44,7 +44,8 @@
         "divider_color": "{{ settings.color_palette.color2 }}",
         "padding-block-start": 10,
         "padding-block-end": 10
-      }
+      },
+      "disabled": true
     },
     "somna_quiz_bar": {
       "type": "somna-quiz-bar",
@@ -168,9 +169,58 @@
         "tile_color": "#262c52",
         "muted_color": "#c3c9e8"
       }
+    },
+    "pdpv2_top_bar": {
+      "type": "pdpv2-ticker",
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "text": "Rated [rating]/5 by [count] sleepers",
+            "stars": true
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "text": "30-night money-back guarantee",
+            "stars": false
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "text": "3 free sleep guides with 2 bags",
+            "stars": false
+          }
+        },
+        "item_4": {
+          "type": "item",
+          "settings": {
+            "text": "Drug-free & latex-free",
+            "stars": false
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4"
+      ],
+      "settings": {
+        "style": "ticker",
+        "speed": 40,
+        "preview_product": "",
+        "top": true,
+        "top_bg": "#afbdf8",
+        "top_color": "#000000",
+        "product_list": "ticker"
+      }
     }
   },
   "order": [
+    "pdpv2_top_bar",
     "header_announcements_9jGBFp",
     "somna_quiz_bar",
     "header_section",

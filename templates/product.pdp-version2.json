@@ -55,7 +55,8 @@
         "top_bg": "#afbdf8",
         "top_color": "#000000",
         "product_list": "ticker"
-      }
+      },
+      "disabled": true
     },
     "main": {
       "type": "pdpv2-main",
