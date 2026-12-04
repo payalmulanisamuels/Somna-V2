@@ -28,6 +28,9 @@
   endcapture
   assign once_off = once_off | strip | plus: 0
   assign once = 100 | minus: once_off | times: hv.price | divided_by: 100
+  if hv.metafields.custom.pdpv2_once_price.value != blank
+    assign once = hv.metafields.custom.pdpv2_once_price.value | times: 100 | round
+  endif
 -%}
 {%- if pill != blank -%}<p class="somna-sale-hero-pill">{{ pill | escape }}</p>{%- endif -%}
 {%- if line != blank -%}

@@ -91,6 +91,9 @@
                   endfor
                 endif
                 assign once = v.price | times: once_factor | round
+                if v.metafields.custom.pdpv2_once_price.value != blank
+                  assign once = v.metafields.custom.pdpv2_once_price.value | times: 100 | round
+                endif
                 if size_label == 'Default Title'
                   assign size_text = s.single_size | replace: '[nights]', nights
                 else
@@ -172,6 +175,9 @@
                 endfor
               endif
               assign once = v.price | times: once_factor | round
+              if v.metafields.custom.pdpv2_once_price.value != blank
+                assign once = v.metafields.custom.pdpv2_once_price.value | times: 100 | round
+              endif
               if size_label == 'Default Title'
                 assign size_text = s.single_size | replace: '[nights]', nights
               else

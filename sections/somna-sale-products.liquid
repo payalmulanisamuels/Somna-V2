@@ -123,6 +123,9 @@
                     endfor
                   endif
                   assign once = v.price | times: once_factor | round
+                  if v.metafields.custom.pdpv2_once_price.value != blank
+                    assign once = v.metafields.custom.pdpv2_once_price.value | times: 100 | round
+                  endif
                   assign full = v.compare_at_price | default: 0
                   if full <= v.price
                     assign full = v.price
