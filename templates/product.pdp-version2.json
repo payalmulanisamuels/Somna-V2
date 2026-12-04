@@ -49,8 +49,11 @@
       ],
       "settings": {
         "style": "ticker",
-        "speed": 30,
-        "preview_product": ""
+        "speed": 40,
+        "preview_product": "",
+        "top": true,
+        "top_bg": "#afbdf8",
+        "top_color": "#000000"
       }
     },
     "main": {
