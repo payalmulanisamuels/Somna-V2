@@ -84,3 +84,7 @@
 .pv2 a.pv2__btn--atc:focus,
 .pv2 a.pv2__btn--atc:active { color: #fff !important; -webkit-text-fill-color: #fff; text-decoration: none; }
 .pv2 a.pv2__btn--atc:hover { opacity: 0.92; }
+
+/* items ending in ✦: the star sits centred between two items, with the same space on both sides */
+.pv2 .pv2-track__item.pv2-track__item--sep { padding: 0; }
+.pv2 .pv2-track__item.pv2-track__item--sep::after { content: "✦"; display: inline-flex; align-items: center; margin: 0 28px; font-size: 0.8em; line-height: 1; transform: translateY(-0.04em); }

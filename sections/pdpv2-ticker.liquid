@@ -35,18 +35,24 @@
     {%- assign stars = false -%}
     {%- if t contains '[stars]' -%}{%- assign stars = true -%}{%- assign t = t | remove: '[stars]' | strip -%}{%- endif -%}
     {%- if t contains '[rating]' or t contains '[count]' or t == blank -%}{%- continue -%}{%- endif -%}
-    <span class="pv2-track__item">{% if stars %}<span class="pv2__stars" aria-hidden="true">★★★★★</span>{% endif %}{{ t }}</span>
+    {%- assign sep = false -%}
+    {%- assign t_last = t | strip | slice: -1 -%}
+    {%- if t_last == '✦' -%}{%- assign sep = true -%}{%- assign t = t | strip | remove_last: '✦' | strip -%}{%- endif -%}
+    <span class="pv2-track__item{% if sep %} pv2-track__item--sep{% endif %}">{% if stars %}<span class="pv2__stars" aria-hidden="true">★★★★★</span>{% endif %}{{ t }}</span>
   {%- endfor -%}
   {%- else -%}
   {%- for block in section.blocks -%}
     {%- assign t = block.settings.text | replace: '[rating]', rating | replace: '[count]', count -%}
     {%- if t contains '[rating]' or t contains '[count]' or t == blank -%}{%- continue -%}{%- endif -%}
-    <span class="pv2-track__item" {{ block.shopify_attributes }}>{% if block.settings.stars %}<span class="pv2__stars" aria-hidden="true">★★★★★</span>{% endif %}{{ t }}</span>
+    {%- assign sep = false -%}
+    {%- assign t_last = t | strip | slice: -1 -%}
+    {%- if t_last == '✦' -%}{%- assign sep = true -%}{%- assign t = t | strip | remove_last: '✦' | strip -%}{%- endif -%}
+    <span class="pv2-track__item{% if sep %} pv2-track__item--sep{% endif %}" {{ block.shopify_attributes }}>{% if block.settings.stars %}<span class="pv2__stars" aria-hidden="true">★★★★★</span>{% endif %}{{ t }}</span>
   {%- endfor -%}
   {%- endif -%}
 {%- endcapture -%}
 <div class="pv2 {% if s.style == 'marquee' %}pv2-marquee{% else %}pv2-ticker{% endif %}{% if s.style == 'ticker' and s.top %} pv2-ticker--top{% endif %}" id="pv2-ticker-{{ section.id }}" style="--pv2-speed: {{ s.speed }}s;">
-  <div class="pv2-track">{{ items }}{{ items | replace: 'class="pv2-track__item"', 'class="pv2-track__item" aria-hidden="true"' }}</div>
+  <div class="pv2-track">{{ items }}{{ items | replace: '<span class="pv2-track__item', '<span aria-hidden="true" class="pv2-track__item' }}</div>
 </div>
 {%- if s.style == 'ticker' and s.top -%}
   <style>
