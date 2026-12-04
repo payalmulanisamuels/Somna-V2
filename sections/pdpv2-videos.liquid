@@ -29,7 +29,9 @@
           {%- if f.media_type == 'video' -%}
             {{ f | video_tag: controls: true, playsinline: true, preload: 'none', image_size: '420x' }}
           {%- else -%}
-            <video src="{{ f.url }}"{% if posters[i] != blank %} poster="{{ posters[i] | image_url: width: 420 }}"{% endif %} controls playsinline preload="none" aria-label="{{ caps[i] | default: f.alt | escape }}"></video>
+            {%- assign pst = nil -%}
+            {%- for pm in posters -%}{%- if forloop.index0 == i -%}{%- assign pst = pm -%}{%- endif -%}{%- endfor -%}
+            <video src="{{ f.url }}"{% if pst != blank %} poster="{{ pst | image_url: width: 420 }}"{% endif %} controls playsinline preload="none" aria-label="{{ caps[i] | default: f.alt | escape }}" data-posters="{{ posters.size }}"></video>
           {%- endif -%}
           {%- if caps[i] != blank -%}<p>{{ caps[i] }}</p>{%- endif -%}
         </div>
