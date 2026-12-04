@@ -269,7 +269,7 @@
         $('[data-subtitle]').textContent = fill(L.subTitle, { pct: pct(subP, p.compare) });
         $('[data-subtext]').textContent = fill(L.subText, { sub: money(subP), one: money(p.price) });
         $('[data-freq]').hidden = !S.sub;
-        const opts = p.plans.map((x, i) => `<option value="${i}">${x.label.replace(/</g, '&lt;')}</option>`).join('');
+        const opts = p.plans.map((x, i) => `<option value="${i}">${x.label.replace(/^deliver every\s*/i, '').replace(/</g, '&lt;')}</option>`).join('');
         if (sel.dataset.for !== String(p.id)) { sel.innerHTML = opts; sel.dataset.for = p.id; }
         sel.value = String(Math.min(S.plan, Math.max(p.plans.length - 1, 0)));
       }
