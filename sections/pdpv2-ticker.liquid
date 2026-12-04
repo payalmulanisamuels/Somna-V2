@@ -32,7 +32,7 @@
     /* this strip takes the place of the store announcement bar on this page */
     body:has(.pv2-ticker--top) [id*="__header_announcements"] { display: none !important; }
     /* higher specificity: pdpv2.css is linked again by later sections */
-    .pv2.pv2-ticker.pv2-ticker--top { height: auto; min-height: 0; padding: {{ s.top_padding }}px 0; background: {{ s.top_bg }}; color: {{ s.top_color }}; }
+    .pv2.pv2-ticker.pv2-ticker--top { flex: none; height: auto; min-height: 0; padding: {{ s.top_padding }}px 0; background: {{ s.top_bg }}; color: {{ s.top_color }}; }
     .pv2.pv2-ticker--top .pv2-track__item { padding: 0 32px; font-size: 0.875rem; font-weight: 700; line-height: 1.4; letter-spacing: normal; text-transform: uppercase; }
     .pv2.pv2-ticker--top .pv2__stars { color: inherit; }
   </style>
