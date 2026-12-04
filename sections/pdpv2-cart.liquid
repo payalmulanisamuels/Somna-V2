@@ -228,6 +228,16 @@
 
     /* the product section asks to open it after adding; the header cart icon opens it too */
     window.addEventListener('pv2:cart-open', (e) => open(e.detail && e.detail.name ? L.added.replace('[name]', e.detail.name) : ''));
+    /* the header cart icon: open this drawer instead of the theme's (its toggle is also neutralised on this page) */
+    const themeDrawer = document.getElementById('cart-drawer');
+    if (themeDrawer && typeof themeDrawer.toggle === 'function') {
+      themeDrawer.toggle = () => open();
+      const origOpen = themeDrawer.open && themeDrawer.open.bind(themeDrawer);
+      if (origOpen) themeDrawer.open = () => open();
+    }
+    customElements.whenDefined && customElements.whenDefined(themeDrawer ? themeDrawer.localName : 'div').then(() => {
+      if (themeDrawer) { themeDrawer.toggle = () => open(); themeDrawer.open = () => open(); }
+    });
     document.addEventListener('click', (e) => {
       const trig = e.target.closest('[data-testid="cart-drawer-trigger"], .header-actions__cart-icon, a[href$="/cart"]');
       if (!trig || root.contains(trig)) return;
