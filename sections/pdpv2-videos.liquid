@@ -1,12 +1,52 @@
 {%- comment -%} Product page v2: "Why people switch" video row (navy). Videos play with controls; nothing loads until played. {%- endcomment -%}
 {%- render 'pdpv2-head' -%}
-{%- assign s = section.settings -%}
+{%- liquid
+  assign s = section.settings
+  if product == blank
+    assign product = all_products[s.preview_product.handle]
+  endif
+  # videos: PDP v2 – Videos (+ covers, captions, note), then PDP – Videos, then this section's video blocks
+  assign mf = product.metafields.custom
+  assign v2 = mf.pdpv2_videos.value
+  assign old = mf.pdp_videos.value
+  assign posters = mf.pdpv2_video_posters.value
+  assign caps = mf.pdpv2_video_captions.value
+  assign note = s.note
+  if v2.size > 0 or old.size > 0
+    assign note = mf.pdpv2_videos_note.value
+  endif
+-%}
 <section class="pv2 pv2-videos">
   <div class="pv2__wrap">
     {%- if s.eyebrow != blank -%}<div class="pv2__eyebrow">{{ s.eyebrow }}</div>{%- endif -%}
     {%- if s.heading != blank -%}<h2>{{ s.heading }}</h2>{%- endif -%}
   </div>
   <div class="pv2-videos__row pv2__no-sb">
+    {%- if v2.size > 0 -%}
+      {%- for f in v2 -%}
+        {%- assign i = forloop.index0 -%}
+        <div class="pv2-videos__card">
+          {%- if f.media_type == 'video' -%}
+            {{ f | video_tag: controls: true, playsinline: true, preload: 'none', image_size: '420x' }}
+          {%- else -%}
+            <video src="{{ f.url }}"{% if posters[i] != blank %} poster="{{ posters[i] | image_url: width: 420 }}"{% endif %} controls playsinline preload="none" aria-label="{{ caps[i] | default: f.alt | escape }}"></video>
+          {%- endif -%}
+          {%- if caps[i] != blank -%}<p>{{ caps[i] }}</p>{%- endif -%}
+        </div>
+      {%- endfor -%}
+    {%- elsif old.size > 0 -%}
+      {%- for f in old -%}
+        {%- assign i = forloop.index0 -%}
+        <div class="pv2-videos__card">
+          {%- if f.media_type == 'video' -%}
+            {{ f | video_tag: controls: true, playsinline: true, preload: 'none', image_size: '420x' }}
+          {%- else -%}
+            <video src="{{ f.url }}" controls playsinline preload="none"></video>
+          {%- endif -%}
+          {%- if caps[i] != blank -%}<p>{{ caps[i] }}</p>{%- endif -%}
+        </div>
+      {%- endfor -%}
+    {%- else -%}
     {%- for block in section.blocks -%}
       {%- assign b = block.settings -%}
       <div class="pv2-videos__card" {{ block.shopify_attributes }}>
@@ -20,8 +60,9 @@
         {%- if b.caption != blank -%}<p>{{ b.caption }}</p>{%- endif -%}
       </div>
     {%- endfor -%}
+    {%- endif -%}
   </div>
-  {%- if s.note != blank -%}<div class="pv2-videos__note">{{ s.note }}</div>{%- endif -%}
+  {%- if note != blank -%}<div class="pv2-videos__note">{{ note }}</div>{%- endif -%}
 </section>
 <script>
   /* one video at a time */
@@ -50,6 +91,8 @@
 {
   "name": "PDP v2 videos",
   "settings": [
+    { "type": "paragraph", "content": "Videos come from the product's PDP v2 – Videos (with covers, captions and note), else PDP – Videos. The video blocks and note below are the fallback." },
+    { "type": "product", "id": "preview_product", "label": "Product (outside product pages)" },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Watch" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Why people switch to SOMNA" },
     { "type": "text", "id": "note", "label": "Note under the videos", "default": "Some videos are created with AI." }

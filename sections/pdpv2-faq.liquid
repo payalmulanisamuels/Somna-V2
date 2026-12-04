@@ -1,16 +1,32 @@
 {%- comment -%} Product page v2: FAQ + 30-night guarantee. {%- endcomment -%}
 {%- render 'pdpv2-head' -%}
-{%- assign s = section.settings -%}
+{%- liquid
+  assign s = section.settings
+  if product == blank
+    assign product = all_products[s.preview_product.handle]
+  endif
+  # questions: PDP v2 – FAQ, then FAQ, then this section's question blocks
+  assign qs = product.metafields.custom.pdpv2_faq.value | default: product.metafields.custom.faq.value
+-%}
 <section class="pv2 pv2-faq">
   <div class="pv2__wrap">
     {%- if s.heading != blank -%}<h2 class="pv2-faq__title">{{ s.heading }}</h2>{%- endif -%}
     <div class="pv2-faq__list">
+      {%- if qs.size > 0 -%}
+        {%- for q in qs -%}
+          <div class="pv2__acc">
+            <button type="button" class="pv2__acc-btn" aria-expanded="false" data-acc><span>{{ q.question.value }}</span><b aria-hidden="true">+</b></button>
+            <div class="pv2__acc-body" hidden><p>{{ q.answer_content.value }}</p></div>
+          </div>
+        {%- endfor -%}
+      {%- else -%}
       {%- for block in section.blocks -%}
         <div class="pv2__acc" {{ block.shopify_attributes }}>
           <button type="button" class="pv2__acc-btn" aria-expanded="false" data-acc><span>{{ block.settings.question }}</span><b aria-hidden="true">+</b></button>
           <div class="pv2__acc-body" hidden>{{ block.settings.answer }}</div>
         </div>
       {%- endfor -%}
+      {%- endif -%}
       {%- if s.guar_title != blank -%}
         <div class="pv2-faq__guar">
           <div class="pv2-faq__seal"><b>{{ s.seal_number }}</b><small>{{ s.seal_word }}</small></div>
@@ -45,6 +61,8 @@
 {
   "name": "PDP v2 FAQ",
   "settings": [
+    { "type": "paragraph", "content": "Questions come from the product's PDP v2 – FAQ, else FAQ. The question blocks are the fallback." },
+    { "type": "product", "id": "preview_product", "label": "Product (outside product pages)" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Questions? We’ve got you" },
     { "type": "header", "content": "Guarantee" },
     { "type": "text", "id": "seal_number", "label": "Seal number", "default": "30" },

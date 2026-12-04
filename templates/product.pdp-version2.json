@@ -108,7 +108,8 @@
             "open": true,
             "video_asset": "pdpv2-how-loop.mp4",
             "poster_asset": "pdpv2-how-poster.webp",
-            "content": "<p>Wash and dry your nose, peel off the backing, and press the strip across the bridge of your nose. Its flexible bands gently lift your nostrils open, so air flows easily all night. Peel it off in the morning.</p>"
+            "content": "<p>Wash and dry your nose, peel off the backing, and press the strip across the bridge of your nose. Its flexible bands gently lift your nostrils open, so air flows easily all night. Peel it off in the morning.</p>",
+            "use_product_how": true
           }
         },
         "accordion_8": {
@@ -146,7 +147,7 @@
       "settings": {
         "preview_product": "",
         "rating_suffix": "from [count] happy sleepers",
-        "title": "SOMNA Nasal Strips",
+        "title": "SOMNA [title]",
         "hook": "Quiet nights for both of you.",
         "pack_label": "1. Choose your pack",
         "default_position": 2,
@@ -286,7 +287,9 @@
         "alt": "Before: blocked nose, mouth open. After: SOMNA strip on, nose open, breathing easy",
         "ratio": "1200 / 1508",
         "placeholder_text": "Before / after image: choose it in this section (Image).",
-        "preview_product": ""
+        "preview_product": "",
+        "source": "problem",
+        "list_style": "chips"
       }
     },
     "how": {
@@ -369,11 +372,13 @@
         "eyebrow": "The fix",
         "heading": "One strip.\nInstant airflow.",
         "text": "<p>SOMNA gently lifts your nostrils from the outside, so you breathe through your nose and the room stays quiet.</p>",
-        "image_asset": "pdpv2-fix.webp",
+        "image_asset": "",
         "alt": "Man holding a SOMNA nasal strip, pouches on the table",
         "ratio": "1 / 1",
         "placeholder_text": "Choose an image",
-        "preview_product": ""
+        "preview_product": "",
+        "source": "fix",
+        "list_style": "tiles"
       }
     },
     "hope": {
@@ -416,11 +421,13 @@
         "eyebrow": "Imagine tomorrow",
         "heading": "Wake up rested.\nWake up ready.",
         "text": "<p>Easier breathing, quieter nights, and mornings that start with energy instead of coffee.</p>",
-        "image_asset": "pdpv2-wake-up.webp",
+        "image_asset": "",
         "alt": "Woman smiling and holding a SOMNA Strips pouch",
         "ratio": "4 / 5",
         "placeholder_text": "Choose an image",
-        "preview_product": ""
+        "preview_product": "",
+        "source": "hope",
+        "list_style": "none"
       }
     },
     "social": {
@@ -430,11 +437,12 @@
         "collage_asset": "pdpv2-review-collage.webp",
         "collage_alt": "Collage of SOMNA customer reviews",
         "heading": "Everybody’s sleeping better with",
-        "heading_accent": "SOMNA Nasal Strips",
+        "heading_accent": "SOMNA [title]",
         "photo_asset": "pdpv2-sleeping-better.webp",
         "photo_alt": "Man waking up rested with a SOMNA nasal strip",
         "button_label": "Shop now",
-        "button_link": ""
+        "button_link": "",
+        "fallback": false
       }
     },
     "videos": {

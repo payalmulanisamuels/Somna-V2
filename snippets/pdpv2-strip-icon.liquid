@@ -1,0 +1,11 @@
+{%- comment -%} Product page v2: the text without its leading emoji (see pdpv2-icon). {%- endcomment -%}
+{%- liquid
+  assign t = text | strip
+  assign first = t | split: ' ' | first
+  assign c = first | slice: 0
+  if 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789“"(' contains c
+    echo t
+  else
+    echo t | remove_first: first | strip
+  endif
+-%}

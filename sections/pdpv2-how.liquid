@@ -1,14 +1,50 @@
 {%- comment -%} Product page v2: How to use — heading, 3 step cards, pill, button. {%- endcomment -%}
 {%- render 'pdpv2-head' -%}
-{%- assign s = section.settings -%}
+{%- liquid
+  assign s = section.settings
+  if product == blank
+    assign product = all_products[s.preview_product.handle]
+  endif
+  # steps: PDP v2 – How to use section, then PDP – Steps section, then this section's step blocks
+  assign mf = product.metafields.custom
+  assign mo = mf.pdpv2_steps.value | default: mf.pdp_steps.value
+  assign eyebrow = s.eyebrow
+  assign heading = s.heading | newline_to_br
+  assign text = s.text
+  assign pill = s.pill
+  assign btn = s.button_label
+  assign btn_url = s.button_link | default: '#buy'
+  assign steps = ''
+  if mo != blank and mo.features.value.size > 0
+    assign eyebrow = mo.eyebrow.value
+    assign heading = mo.heading.value
+    if mo.heading_accent.value != blank
+      assign heading = heading | append: '<br>' | append: mo.heading_accent.value
+    endif
+    assign text = mo.text.value
+    assign pill = mo.label.value
+    assign btn = mo.button_label.value | default: s.button_label
+    assign btn_url = mo.button_url.value | default: btn_url
+    assign steps = mo.features.value
+  endif
+-%}
 <section class="pv2 pv2-story pv2-story--{{ s.bg }} pv2-how">
   <div class="pv2__wrap">
     <div class="pv2-how__head">
-      {%- if s.eyebrow != blank -%}<div class="pv2__eyebrow">{{ s.eyebrow }}</div>{%- endif -%}
-      {%- if s.heading != blank -%}<h2>{{ s.heading | newline_to_br }}</h2>{%- endif -%}
-      {%- if s.text != blank -%}<p class="pv2__lead">{{ s.text }}</p>{%- endif -%}
+      {%- if eyebrow != blank -%}<div class="pv2__eyebrow">{{ eyebrow }}</div>{%- endif -%}
+      {%- if heading != blank -%}<h2>{{ heading }}</h2>{%- endif -%}
+      {%- if text != blank -%}<p class="pv2__lead">{{ text }}</p>{%- endif -%}
     </div>
     <div class="pv2-how__steps">
+      {%- if steps != '' -%}
+        {%- for f in steps limit: 6 -%}
+          <div class="pv2-how__step">
+            {%- assign im = f.image.value -%}
+            {%- if im != blank -%}{{ im | image_url: width: 600 | image_tag: loading: 'lazy', sizes: '(min-width: 900px) 300px, 33vw', widths: '300, 450, 600', alt: im.alt | default: f.text.value | escape }}{%- endif -%}
+            <div><b><span>{{ forloop.index }}</span>{{ f.title.value }}</b><small>{{ f.text.value }}</small></div>
+          </div>
+        {%- endfor -%}
+      {%- else -%}
       {%- for block in section.blocks -%}
         {%- assign b = block.settings -%}
         <div class="pv2-how__step" {{ block.shopify_attributes }}>
@@ -20,9 +56,10 @@
           <div><b><span>{{ forloop.index }}</span>{{ b.title }}</b><small>{{ b.text }}</small></div>
         </div>
       {%- endfor -%}
+      {%- endif -%}
     </div>
-    {%- if s.pill != blank -%}<p class="pv2-how__pill">{{ s.pill }}</p>{%- endif -%}
-    {%- if s.button_label != blank -%}<a class="pv2__btn pv2__btn--atc pv2-how__cta" href="{{ s.button_link | default: '#buy' }}">{{ s.button_label }}</a>{%- endif -%}
+    {%- if pill != blank -%}<p class="pv2-how__pill">{{ pill }}</p>{%- endif -%}
+    {%- if btn != blank -%}<a class="pv2__btn pv2__btn--atc pv2-how__cta" href="{{ btn_url }}">{{ btn }}</a>{%- endif -%}
   </div>
 </section>
 {% stylesheet %}
@@ -48,6 +85,8 @@
   "name": "PDP v2 how to use",
   "settings": [
     { "type": "select", "id": "bg", "label": "Background", "options": [{ "value": "white", "label": "White" }, { "value": "lav", "label": "Lavender" }, { "value": "navy", "label": "Navy" }], "default": "lav" },
+    { "type": "paragraph", "content": "Content comes from the product's PDP v2 – How to use section, else PDP – Steps section. The fields and step blocks below are the fallback." },
+    { "type": "product", "id": "preview_product", "label": "Product (outside product pages)" },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "How to use" },
     { "type": "textarea", "id": "heading", "label": "Heading", "default": "On in 10 seconds.\nOff in the morning." },
     { "type": "text", "id": "text", "label": "Text", "default": "No charging, no app, no mouthpiece." },

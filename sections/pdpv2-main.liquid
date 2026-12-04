@@ -29,7 +29,16 @@
   assign perk_blocks = section.blocks | where: 'type', 'perk'
   assign trust_blocks = section.blocks | where: 'type', 'trust'
   assign acc_blocks = section.blocks | where: 'type', 'accordion'
-  assign title = s.title | default: product.title
+  assign title = s.title | default: '[title]' | replace: '[title]', product.title
+  assign mf = product.metafields.custom
+  # hook: PDP v2 – Hook line, then Sub Headline, then the section setting
+  assign hook = mf.pdpv2_hook.value | default: mf.sub_headline.value | default: s.hook
+  # benefits: PDP v2 – Benefits (emoji first), then PDP – Hero features, then the Benefit blocks
+  assign perks_v2 = mf.pdpv2_perks.value
+  assign perks_old = mf.pdp_hero_features.value
+  # How It Works dropdown: PDP v2 text/video, then the How it works section text and PDP – How it works video
+  assign how_text = mf.pdpv2_how_it_works.value | default: mf.pdp_how.value.text.value
+  assign how_file = mf.pdpv2_how_video.value | default: mf.how_it_works_video.value
   assign sid = section.id
 -%}
 <section class="pv2 pv2-main" id="buy" data-section="{{ sid }}">
@@ -72,9 +81,22 @@
         {%- endif -%}
         <div>
           <h1 class="pv2-buy__title">{{ title }}</h1>
-          {%- if s.hook != blank -%}<p class="pv2-buy__hook">{{ s.hook }}</p>{%- endif -%}
+          {%- if hook != blank -%}<p class="pv2-buy__hook">{{ hook }}</p>{%- endif -%}
         </div>
-        {%- if perk_blocks.size > 0 -%}
+        {%- if perks_v2.size > 0 -%}
+          <div class="pv2-buy__perks">
+            {%- for t in perks_v2 -%}
+              {%- capture ic -%}{% render 'pdpv2-icon', text: t %}{%- endcapture -%}
+              <div class="pv2-buy__perk"><i aria-hidden="true">{{ ic | default: '✓' }}</i>{% render 'pdpv2-strip-icon', text: t %}</div>
+            {%- endfor -%}
+          </div>
+        {%- elsif perks_old.size > 0 -%}
+          <div class="pv2-buy__perks">
+            {%- for f in perks_old -%}
+              <div class="pv2-buy__perk"><i aria-hidden="true">{% render 'pdpv2-icon', name: f.icon.value %}</i>{{ f.title.value }}</div>
+            {%- endfor -%}
+          </div>
+        {%- elsif perk_blocks.size > 0 -%}
           <div class="pv2-buy__perks">
             {%- for block in perk_blocks -%}
               <div class="pv2-buy__perk" {{ block.shopify_attributes }}><i aria-hidden="true">{{ block.settings.icon }}</i>{{ block.settings.text }}</div>
@@ -140,14 +162,20 @@
               <div class="pv2__acc" {{ block.shopify_attributes }}>
                 <button type="button" class="pv2__acc-btn" aria-expanded="{{ b.open }}" data-acc><span>{{ b.title }}</span><b aria-hidden="true">{% if b.open %}−{% else %}+{% endif %}</b></button>
                 <div class="pv2__acc-body"{% unless b.open %} hidden{% endunless %}>
-                  {%- if b.video != blank -%}
+                  {%- if b.use_product_how and how_file != blank -%}
+                    {%- if how_file.media_type == 'video' -%}
+                      <div class="pv2-buy__acc-media">{{ how_file | video_tag: autoplay: true, muted: true, loop: true, playsinline: true, controls: false, image_size: '900x' }}</div>
+                    {%- else -%}
+                      <div class="pv2-buy__acc-media"><video src="{{ how_file.url }}" autoplay muted loop playsinline preload="metadata" aria-label="{{ b.title | escape }}"></video></div>
+                    {%- endif -%}
+                  {%- elsif b.video != blank -%}
                     <div class="pv2-buy__acc-media">{{ b.video | video_tag: autoplay: true, muted: true, loop: true, playsinline: true, controls: false, image_size: '900x' }}</div>
                   {%- elsif b.video_asset != blank -%}
                     {%- assign poster = '' -%}
                     {%- if b.poster_asset != blank -%}{%- assign poster = b.poster_asset | asset_url -%}{%- endif -%}
                     <div class="pv2-buy__acc-media"><video src="{{ b.video_asset | asset_url }}"{% if poster != '' %} poster="{{ poster }}"{% endif %} autoplay muted loop playsinline preload="metadata" aria-label="{{ b.title | escape }}"></video></div>
                   {%- endif -%}
-                  {{ b.content }}
+                  {%- if b.use_product_how and how_text != blank -%}<p>{{ how_text | newline_to_br }}</p>{%- else -%}{{ b.content }}{%- endif -%}
                 </div>
               </div>
             {%- endfor -%}
@@ -404,8 +432,8 @@
     { "type": "product", "id": "preview_product", "label": "Product (only outside product pages)" },
     { "type": "header", "content": "Title" },
     { "type": "text", "id": "rating_suffix", "label": "After the rating", "default": "from [count] happy sleepers", "info": "Shows the product's real Judge.me rating. [count] = number of reviews." },
-    { "type": "text", "id": "title", "label": "Title", "info": "Empty = the product title." },
-    { "type": "text", "id": "hook", "label": "Hook line", "default": "Quiet nights for both of you." },
+    { "type": "text", "id": "title", "label": "Title", "default": "SOMNA [title]", "info": "[title] = the product title." },
+    { "type": "text", "id": "hook", "label": "Hook line (fallback)", "default": "Quiet nights for both of you.", "info": "Used when the product has no PDP v2 – Hook line and no Sub Headline." },
     { "type": "header", "content": "Packs (the product's first 3 variants)" },
     { "type": "text", "id": "pack_label", "label": "Label above the packs", "default": "1. Choose your pack" },
     { "type": "range", "id": "default_position", "label": "Pack selected first", "min": 1, "max": 3, "step": 1, "default": 2 },
@@ -446,7 +474,7 @@
     { "type": "text", "id": "error_label", "label": "Error message", "default": "Couldn't add to cart. Please try again." }
   ],
   "blocks": [
-    { "type": "perk", "name": "Benefit", "settings": [
+    { "type": "perk", "name": "Benefit (fallback)", "settings": [
       { "type": "text", "id": "icon", "label": "Emoji", "default": "🤫" },
       { "type": "text", "id": "text", "label": "Text", "default": "Quieter nights, happier partner beside you" }
     ] },
@@ -457,6 +485,7 @@
     { "type": "accordion", "name": "Accordion", "settings": [
       { "type": "text", "id": "title", "label": "Title", "default": "🚚 Shipping & Delivery" },
       { "type": "checkbox", "id": "open", "label": "Open at first", "default": false },
+      { "type": "checkbox", "id": "use_product_how", "label": "Use the product's How It Works text and video", "default": false, "info": "PDP v2 – How It Works text/video, else the How it works section text and PDP – How it works video. Falls back to the fields below." },
       { "type": "video", "id": "video", "label": "Video (optional)" },
       { "type": "text", "id": "video_asset", "label": "Theme video file (used when no video is chosen)", "info": "File name in the theme's assets, e.g. pdpv2-how-loop.mp4" },
       { "type": "text", "id": "poster_asset", "label": "Theme poster image file" },

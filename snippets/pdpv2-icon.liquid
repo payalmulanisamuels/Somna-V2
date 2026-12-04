@@ -1,0 +1,44 @@
+{%- comment -%}
+  Product page v2: emoji for a feature. Pass `text` (e.g. "🤫 Quieter nights") to print the leading emoji, or
+  `name` (an existing PDP feature icon name, e.g. Check) to print a matching emoji.
+{%- endcomment -%}
+{%- liquid
+  if name != blank
+    case name
+      when 'Check'
+        echo '✓'
+      when 'Cross'
+        echo '✕'
+      when 'Moon'
+        echo '🌙'
+      when 'Drug-free'
+        echo '🌿'
+      when 'Easier breathing'
+        echo '🌬️'
+      when 'Gentle on skin', 'Gentle adhesive'
+        echo '🤍'
+      when 'Easy peel', 'Easy peel-off'
+        echo '✋'
+      when 'Sits outside', 'Nose + lips'
+        echo '👃'
+      when 'Made for lips'
+        echo '👄'
+      when 'Layer'
+        echo '🧩'
+      when 'Shipping', 'Delivery'
+        echo '🚚'
+      when 'Cancel anytime'
+        echo '🔁'
+      when 'Pairs with'
+        echo '➕'
+      else
+        echo '✓'
+    endcase
+  elsif text != blank
+    assign first = text | strip | split: ' ' | first
+    assign c = first | slice: 0
+    unless 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789“"(' contains c
+      echo first
+    endunless
+  endif
+-%}

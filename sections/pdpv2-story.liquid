@@ -17,22 +17,110 @@
   assign chips = section.blocks | where: 'type', 'chip'
   assign icons = section.blocks | where: 'type', 'icon'
   assign stats = section.blocks | where: 'type', 'stat'
-  if s.image != blank
-    assign img_ratio = s.image.aspect_ratio
+  # content source: the product's PDP v2 metafield, then the existing PDP metafields, then this section's settings
+  assign mf = product.metafields.custom
+  assign src = 'settings'
+  assign eyebrow = s.eyebrow
+  assign heading = s.heading | newline_to_br
+  assign text = s.text
+  assign image = s.image
+  assign use_asset = true
+  assign pills = ''
+  assign feats = ''
+  assign feats_named = false
+  case s.source
+    when 'problem'
+      assign mo = mf.pdpv2_problem.value
+      assign old = mf.pdp_problem.value
+    when 'fix'
+      assign mo = mf.pdpv2_fix.value
+      assign old = mf.pdp_problem.value
+    when 'hope'
+      assign mo = mf.pdpv2_hope.value
+      assign old = nil
+    else
+      assign mo = nil
+      assign old = nil
+  endcase
+  if mo != blank
+    assign src = 'v2'
+    assign use_asset = false
+    assign eyebrow = mo.eyebrow.value
+    assign heading = mo.heading.value
+    if mo.heading_accent.value != blank
+      assign heading = heading | append: '<br>' | append: mo.heading_accent.value
+    endif
+    assign text = mo.text.value | newline_to_br | prepend: '<p>' | append: '</p>'
+    assign image = mo.image.value
+    assign pills = mo.pills.value
+    assign feats = mo.features.value
+  elsif old != blank
+    assign src = 'existing'
+    assign use_asset = false
+    if s.source == 'fix'
+      # the fix half of PDP – Problem section, with the heading and text of PDP – How it works
+      assign how = mf.pdp_how.value
+      assign eyebrow = old.label_after.value | default: s.eyebrow
+      if how != blank
+        assign heading = how.heading.value
+        if how.heading_accent.value != blank
+          assign heading = heading | append: '<br>' | append: how.heading_accent.value
+        endif
+        assign text = how.text.value | newline_to_br | prepend: '<p>' | append: '</p>'
+      endif
+      assign image = old.image_after.value
+      assign feats = old.features_after.value
+    else
+      assign eyebrow = old.eyebrow.value
+      assign heading = old.heading.value
+      if old.heading_accent.value != blank
+        assign heading = heading | append: '<br>' | append: old.heading_accent.value
+      endif
+      assign text = old.text.value | newline_to_br | prepend: '<p>' | append: '</p>'
+      assign image = old.image.value
+      assign pills = old.pills.value
+      assign feats = old.features.value
+    endif
+    assign feats_named = true
+  endif
+  if image != blank
+    assign img_ratio = image.aspect_ratio
   else
     assign img_ratio = s.ratio
   endif
+  assign has_media = true
+  if image == blank and src != 'settings'
+    assign has_media = false
+  endif
+  if image == blank and s.image_asset == blank and s.placeholder_text == blank
+    assign has_media = false
+  endif
 -%}
-<section class="pv2 pv2-story pv2-story--{{ s.bg }}{% if s.image_side == 'left' %} pv2-story--img-left{% endif %}{% if s.mobile_media_first %} pv2-story--mfirst{% endif %}">
+<section class="pv2 pv2-story pv2-story--{{ s.bg }}{% if s.image_side == 'left' %} pv2-story--img-left{% endif %}{% if s.mobile_media_first %} pv2-story--mfirst{% endif %}{% unless has_media %} pv2-story--nomedia{% endunless %}" data-source="{{ src }}">
   <div class="pv2__wrap pv2-story__grid">
     <div class="pv2-story__text">
-      {%- if s.eyebrow != blank -%}<div class="pv2__eyebrow">{{ s.eyebrow }}</div>{%- endif -%}
-      {%- if s.heading != blank -%}<h2>{{ s.heading | newline_to_br }}</h2>{%- endif -%}
-      {%- if s.text != blank -%}<div class="pv2__lead">{{ s.text }}</div>{%- endif -%}
-      {%- if chips.size > 0 -%}
+      {%- if eyebrow != blank -%}<div class="pv2__eyebrow">{{ eyebrow }}</div>{%- endif -%}
+      {%- if heading != blank -%}<h2>{{ heading }}</h2>{%- endif -%}
+      {%- if text != blank and text != '<p></p>' -%}<div class="pv2__lead">{{ text }}</div>{%- endif -%}
+      {%- if src != 'settings' and s.list_style == 'chips' and pills.size > 0 -%}
+        <div class="pv2-chips">{%- for t in pills -%}<span class="pv2-chip">{{ t }}</span>{%- endfor -%}</div>
+      {%- elsif src != 'settings' and s.list_style == 'chips' and feats.size > 0 -%}
+        <div class="pv2-chips">{%- for f in feats -%}<span class="pv2-chip">{% if feats_named %}{% render 'pdpv2-icon', name: f.icon.value %} {% endif %}{{ f.title.value }}</span>{%- endfor -%}</div>
+      {%- elsif src != 'settings' and s.list_style == 'tiles' and feats.size > 0 -%}
+        <div class="pv2-icons">
+          {%- for f in feats -%}
+            {%- if feats_named -%}
+              <div><span aria-hidden="true">{% render 'pdpv2-icon', name: f.icon.value %}</span>{{ f.title.value }}</div>
+            {%- else -%}
+              {%- capture ic -%}{% render 'pdpv2-icon', text: f.title.value %}{%- endcapture -%}
+              <div><span aria-hidden="true">{{ ic | default: '✓' }}</span>{% render 'pdpv2-strip-icon', text: f.title.value %}</div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- elsif src == 'settings' and chips.size > 0 -%}
         <div class="pv2-chips">{%- for block in chips -%}<span class="pv2-chip" {{ block.shopify_attributes }}>{{ block.settings.icon }} {{ block.settings.text }}</span>{%- endfor -%}</div>
       {%- endif -%}
-      {%- if icons.size > 0 -%}
+      {%- if src == 'settings' and icons.size > 0 -%}
         <div class="pv2-icons">{%- for block in icons -%}<div {{ block.shopify_attributes }}><span aria-hidden="true">{{ block.settings.icon }}</span>{{ block.settings.text }}</div>{%- endfor -%}</div>
       {%- endif -%}
       {%- if stats.size > 0 -%}
@@ -59,21 +147,25 @@
         </div>
       {%- endif -%}
     </div>
+    {%- if has_media -%}
     <div class="pv2-story__media" style="aspect-ratio: {{ img_ratio }};">
-      {%- if s.image != blank -%}
-        {{ s.image | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 900px) 560px, 100vw', widths: '600, 900, 1200, 1400', alt: s.image.alt | default: s.alt | escape }}
-      {%- elsif s.image_asset != blank -%}
+      {%- if image != blank -%}
+        {{ image | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 900px) 560px, 100vw', widths: '600, 900, 1200, 1400', alt: image.alt | default: s.alt | escape }}
+      {%- elsif use_asset and s.image_asset != blank -%}
         <img src="{{ s.image_asset | asset_url }}" alt="{{ s.alt | escape }}" loading="lazy" width="1200" height="1200">
       {%- else -%}
         <div class="pv2-story__ph">{{ s.placeholder_text }}</div>
       {%- endif -%}
     </div>
+    {%- endif -%}
   </div>
 </section>
 {% schema %}
 {
   "name": "PDP v2 story",
   "settings": [
+    { "type": "select", "id": "source", "label": "Content from the product", "options": [{ "value": "problem", "label": "Sound familiar (PDP v2 – Sound familiar, else PDP – Problem)" }, { "value": "fix", "label": "The fix (PDP v2 – The fix, else the fix half of PDP – Problem)" }, { "value": "hope", "label": "Imagine tomorrow (PDP v2 – Imagine tomorrow)" }, { "value": "none", "label": "None: use the fields below" }], "default": "none", "info": "The fields below are used when the product has no content for this section." },
+    { "type": "select", "id": "list_style", "label": "Product list shows as", "options": [{ "value": "chips", "label": "Chips" }, { "value": "tiles", "label": "Icon tiles" }, { "value": "none", "label": "Hidden" }], "default": "chips" },
     { "type": "select", "id": "bg", "label": "Background", "options": [{ "value": "white", "label": "White" }, { "value": "lav", "label": "Lavender" }, { "value": "navy", "label": "Navy" }], "default": "white" },
     { "type": "select", "id": "image_side", "label": "Image on desktop", "options": [{ "value": "right", "label": "Right" }, { "value": "left", "label": "Left" }], "default": "right" },
     { "type": "checkbox", "id": "mobile_media_first", "label": "Image first on mobile", "default": false },

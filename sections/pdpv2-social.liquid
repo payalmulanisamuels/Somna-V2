@@ -1,28 +1,56 @@
 {%- comment -%} Product page v2: social proof — review collage + heading with accent + photo + button (sits under "Imagine tomorrow"). {%- endcomment -%}
 {%- render 'pdpv2-head' -%}
-{%- assign s = section.settings -%}
+{%- liquid
+  assign s = section.settings
+  if product == blank
+    assign product = all_products[s.preview_product.handle]
+  endif
+  assign mo = product.metafields.custom.pdpv2_social.value
+  assign show = true
+  if mo != blank
+    assign heading = mo.heading.value
+    assign accent = mo.heading_accent.value
+    assign collage = mo.image.value
+    assign photo = mo.image_after.value
+    assign btn = mo.button_label.value
+    assign btn_url = mo.button_url.value | default: '#buy'
+    assign use_asset = false
+  elsif s.fallback
+    assign heading = s.heading
+    assign accent = s.heading_accent | replace: '[title]', product.title
+    assign collage = s.collage
+    assign photo = s.photo
+    assign btn = s.button_label
+    assign btn_url = s.button_link | default: '#buy'
+    assign use_asset = true
+  else
+    assign show = false
+  endif
+-%}
+{%- if show -%}
 <section class="pv2 pv2-social pv2-story--{{ s.bg }}">
   <div class="pv2__wrap pv2-social__grid">
     <div class="pv2-social__collage">
-      {%- if s.collage != blank -%}
-        {{ s.collage | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 900px) 620px, 100vw', widths: '600, 900, 1200, 1400', alt: s.collage.alt | default: s.collage_alt | escape }}
-      {%- elsif s.collage_asset != blank -%}
+      {%- if collage != blank -%}
+        {{ collage | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 900px) 620px, 100vw', widths: '600, 900, 1200, 1400', alt: collage.alt | default: s.collage_alt | escape }}
+      {%- elsif use_asset and s.collage_asset != blank -%}
         <img src="{{ s.collage_asset | asset_url }}" alt="{{ s.collage_alt | escape }}" loading="lazy" width="1400" height="1400">
       {%- endif -%}
     </div>
     <div class="pv2-social__text">
-      <h2>{{ s.heading }}{% if s.heading_accent != blank %} <span>{{ s.heading_accent }}</span>{% endif %}</h2>
+      <h2>{{ heading }}{% if accent != blank %} <span>{{ accent }}</span>{% endif %}</h2>
       <div class="pv2-social__photo">
-        {%- if s.photo != blank -%}
-          {{ s.photo | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 900px) 520px, 100vw', widths: '450, 700, 900', alt: s.photo.alt | default: s.photo_alt | escape }}
-        {%- elsif s.photo_asset != blank -%}
+        {%- if photo != blank -%}
+          {{ photo | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 900px) 520px, 100vw', widths: '450, 700, 900', alt: photo.alt | default: s.photo_alt | escape }}
+        {%- elsif use_asset and s.photo_asset != blank -%}
           <img src="{{ s.photo_asset | asset_url }}" alt="{{ s.photo_alt | escape }}" loading="lazy" width="734" height="994">
         {%- endif -%}
       </div>
-      {%- if s.button_label != blank -%}<a class="pv2__btn pv2__btn--atc" href="{{ s.button_link | default: '#buy' }}">{{ s.button_label }}</a>{%- endif -%}
+      {%- if btn != blank -%}<a class="pv2__btn pv2__btn--atc" href="{{ btn_url }}">{{ btn }}</a>{%- endif -%}
     </div>
   </div>
 </section>
+{%- endif -%}
 {% stylesheet %}
   .pv2-social { padding: 0 0 48px; }
   .pv2-social__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: center; }
@@ -44,6 +72,9 @@
 {
   "name": "PDP v2 social proof",
   "settings": [
+    { "type": "paragraph", "content": "Content comes from the product's PDP v2 – Social proof section (Image = review collage, Second image = photo). Without it the section is hidden, unless the fallback below is on." },
+    { "type": "product", "id": "preview_product", "label": "Product (outside product pages)" },
+    { "type": "checkbox", "id": "fallback", "label": "Use the fields below when the product has no content", "default": false },
     { "type": "select", "id": "bg", "label": "Background", "options": [{ "value": "white", "label": "White" }, { "value": "lav", "label": "Lavender" }], "default": "white" },
     { "type": "image_picker", "id": "collage", "label": "Review collage" },
     { "type": "text", "id": "collage_asset", "label": "Theme collage file (used when no image is chosen)" },
