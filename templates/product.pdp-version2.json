@@ -93,9 +93,9 @@
           "settings": {
             "icon": "🚚",
             "text": "Arrives|[dates]",
-            "eta_min": 7,
-            "eta_max": 9,
-            "eta_fallback": "7–9 business days"
+            "eta_min": 3,
+            "eta_max": 5,
+            "eta_fallback": "3–5 business days"
           }
         },
         "trust_6": {
