@@ -9,7 +9,10 @@
   drawn the custom one (html.somna-cursor-on), so if it fails the normal cursor stays.
   @param {boolean} [force] - render even when the theme setting is off (the quiz page turns it on itself)
 {%- enddoc -%}
-{%- if settings.somna_cursor or force -%}{%- if request.design_mode == false -%}
+{%- comment -%} no custom cursor on the v2 product page (templates/product.pdp-version2.json): the normal cursor stays there {%- endcomment -%}
+{%- assign cursor_off_here = false -%}
+{%- if template.name == 'product' and template.suffix == 'pdp-version2' -%}{%- assign cursor_off_here = true -%}{%- endif -%}
+{%- if settings.somna_cursor or force -%}{%- if request.design_mode == false and cursor_off_here == false -%}
   <script src="{{ 'somna-cursor.js' | asset_url }}" defer></script>
 {%- endif -%}{%- endif -%}
 
