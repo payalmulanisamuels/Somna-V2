@@ -125,7 +125,7 @@
                 "shop": {
                   "type": "menu",
                   "settings": {
-                    "menu": "main-menu",
+                    "menu": "",
                     "heading": "SHOP",
                     "menu_spacing": 8,
                     "show_as_accordion": false,
@@ -178,7 +178,7 @@
                 "support": {
                   "type": "menu",
                   "settings": {
-                    "menu": "main-menu",
+                    "menu": "",
                     "heading": "SUPPORT",
                     "menu_spacing": 8,
                     "show_as_accordion": false,
@@ -241,7 +241,7 @@
                 "learn": {
                   "type": "menu",
                   "settings": {
-                    "menu": "main-menu",
+                    "menu": "",
                     "heading": "LEARN",
                     "menu_spacing": 8,
                     "show_as_accordion": false,
@@ -269,7 +269,7 @@
                     "learn_2": {
                       "type": "_somna-link",
                       "settings": {
-                        "label": "Sleep  Quiz",
+                        "label": "Sleep Quiz",
                         "link": "shopify://pages/quiz",
                         "icon": "none"
                       },
@@ -284,7 +284,7 @@
                 "connect": {
                   "type": "menu",
                   "settings": {
-                    "menu": "main-menu",
+                    "menu": "",
                     "heading": "CONNECT",
                     "menu_spacing": 8,
                     "show_as_accordion": false,
