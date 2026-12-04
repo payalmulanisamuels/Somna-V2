@@ -17,7 +17,7 @@
   endif
 -%}
 <section class="pv2 pv2-videos">
-  <div class="pv2__wrap">
+  <div class="pv2__wrap pv2-videos__head">
     {%- if s.eyebrow != blank -%}<div class="pv2__eyebrow">{{ s.eyebrow }}</div>{%- endif -%}
     {%- if s.heading != blank -%}<h2>{{ s.heading }}</h2>{%- endif -%}
   </div>
@@ -81,7 +81,9 @@
   .pv2-videos__card { flex: 0 0 200px; }
   .pv2-videos__card video { width: 200px; height: 250px; object-fit: cover; border-radius: 16px; background: #1b2150; }
   .pv2-videos__card p { margin: 8px 0 0; font-size: 13px; color: #cfd6f7; }
-  .pv2-videos__note { max-width: var(--pv2-wrap); margin: 10px auto 0; padding: 0 18px; font-size: 11px; color: #9aa3d6; }
+  .pv2-videos__head { text-align: center; }
+  .pv2-videos__row { justify-content: safe center; }
+  .pv2-videos__note { max-width: var(--pv2-wrap); margin: 14px auto 0; padding: 0 18px; font-size: 10.5px; color: #8b93c4; text-align: center; opacity: 0.85; }
   @media (min-width: 900px) {
     .pv2.pv2-videos { padding: 72px 0; }
     .pv2-videos__row { justify-content: center; padding: 24px 18px 4px; }
