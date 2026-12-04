@@ -514,7 +514,8 @@
         "verified_label": "Verified buyer",
         "more_label": "See more reviews",
         "preview_product": ""
-      }
+      },
+      "disabled": true
     },
     "faq": {
       "type": "pdpv2-faq",
@@ -577,6 +578,150 @@
         "guar_title": "30-Night Money-Back Guarantee",
         "guar_text": "Try SOMNA for 30 nights. Not for you? Full refund, no need to send anything back."
       }
+    },
+    "reviews": {
+      "type": "somna-reviews",
+      "blocks": {
+        "judgeme_widget": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "sample_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        },
+        "photo_1": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/somna-v2-review-photo-1.png",
+            "alt": ""
+          }
+        },
+        "photo_2": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/somna-v2-review-photo-2.png",
+            "alt": ""
+          }
+        },
+        "photo_3": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/somna-v2-review-photo-3.png",
+            "alt": ""
+          }
+        },
+        "photo_4": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/somna-v2-review-photo-4.png",
+            "alt": ""
+          }
+        },
+        "photo_5": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/somna-v2-review-photo-5.png",
+            "alt": ""
+          }
+        },
+        "photo_6": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/somna-v2-review-photo-6.png",
+            "alt": ""
+          }
+        }
+      },
+      "block_order": [
+        "judgeme_widget",
+        "photo_1",
+        "photo_2",
+        "photo_3",
+        "photo_4",
+        "photo_5",
+        "photo_6"
+      ],
+      "settings": {
+        "eyebrow": "Reviews",
+        "heading": "<p>Customer <em>Ratings</em></p>",
+        "accent_color": "#1aa260",
+        "background_color": "#ffffff",
+        "text_color": "#0c1033",
+        "card_color": "#f4f6fd",
+        "card_text_color": "#3a4166",
+        "star_color": "#1aa260",
+        "max_width": 1000,
+        "show_edges": true,
+        "padding_top": 56,
+        "padding_bottom": 56,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40,
+        "top_wave": false,
+        "top_wave_color": "",
+        "top_wave_shape": "drip-10",
+        "bottom_wave": false,
+        "bottom_wave_color": "#afbdf8",
+        "bottom_wave_shape": "drip-10",
+        "show_featured": false,
+        "featured_source": "judgeme",
+        "featured_title": "Hooked from bag one.",
+        "featured_text": "I bought one bag to try. Now I'm on Autoship and I've sent a pack to my sister.",
+        "featured_name": "Priya S.",
+        "featured_avatar": "shopify://shop_images/somna-v2-review-avatar-1.png",
+        "featured_verified": "Verified buyer.",
+        "featured_product": "Sleep bundle",
+        "featured_rating": 5,
+        "featured_bg": "",
+        "featured_fg": "",
+        "show_summary": true,
+        "summary_wave": false,
+        "summary_source": "judgeme",
+        "summary_products": [],
+        "count_label": "[count] reviews",
+        "average": "4.6",
+        "show_summary_stars": true,
+        "count": "",
+        "pct_5": 78,
+        "pct_4": 15,
+        "pct_3": 4,
+        "pct_2": 2,
+        "pct_1": 1,
+        "bar_color": "#1aa260",
+        "track_color": "#d5dbd8",
+        "show_gallery": true,
+        "gallery_skip": "",
+        "gallery_more": true,
+        "photo_popup": true,
+        "gallery_limit": 6,
+        "gallery_source": "judgeme",
+        "photo_alt": "Photo from [name]'s review",
+        "sheet_url": "https://docs.google.com/spreadsheets/d/1pOrOzI06fWZ82O1l47xT8u4N2zk5FmM9/edit?gid=405744366#gid=405744366",
+        "initial_count": 8,
+        "batch_size": 8,
+        "show_filters": true,
+        "show_review_photos": true,
+        "show_verified": true,
+        "verified_label": "Verified Buyer",
+        "show_product": true,
+        "show_dates": true,
+        "name_format": "full",
+        "samples_in_preview": true,
+        "filters_label": "Filter reviews",
+        "chip_all": "ALL",
+        "chip_5": "5★",
+        "chip_4": "4★",
+        "chip_low": "3 & below",
+        "chip_photos": "with photos",
+        "more_label": "Show more reviews ↓",
+        "app_mobile_more": false,
+        "empty_text": "No reviews match this filter yet.",
+        "error_text": "Reviews couldn't be loaded right now.",
+        "retry_label": "Try again",
+        "sample_note": "Sample reviews (theme preview only — not shown on the live store)",
+        "chip_active_color": "#aab8f5"
+      }
     }
   },
   "order": [
@@ -589,6 +734,7 @@
     "hope",
     "social",
     "videos",
+    "reviews",
     "ratings",
     "faq"
   ]
