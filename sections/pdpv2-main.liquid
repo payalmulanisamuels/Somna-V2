@@ -315,7 +315,7 @@
 
 {% stylesheet %}
   .pv2-main { padding: 0 0 28px; background: #fff; }
-  .pv2-main__wrap { padding: 0; }
+  .pv2__wrap.pv2-main__wrap { padding: 0; }
   .pv2-main__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
   .pv2-main__grid > * { min-width: 0; }
   .pv2-gal__main { position: relative; background: var(--pv2-lav); }
@@ -385,7 +385,7 @@
   .pv2-sticky .pv2__btn { width: auto; height: 46px; padding: 0 18px; font-size: 14px; }
   @media (min-width: 900px) {
     .pv2-main { padding: 28px 0 56px; }
-    .pv2-main__wrap { padding: 0 18px; }
+    .pv2__wrap.pv2-main__wrap { padding: 0 18px; }
     .pv2-main__grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px; align-items: start; }
     .pv2-gal { position: sticky; top: calc(var(--header-height, 0px) + 20px); }
     .pv2-gal__main { border-radius: 20px; overflow: hidden; }
