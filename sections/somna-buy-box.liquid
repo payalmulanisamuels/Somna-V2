@@ -51,6 +51,10 @@
             assign alloc = v.selling_plan_allocations | first
             assign fb_v = 0
             assign once_v = v.price | times: once_factor | divided_by: 100
+            # the variant's set one-time price (PDP v2 – One-time price) wins over the sale % maths
+            if v.metafields.custom.pdpv2_once_price.value != blank
+              assign once_v = v.metafields.custom.pdpv2_once_price.value | times: 100 | round
+            endif
             if fb_on
               for r in fb_rules
                 assign r_parts = r | split: '='

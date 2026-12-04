@@ -41,7 +41,7 @@
             "id": {{ v.id }},
             "title": {{ v.title | json }},
             "available": {{ v.available | json }},
-            "once": {{ v.price | times: once_factor | divided_by: 100 }},
+            "once": {% if v.metafields.custom.pdpv2_once_price.value != blank %}{{ v.metafields.custom.pdpv2_once_price.value | times: 100 | round }}{% else %}{{ v.price | times: once_factor | divided_by: 100 }}{% endif %},
             "onceCompare": {% assign v_cmp = v.compare_at_price | default: 0 %}{% if v.price > v_cmp %}{{ v.price }}{% else %}{{ v_cmp }}{% endif %},
             "sub": {% if alloc %}{{ alloc.price }}{% else %}null{% endif %},
             "plan": {% if alloc %}{{ alloc.selling_plan.id }}{% else %}null{% endif %}

@@ -72,6 +72,10 @@
               assign low = cv.price
               if cp.selling_plan_groups.size > 0
                 assign low = cv.price | times: once_factor | divided_by: 100
+                # the variant's set one-time price (PDP v2 – One-time price) wins over the sale % maths
+                if cv.metafields.custom.pdpv2_once_price.value != blank
+                  assign low = cv.metafields.custom.pdpv2_once_price.value | times: 100 | round
+                endif
                 capture cv_fb
                   render 'somna-first-box-off', product: cp, variant: cv
                 endcapture

@@ -222,7 +222,7 @@
         "v4_ship_done": "You've unlocked <strong>free shipping</strong>",
         "v4_bundle_for": [],
         "v4_defaults": "sleep-bundle = 1",
-        "v4_copy": "nasal-strips = 1 bag ~ 30 nights | 2 bags ~ 60 nights | Strips + Mouth Tape ~ 30 nights of each · nose + mouth\nmouth-tape = 1 bag ~ 30 nights | 2 bags ~ 60 nights | Mouth Tape + Strips ~ 30 nights of each · nose + mouth\nsleep-bundle = 1 set ~ 1 Strips + 1 Tape · 30 nights | 2 sets ~ 2 Strips + 2 Tape · 60 nights | 4 sets ~ 4 Strips + 4 Tape · 120 nights\nthe-colour-set = The Color Set ~ 3 bags of Strips, one of each color · 90 nights ~ 3 colors\nseason-bundle = Season Bundle ~ 3 Strips + 3 Tape · 90 nights ~ 90 nights",
+        "v4_copy": "nasal-strips = 1 bag ~ 30 nights | 2 bags ~ 60 nights | Strips + Mouth Tape ~ 30 nights of each · nose + mouth\nmouth-tape = 1 bag ~ 30 nights | 2 bags ~ 60 nights | Mouth Tape + Strips ~ 30 nights of each · nose + mouth\nsleep-bundle = 1 set ~ 1 Strips + 1 Tape · 30 nights | 2 sets ~ 2 Strips + 2 Tape · 60 nights | 3 sets ~ 3 Strips + 3 Tape · 90 nights\nthe-colour-set = The Color Set ~ 3 bags of Strips, one of each color · 90 nights ~ 3 colors\nseason-bundle = Season Bundle ~ 3 Strips + 3 Tape · 90 nights ~ 90 nights",
         "v4_packs_heading": "Choose your pack",
         "v4_single_heading": "What you get",
         "v4_buy_heading": "How to buy",

@@ -25,6 +25,10 @@
       assign compare_at_price = selected_variant.price
     endif
     assign price = selected_variant.price | times: somna_sale_factor | divided_by: 100
+    # the variant's set one-time price (PDP v2 – One-time price) wins over the sale % maths
+    if selected_variant.metafields.custom.pdpv2_once_price.value != blank
+      assign price = selected_variant.metafields.custom.pdpv2_once_price.value | times: 100 | round
+    endif
   endif
 
   assign show_compare_price = false
@@ -51,6 +55,27 @@
   if is_product_card
     assign price_min = product_resource.price_min | times: somna_sale_factor | divided_by: 100
     assign price_max = product_resource.price_max | times: somna_sale_factor | divided_by: 100
+    # variants with a set one-time price (PDP v2 – One-time price): lowest and highest of those prices
+    if somna_sale_factor < 100
+      assign pm_lo = nil
+      assign pm_hi = nil
+      for pm_v in product_resource.variants
+        assign pm_c = pm_v.price | times: somna_sale_factor | divided_by: 100
+        if pm_v.metafields.custom.pdpv2_once_price.value != blank
+          assign pm_c = pm_v.metafields.custom.pdpv2_once_price.value | times: 100 | round
+        endif
+        if pm_lo == nil or pm_c < pm_lo
+          assign pm_lo = pm_c
+        endif
+        if pm_hi == nil or pm_c > pm_hi
+          assign pm_hi = pm_c
+        endif
+      endfor
+      if pm_lo != nil
+        assign price_min = pm_lo
+        assign price_max = pm_hi
+      endif
+    endif
     assign has_volume_pricing = product_resource.quantity_price_breaks_configured? | default: false
   else
     # Product page: only use selected variant's pricing

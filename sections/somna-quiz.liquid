@@ -498,6 +498,9 @@
             endif
             assign v_nights = v_bags | times: 30
             assign v_once = v.price | times: sq_once_keep | divided_by: 100.0 | round
+            if v.metafields.custom.pdpv2_once_price.value != blank
+              assign v_once = v.metafields.custom.pdpv2_once_price.value | times: 100 | round
+            endif
             capture v_fb
               render 'somna-first-box-off', product: rp, variant: v
             endcapture

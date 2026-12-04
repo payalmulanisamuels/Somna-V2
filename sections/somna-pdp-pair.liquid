@@ -77,6 +77,10 @@
                 if trend.selling_plan_groups.size > 0
                   assign t_factor = 100 | minus: settings.somna_once_discount
                   assign t_price = tv.price | times: t_factor | divided_by: 100
+                  # the variant's set one-time price (PDP v2 – One-time price) wins over the sale % maths
+                  if tv.metafields.custom.pdpv2_once_price.value != blank
+                    assign t_price = tv.metafields.custom.pdpv2_once_price.value | times: 100 | round
+                  endif
                   assign t_alloc = tv.selling_plan_allocations | first
                   if t_alloc
                     capture t_fb

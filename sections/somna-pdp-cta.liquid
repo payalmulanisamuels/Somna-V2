@@ -27,6 +27,10 @@
   if product.selling_plan_groups.size > 0
     assign once_factor = 100 | minus: settings.somna_once_discount
     assign price = v.price | times: once_factor | divided_by: 100
+    # the variant's set one-time price (PDP v2 – One-time price) wins over the sale % maths
+    if v.metafields.custom.pdpv2_once_price.value != blank
+      assign price = v.metafields.custom.pdpv2_once_price.value | times: 100 | round
+    endif
   endif
   if s.use_subscription and alloc
     capture cta_fb

@@ -66,6 +66,10 @@
     if settings.somna_once_discount > 0 and product.selling_plan_groups.size > 0
       assign upsell_once_factor = 100 | minus: settings.somna_once_discount
       assign upsell_price = upsell_variant.price | times: upsell_once_factor | divided_by: 100
+      # the variant's set one-time price (PDP v2 – One-time price) wins over the sale % maths
+      if upsell_variant.metafields.custom.pdpv2_once_price.value != blank
+        assign upsell_price = upsell_variant.metafields.custom.pdpv2_once_price.value | times: 100 | round
+      endif
     endif
     assign upsell_selling_plan = ''
     if settings.upsell_add_as_subscription or product.requires_selling_plan
@@ -99,6 +103,10 @@
       if settings.somna_once_discount > 0 and product.selling_plan_groups.size > 0
         assign pm_factor = 100 | minus: settings.somna_once_discount
         assign upsell_price = upsell_variant.price | times: pm_factor | divided_by: 100
+        # the variant's set one-time price (PDP v2 – One-time price) wins over the sale % maths
+        if upsell_variant.metafields.custom.pdpv2_once_price.value != blank
+          assign upsell_price = upsell_variant.metafields.custom.pdpv2_once_price.value | times: 100 | round
+        endif
       endif
     endif
     assign upsell_compare = upsell_variant.price
